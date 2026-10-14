@@ -13,12 +13,9 @@
  */
 const TOTAL = 38;
 
-/* Ink for text sitting ON a series fill. It cannot be var(--ink), because in
-   dark mode that resolves to white and white on the orange bar is only 3.88:1.
-   This one value is mode-invariant and clears 4.5:1 against both bar colours:
-   5.63 on the light bar (#eb6834), 4.64 on the dark bar (#d95926).
-   It is the ash-900 step already in the palette, not a new colour. */
-const ON_FILL_INK = '#191613';
+/* Text sitting ON a series fill needs its own token, because neither ink works
+   in both modes: the light bar (#0077b6) needs white at 4.87:1, while the dark
+   bar (#00b4d8) needs Deep Twilight at 7.20:1. --on-series flips with the mode. */
 
 
 const rows = [
@@ -64,16 +61,17 @@ function endCap(x: number, y: number, w: number, h: number) {
       const mw = Math.max(0, missing * scale - GAP);
       return (
         <g>
-          <text class="tick" x={X0 - 12} y={y + BAR_H / 2 + 4} text-anchor="end" style="fill:var(--ink)"
-                style="font-size:11px">{r.label}</text>
+          <text class="tick" x={X0 - 12} y={y + BAR_H / 2 + 4} text-anchor="end"
+                style="fill:var(--ink);font-size:11px">{r.label}</text>
           {/* missing remainder, recessive */}
           {mw > 0 && <path d={endCap(mx, y, mw, BAR_H)} fill="var(--line)" />}
-          {/* covered */}
-          <path d={endCap(X0, y, cw, BAR_H)} fill="var(--s1)" />
+          {/* covered - grows from the baseline when it scrolls into view */}
+          <path class="bar-grow" style={`--d:${140 + i * 110}ms`}
+                d={endCap(X0, y, cw, BAR_H)} fill="var(--s1)" />
           {/* direct label in ink, never in the series colour */}
           <text class="dlab" x={X0 + cw - (cw > 60 ? 10 : -8)} y={y + BAR_H / 2 + 4}
                 text-anchor={cw > 60 ? 'end' : 'start'}
-                fill={cw > 60 ? ON_FILL_INK : 'var(--ink)'}>{r.covered}</text>
+                style={`fill:${cw > 60 ? 'var(--on-series)' : 'var(--ink)'}`}>{r.covered}</text>
           {/* Only label the gap when the gap itself is wide enough to hold the
               text. Otherwise it overlaps the bar fill and drops to 1.8:1 - the
               covered number and the caption already carry the figure. */}

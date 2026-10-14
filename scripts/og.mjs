@@ -16,14 +16,14 @@ const W = 1200;
 const H = 630;
 
 const C = {
-  page: '#FAF9F7',
-  ink: '#191613',
-  muted: '#5C5651',
-  faint: '#7D776D',
-  line: '#E4E1DA',
-  accent: '#8E361C',
-  accentSolid: '#B04525',
-  s1: '#eb6834',
+  page: '#F5FAFD',
+  ink: '#03045e',
+  muted: '#39566E',
+  faint: '#4A6478',
+  line: '#D2E8F2',
+  accent: '#0066A0',
+  accentSolid: '#0077b6',
+  s1: '#0077b6',
 };
 
 const SERIF = "Georgia, 'Times New Roman', 'DejaVu Serif', serif";
@@ -115,7 +115,9 @@ function card({ eyebrow, title, meta, kpis = [] }) {
   ${
     kpis.length
       ? ''
-      : `<text x="80" y="545" font-family="${SANS}" font-size="26" fill="${C.muted}">${esc(meta)}</text>`
+      : `<text x="80" y="545" font-family="${SANS}" font-size="26" fill="${C.muted}">${esc(
+          meta.length > 52 ? meta.slice(0, 51).replace(/[ ,;:·]+$/, '') + ' …' : meta
+        )}</text>`
   }
   <text x="1120" y="${kpis.length ? 552 : 545}" text-anchor="end" font-family="${MONO}" font-size="19" fill="${C.faint}" letter-spacing="1.6">MRSANDYRA.NETLIFY.APP</text>
 </svg>`;
@@ -126,7 +128,7 @@ const pages = [
     file: 'default',
     eyebrow: 'Data Engineer · Data Scientist',
     title: 'From raw data to deployed intelligence',
-    meta: 'Airflow · Kafka · Spark · dbt · TensorFlow — Muhammad Rizky Sandyra',
+    meta: 'Muhammad Rizky Sandyra · Airflow, Kafka, Spark, dbt',
   },
   {
     file: 'projects',

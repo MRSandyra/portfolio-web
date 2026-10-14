@@ -1,53 +1,64 @@
 /** @type {import('tailwindcss').Config} */
 
-/* Ash - warm carbon neutral ramp. Replaces Tailwind's cool slate + the old indigo "navy". */
-const ash = {
-  50: '#FAF9F7',
-  100: '#F2F0EB',
-  200: '#E4E1DA',
-  300: '#CDC8BE',
-  400: '#A6A096',
-  500: '#7D776D',
-  600: '#5C5651',
-  700: '#443F3A',
-  800: '#2A2623',
-  900: '#191613',
-  950: '#0F0D0B',
+/* Tide - the neutral ramp, tinted toward the blues so greys never read as a
+   second, colder family sitting beside the brand. */
+const tide = {
+  50: '#F5FAFD',
+  100: '#E6F3FA',
+  200: '#D2E8F2',
+  300: '#A9CFE2',
+  400: '#7FA8BE',
+  500: '#4A6478',
+  600: '#39566E',
+  700: '#24406B',
+  800: '#13294B',
+  900: '#0A1433',
+  950: '#04081C',
 };
 
-/* Ferro - the single accent. Rust / vermilion. */
-const ferro = {
-  50: '#FDF4F0',
-  100: '#FAE4DB',
-  200: '#F4C6B4',
-  300: '#EC9F84',
-  400: '#E07C58',
-  500: '#CE5B34',
-  600: '#B04525',
-  700: '#8E361C',
-  800: '#6E2A16',
-  900: '#4E1F11',
+/* The brief's five colours, kept at their exact values. */
+const brand = {
+  twilight: '#03045e',  // Deep Twilight
+  teal: '#0077b6',      // Bright Teal Blue
+  surf: '#00b4d8',      // Turquoise Surf
+  frost: '#90e0ef',     // Frosted Blue
+  cyan: '#caf0f8',      // Light Cyan
+};
+
+/* Accent ramp built around Bright Teal Blue, with darker steps added so the
+   accent can carry TEXT at 4.5:1 - the brief's own value only clears it on
+   pure white. */
+const accent = {
+  50: '#caf0f8',
+  100: '#A5E4F4',
+  200: '#90e0ef',
+  300: '#4FC9E4',
+  400: '#00b4d8',
+  500: '#0094BE',
+  600: '#0077b6',
+  700: '#0066A0',
+  800: '#005C8A',
+  900: '#03045e',
 };
 
 /* Semantic - reserved meaning, never reused as a chart series colour. */
 const semantic = {
-  good: '#0ca30c',
-  'good-text': '#006300',
-  warning: '#fab219',
-  serious: '#ec835a',
-  critical: '#d03b3b',
+  good: '#0E9F6E',
+  'good-text': '#046A3B',
+  warning: '#B06A00',
+  critical: '#B3261E',
 };
 
-/* Chart series - documented data-viz hexes, orange-lead order.
-   Validated in both modes: worst adjacent CVD dE 7.2 light / 8.6 dark,
-   normal-vision 19.6 / 19.3. First three slots also clear the all-pairs gate. */
+/* Chart series - drawn from the brand family and separated by LIGHTNESS rather
+   than hue, so they stay distinguishable under colour-vision deficiency and in
+   greyscale print. Every series also carries a direct label. */
 const series = {
-  1: '#eb6834',
-  2: '#2a78d6',
-  3: '#1baf7a',
-  '1-dark': '#d95926',
-  '2-dark': '#3987e5',
-  '3-dark': '#199e70',
+  1: '#0077b6',
+  2: '#03045e',
+  3: '#4A6478',
+  '1-dark': '#00b4d8',
+  '2-dark': '#90e0ef',
+  '3-dark': '#7FA8BE',
 };
 
 export default {
@@ -56,13 +67,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        ash,
-        ferro,
+        tide,
+        brand,
+        accent,
         ...semantic,
         series,
-        /* Back-compat alias so any stray `navy-*` class keeps resolving to the
-           new neutral instead of silently falling back to transparent. */
-        navy: ash,
+        /* Back-compat aliases so any stray class from the previous palette
+           still resolves to the new neutral instead of silently vanishing. */
+        navy: tide,
+        ash: tide,
+        ferro: accent,
       },
       fontFamily: {
         display: ['"DM Serif Display"', 'Georgia', 'serif'],

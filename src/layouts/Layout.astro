@@ -39,6 +39,18 @@ const person = {
     name: 'Universitas Negeri Padang',
     sameAs: 'https://www.unp.ac.id/',
   },
+  /* States the degree in a form recruiter tooling can actually read, rather
+     than leaving it to be inferred from the resume page copy. */
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'degree',
+    educationalLevel: 'Bachelor',
+    name: 'Bachelor of Computer Science',
+    recognizedBy: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Universitas Negeri Padang',
+    },
+  },
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Padang',
@@ -95,8 +107,8 @@ const person = {
     {noindex && <meta name="robots" content="noindex,nofollow" />}
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#FAF9F7" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0F0D0B" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F5FAFD" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#04081C" media="(prefers-color-scheme: dark)" />
 
     <!-- Open Graph -->
     <meta property="og:type" content={type} />

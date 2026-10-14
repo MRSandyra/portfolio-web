@@ -12,12 +12,9 @@
  */
 const ACCURACY = 83;
 
-/* Ink for text sitting ON a series fill. It cannot be var(--ink), because in
-   dark mode that resolves to white and white on the orange bar is only 3.88:1.
-   This one value is mode-invariant and clears 4.5:1 against both bar colours:
-   5.63 on the light bar (#eb6834), 4.64 on the dark bar (#d95926).
-   It is the ash-900 step already in the palette, not a new colour. */
-const ON_FILL_INK = '#191613';
+/* Text sitting ON a series fill needs its own token, because neither ink works
+   in both modes: the light bar (#0077b6) needs white at 4.87:1, while the dark
+   bar (#00b4d8) needs Deep Twilight at 7.20:1. --on-series flips with the mode. */
 
 
 const W = 360;
@@ -51,11 +48,11 @@ const TICKS = [0, 25, 50, 75, 100];
 
     <!-- remainder, recessive, 2px surface gap from the value -->
     {restW > 0 && <path d={endCap(restX, BAR_Y, restW, BAR_H)} fill="var(--line)" />}
-    <path d={endCap(X0, BAR_Y, fill, BAR_H)} fill="var(--s1)" />
+    <path class="bar-grow" style="--d:160ms" d={endCap(X0, BAR_Y, fill, BAR_H)} fill="var(--s1)" />
 
     <!-- value label in ink on the fill, never in the series colour -->
     <text class="dlab" x={X0 + fill - 12} y={BAR_Y + BAR_H / 2 + 4} text-anchor="end"
-          fill={ON_FILL_INK} style="font-size:13px">~{ACCURACY}%</text>
+          style="fill:var(--on-series);font-size:13px">~{ACCURACY}%</text>
 
     <!-- axis -->
     <line class="ax" x1={X0} y1={BAR_Y + BAR_H + 9} x2={X0 + TRACK_W} y2={BAR_Y + BAR_H + 9} />

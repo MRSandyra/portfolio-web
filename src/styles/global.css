@@ -12,41 +12,52 @@
   :root {
     color-scheme: light;
 
-    --page: #FAF9F7;
+    /* Surfaces - a near-white with the faintest cyan cast, so the page reads as
+       part of the blue family without tiring the eye over a full scroll. */
+    --page: #F5FAFD;
     --card: #FFFFFF;
-    --sunk: #F2F0EB;
+    --sunk: #E6F3FA;
 
-    --ink: #191613;
-    --ink-2: #2A2623;
-    --muted: #5C5651;
-    --faint: #6B655C;   /* was #7D776D - failed 4.5:1 on all 3 light surfaces */
+    /* Ink. Deep Twilight carries the headings at 16.9:1; body steps back to a
+       softer navy so a page of text is not shouting. */
+    --ink: #03045e;
+    --ink-2: #13294B;
+    --muted: #39566E;
+    --faint: #4A6478;
 
-    --line: #E4E1DA;
-    --line-2: #CDC8BE;
+    --line: #D2E8F2;
+    --line-2: #A9CFE2;
 
-    --accent: #8E361C;        /* accent as TEXT - 7.41:1 on page */
-    --accent-solid: #B04525;  /* accent as FILL */
-    --accent-hover: #8E361C;
-    --accent-tint: #FAE4DB;
-    --accent-on-tint: #6E2A16;
-    --ring: #B04525;
+    /* Bright Teal Blue is the accent. As TEXT it is darkened one step to clear
+       4.5:1 on all three surfaces; as a FILL it stays at the brief's value. */
+    --accent: #0066A0;        /* 5.86 page · 6.16 card · 5.45 sunk */
+    --accent-solid: #0077b6;  /* fill; --on-accent sits on it at 4.87 */
+    --accent-hover: #005C8A;  /* 7.25 with --on-accent */
+    --accent-tint: #caf0f8;   /* Light Cyan, used flat as a chip ground */
+    --accent-on-tint: #03045e;/* 14.65 */
+    --on-accent: #FFFFFF;     /* text on an accent FILL */
+    --on-series: #FFFFFF;     /* text on a chart series fill (bar is #0077b6) */
+    --ring: #0077b6;
 
-    --ok: #0ca30c;
-    --ok-text: #006300;
-    --warn: #fab219;
-    --crit: #d03b3b;
+    --ok: #0E9F6E;
+    --ok-rgb: 14 159 110;
+    --ok-text: #046A3B;
+    --warn: #B06A00;
+    --crit: #B3261E;
 
-    /* chart roles */
-    --s1: #eb6834;
-    --s2: #2a78d6;
-    --s3: #1baf7a;
-    --seq-1: #86b6ef;
-    --seq-2: #5598e7;
-    --seq-3: #2a78d6;
-    --seq-4: #1c5cab;
-    --seq-5: #104281;
+    /* Chart roles. Series are drawn from the same five colours as the brand -
+       separated by LIGHTNESS, not hue, so they survive colour-vision deficiency
+       and still read as one family. */
+    --s1: #0077b6;
+    --s2: #03045e;
+    --s3: #4A6478;
+    --seq-1: #caf0f8;
+    --seq-2: #90e0ef;
+    --seq-3: #00b4d8;
+    --seq-4: #0077b6;
+    --seq-5: #03045e;
 
-    --shadow-col: 28 20 14;
+    --shadow-col: 3 24 48;    /* tinted to the palette, never neutral black */
 
     /* motion - "weighted settle": arrive, decelerate, stop. Never bounce. */
     --ease: cubic-bezier(.16, 1, .3, 1);
@@ -60,35 +71,44 @@
   .dark {
     color-scheme: dark;
 
-    --page: #0F0D0B;
-    --card: #191613;
-    --sunk: #141210;
+    --page: #04081C;
+    --card: #0A1433;
+    --sunk: #020617;
 
     --ink: #FFFFFF;
-    --ink-2: #E4E1DA;
-    --muted: #A6A096;
-    --faint: #938D82;   /* was #7D776D - failed 4.5:1 on all 3 dark surfaces */
+    --ink-2: #caf0f8;         /* Light Cyan reads as body text at 16.4:1 */
+    --muted: #90B8CC;
+    --faint: #7FA8BE;
 
-    --line: #2A2623;
-    --line-2: #443F3A;
+    --line: #13244A;
+    --line-2: #24406B;
 
-    --accent: #EC9F84;        /* 9.11:1 on dark page */
-    --accent-solid: #B04525;  /* white text 5.64:1 - #CE5B34 gave only 4.06:1 */
-    --accent-hover: #C25430;  /* lighter on hover, white text still 4.56:1 */
-    --accent-tint: #4E1F11;
-    --accent-on-tint: #F4C6B4;
-    --ring: #E07C58;
+    /* The primary button INVERTS in dark: a bright cyan fill with Deep Twilight
+       text. Lightening a cyan while keeping white text drops to 3.58:1, so the
+       fill carries the dark ink instead. */
+    --accent: #00b4d8;        /* 8.06 page · 7.34 card */
+    --accent-solid: #00b4d8;
+    --accent-hover: #90e0ef;
+    --accent-tint: #03045e;
+    --accent-on-tint: #90e0ef;/* 11.92 */
+    --on-accent: #03045e;     /* 7.20 on surf · 11.92 on frost */
+    --on-series: #03045e;     /* text on a chart series fill (bar is #00b4d8) */
+    --ring: #00b4d8;
 
-    --ok-text: #0ca30c;
+    --ok: #3ED48F;
+    --ok-rgb: 62 212 143;
+    --ok-text: #3ED48F;
+    --warn: #F5B942;
+    --crit: #FF6B61;
 
-    --s1: #d95926;
-    --s2: #3987e5;
-    --s3: #199e70;
-    --seq-1: #cde2fb;
-    --seq-2: #9ec5f4;
-    --seq-3: #6da7ec;
-    --seq-4: #3987e5;
-    --seq-5: #184f95;
+    --s1: #00b4d8;
+    --s2: #90e0ef;
+    --s3: #7FA8BE;
+    --seq-1: #03045e;
+    --seq-2: #0077b6;
+    --seq-3: #00b4d8;
+    --seq-4: #90e0ef;
+    --seq-5: #caf0f8;
 
     --shadow-col: 0 0 0;
   }
@@ -144,7 +164,7 @@
     top: -100px;
     min-height: 44px;
     background: var(--accent-solid);
-    color: #fff;
+    color: var(--on-accent);
     border-radius: 12px;
     transition: top var(--dur-ui) var(--ease);
   }
@@ -224,7 +244,7 @@
   }
   .btn-primary {
     background: var(--accent-solid);
-    color: #fff;
+    color: var(--on-accent);
     box-shadow: 0 1px 2px rgb(var(--shadow-col) / 0.18);
   }
   .btn-primary:hover {
@@ -354,7 +374,7 @@
   .filter-btn[aria-pressed='true'] {
     background: var(--accent-solid);
     border-color: var(--accent-solid);
-    color: #fff;
+    color: var(--on-accent);
   }
 
   /* --- KPI tiles: metrics lifted out of prose -------------------------- */
@@ -523,6 +543,57 @@
   stroke-dashoffset: 0;
   transition: stroke-dashoffset 1100ms var(--ease);
   transition-delay: var(--d, 120ms);
+}
+
+/* ==========================================================================
+   SIGNATURE MOMENT - the specimen plate resolving.
+
+   One orchestrated sequence, once, on load: cells arrive outward from the
+   diagonal, so the classifier's structure appears before its confusion does.
+   This is the page's single piece of non-interactive motion - scattered
+   per-section effects are deliberately avoided.
+
+   Pure CSS, so it still runs with JavaScript disabled, and `backwards` means
+   a cell is never left in a hidden state if the animation is cut short.
+   ========================================================================== */
+@keyframes plate-resolve {
+  from { opacity: 0; transform: scale(0.55); }
+  to   { opacity: 1; transform: none; }
+}
+.plate-cell {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: plate-resolve 460ms var(--ease) backwards;
+  animation-delay: calc(var(--pd, 0) * 1ms);
+}
+
+/* ==========================================================================
+   DATA MOTION - marks grow from their own baseline, so length reads as a
+   quantity being measured rather than decoration sliding in. No default state
+   is hidden: without the `.in` class the mark simply renders at full size.
+   ========================================================================== */
+@keyframes bar-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.bar-grow {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+.js .in .bar-grow {
+  animation: bar-grow 720ms var(--ease) backwards;
+  animation-delay: var(--d, 140ms);
+}
+
+/* A quiet pulse on the "open to work" dot - the one status that should catch
+   the eye. Three beats, then it stops rather than looping forever. */
+@keyframes status-ping {
+  0%   { box-shadow: 0 0 0 0 rgb(var(--ok-rgb, 14 159 110) / 0.55); }
+  70%  { box-shadow: 0 0 0 7px rgb(var(--ok-rgb, 14 159 110) / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(var(--ok-rgb, 14 159 110) / 0); }
+}
+.status-dot {
+  animation: status-ping 2.1s var(--ease-io) 3;
 }
 
 /* ==========================================================================
