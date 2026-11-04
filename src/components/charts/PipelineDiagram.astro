@@ -50,7 +50,7 @@ const BRANCH_INSET = 18;
 
 const captionByStatus: Record<string, string> = {
   measured: 'Structure of the running system. The figures shown are ones the project records.',
-  structural: 'Pipeline structure. No performance figures are shown for this project because none were recorded — the stages above are what the code actually does.',
+  structural: 'Pipeline structure. No performance figures are shown for this project because none were recorded: the stages above are what the code actually does.',
   method: 'Method structure only; it asserts no measured result.',
 };
 ---
@@ -115,7 +115,7 @@ const captionByStatus: Record<string, string> = {
     {branch && (
       <g>
         <text class="tick" x={PAD + BRANCH_INSET} y={branchHeaderY + 4} style="fill:var(--accent)">
-          ↳ {branch.label} — forks after {forkAfter}
+          ↳ {branch.label} · forks after {forkAfter}
         </text>
         {branch.stages.slice(0, -1).map((_, i) => (
           <line

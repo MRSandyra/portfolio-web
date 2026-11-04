@@ -377,6 +377,145 @@
     color: var(--on-accent);
   }
 
+  /* --- glow: radial accent wash, no new hues, for hero/exhibit depth ---- */
+  .glow {
+    position: relative;
+    isolation: isolate;
+  }
+  .glow::before {
+    content: '';
+    position: absolute;
+    inset: -14% -10%;
+    background: radial-gradient(55% 55% at 50% 18%,
+      color-mix(in srgb, var(--accent-solid) 26%, transparent) 0%, transparent 72%);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* --- specimen-frame: crop-mark corners, the "measured artifact" tell -- */
+  .specimen-frame {
+    position: relative;
+    padding: 16px;
+  }
+  .specimen-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--line-2), var(--line-2)) 0 0 / 15px 1.5px no-repeat,
+      linear-gradient(var(--line-2), var(--line-2)) 0 0 / 1.5px 15px no-repeat,
+      linear-gradient(var(--line-2), var(--line-2)) 100% 0 / 15px 1.5px no-repeat,
+      linear-gradient(var(--line-2), var(--line-2)) 100% 0 / 1.5px 15px no-repeat,
+      linear-gradient(var(--line-2), var(--line-2)) 0 100% / 15px 1.5px no-repeat,
+      linear-gradient(var(--line-2), var(--line-2)) 0 100% / 1.5px 15px no-repeat,
+      linear-gradient(var(--line-2), var(--line-2)) 100% 100% / 15px 1.5px no-repeat,
+      linear-gradient(var(--line-2), var(--line-2)) 100% 100% / 1.5px 15px no-repeat;
+  }
+
+  /* --- record numeral: the sequence index as a typographic object ------ */
+  .record-num {
+    @apply font-display;
+    font-size: clamp(2.25rem, 4vw, 3rem);
+    line-height: 1;
+    color: var(--line-2);
+    -webkit-text-stroke: 1px var(--line-2);
+    letter-spacing: -0.02em;
+  }
+
+  /* --- sequence link: connects featured records, echoes pipeline arrows  */
+  .seq-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: clamp(1.5rem, 4vw, 2.25rem);
+    color: var(--faint);
+  }
+  .seq-link::before {
+    content: '';
+    width: 1px;
+    height: 22px;
+    background: var(--line-2);
+  }
+
+  /* --- pipeline node: the lifecycle strip as connected stages ---------- */
+  .pipeline-node {
+    @apply flex items-center;
+    gap: 10px;
+    flex: 1 1 190px;
+    min-width: 0;
+    padding: 12px 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .pipeline-node[data-first] {
+    border-color: var(--accent-solid);
+  }
+  .pipeline-badge {
+    @apply inline-flex items-center justify-center font-mono font-semibold;
+    width: 24px;
+    height: 24px;
+    flex: none;
+    font-size: 10px;
+    border-radius: 999px;
+    background: var(--sunk);
+    border: 1px solid var(--line-2);
+    color: var(--accent);
+  }
+  .pipeline-node[data-first] .pipeline-badge {
+    background: var(--accent-solid);
+    border-color: var(--accent-solid);
+    color: var(--on-accent);
+  }
+  .pipeline-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 100%;
+    padding: 2px 0;
+    color: var(--line-2);
+  }
+  @media (min-width: 640px) {
+    .pipeline-arrow {
+      width: auto;
+      padding: 0 2px;
+    }
+  }
+
+  /* --- toolbox rail: groups read as connected stages, not a bare list -- */
+  @media (min-width: 640px) {
+    .toolbox-rail {
+      position: relative;
+      padding-left: 28px;
+    }
+    .toolbox-rail::before {
+      content: '';
+      position: absolute;
+      left: 9px;
+      top: 14px;
+      bottom: 14px;
+      width: 1px;
+      background: var(--line-2);
+    }
+    .toolbox-row {
+      position: relative;
+    }
+    .toolbox-row::before {
+      content: '';
+      position: absolute;
+      left: -24px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--sunk);
+      border: 1.5px solid var(--accent);
+    }
+  }
+
   /* --- KPI tiles: metrics lifted out of prose -------------------------- */
   .kpis {
     @apply grid;

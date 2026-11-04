@@ -32,7 +32,7 @@ const recordId = String(index + 1).padStart(2, '0');
   <!-- evidence -->
   {showVisual && (
     <div
-      class="flex items-center justify-center p-4 sm:p-5 min-w-0"
+      class={`flex items-center justify-center p-4 sm:p-5 min-w-0 ${isFeature ? 'glow' : ''}`}
       style="background:var(--sunk);border-bottom:1px solid var(--line)"
     >
       <div class="w-full">
@@ -43,6 +43,9 @@ const recordId = String(index + 1).padStart(2, '0');
 
   <!-- content -->
   <div class="p-6 sm:p-7 flex flex-col flex-1 min-w-0">
+    {isFeature && (
+      <div class="record-num mb-1" aria-hidden="true">{recordId}</div>
+    )}
     <div class="flex items-center gap-2.5 flex-wrap mb-3.5">
       <span class="chip-accent">{categories[0]}</span>
       <span class="font-mono" style="font-size:10px;letter-spacing:.1em;color:var(--faint)">
@@ -67,7 +70,8 @@ const recordId = String(index + 1).padStart(2, '0');
       {kpis.map((k: any) => (
         <div class="kpi">
           <b class="kpi-v">
-            {k.value}{k.delta && <span class="kpi-d">{k.delta}</span>}
+            <span data-count={isFeature ? k.value : undefined}>{k.value}</span>
+            {k.delta && <span class="kpi-d">{k.delta}</span>}
           </b>
           <span class="kpi-l">{k.label}</span>
         </div>
@@ -130,3 +134,40 @@ const recordId = String(index + 1).padStart(2, '0');
     color: var(--accent);
   }
 </style>
+
+<script>
+  /* KPI count-up for feature cards only. Reads the already-rendered value as
+     the animation target, so a failed script never leaves a blank number -
+     the static digit is correct from first paint. Astro dedupes this script
+     to one copy per page regardless of how many feature cards render. */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const els = document.querySelectorAll<HTMLElement>('[data-count]');
+  if (els.length && !reduce) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          io.unobserve(entry.target);
+          const el = entry.target as HTMLElement;
+          const raw = el.dataset.count ?? '';
+          const m = raw.match(/^([\d.,]+)(.*)$/);
+          if (!m) return;
+          const target = parseFloat(m[1].replace(/,/g, ''));
+          const decimals = (m[1].split('.')[1] ?? '').length;
+          const suffix = m[2];
+          const dur = 900;
+          const t0 = performance.now();
+          const tick = (now: number) => {
+            const p = Math.min(1, (now - t0) / dur);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = (target * eased).toFixed(decimals) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      },
+      { threshold: 0.4 }
+    );
+    els.forEach((el) => io.observe(el));
+  }
+</script>

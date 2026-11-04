@@ -1,9 +1,9 @@
-# Portfolio — Muhammad Rizky Sandyra
+# Portfolio: Muhammad Rizky Sandyra
 
 Data engineering, machine learning and analytics portfolio.
 Live at **[mrsandyra.netlify.app](https://mrsandyra.netlify.app/)**.
 
-A static Astro site: 12 project case studies, each carrying its own evidence —
+A static Astro site: 12 project case studies, each carrying its own evidence:
 a chart drawn from the project's real numbers, or an honest statement that no
 numbers were recorded. Nothing on the site is invented.
 
@@ -33,7 +33,7 @@ npm run dev
 | Script | What it does |
 |---|---|
 | `npm run dev` | Dev server on `localhost:4321` |
-| `npm run build` | Static build to `dist/` — 17 pages, sitemap, robots |
+| `npm run build` | Static build to `dist/`: 17 pages, sitemap, robots |
 | `npm run preview` | Serve the built output |
 | `npm run og` | Regenerate the 16 Open Graph images into `public/og/` |
 
@@ -77,7 +77,7 @@ scripts/og.mjs            Open Graph image generator (uses Astro's bundled sharp
 A `structural` project gets a pipeline diagram and a caption saying no
 performance figures exist. **It never gets a chart that implies it has some.**
 Promoting a visual to a fake chart would misrepresent the work to a recruiter,
-so don't — add the real numbers to the data file first, then change the status.
+so don't. Add the real numbers to the data file first, then change the status.
 
 The same applies to KPI tiles: every figure on the site traces back to a
 project's own README or description.
@@ -117,7 +117,7 @@ greys never read as a separate, colder family.
 --on-series   /* text sitting on a chart series FILL */
 ```
 
-Neither can be `var(--ink)`. The primary button **inverts** between modes —
+Neither can be `var(--ink)`. The primary button **inverts** between modes:
 light is a dark blue fill with white text (4.87:1), dark is a bright cyan fill
 with Deep Twilight text (7.20:1). A single ink value fails one mode or the
 other. Same for labels printed inside chart bars.
@@ -126,13 +126,13 @@ other. Same for labels printed inside chart bars.
 
 One orchestrated moment, not effects scattered across every section:
 
-- **`.plate-cell`** — the hero plate resolves outward from the diagonal, so the
+- **`.plate-cell`**: the hero plate resolves outward from the diagonal, so the
   structure the classifier gets right appears before the confusion around it.
   Pure CSS; runs without JS.
-- **`.bar-grow`** — chart bars grow from their own baseline when scrolled into
+- **`.bar-grow`**: chart bars grow from their own baseline when scrolled into
   view, so length reads as a quantity being measured.
-- **`.status-dot`** — the "open to work" dot pulses three times, then stops.
-- **`.rv`** — scroll reveal, varied by content type.
+- **`.status-dot`**: the "open to work" dot pulses three times, then stops.
+- **`.rv`**: scroll reveal, varied by content type.
 
 Everything is neutralised by a single `@media (prefers-reduced-motion: reduce)`
 block at the bottom of `global.css`.
@@ -142,8 +142,8 @@ block at the bottom of `global.css`.
 ## Accessibility
 
 The site is built to WCAG 2.1 AA and was verified by measuring **rendered**
-colours in the browser — both modes, HTML text and SVG `fill` text, with
-tinted and semi-transparent backgrounds composited — rather than by reading
+colours in the browser (both modes, HTML text and SVG `fill` text, with
+tinted and semi-transparent backgrounds composited) rather than by reading
 the stylesheet.
 
 Last full pass: **0 contrast failures** across 11 pages × 2 modes, **0px
@@ -153,7 +153,7 @@ every interactive element.
 
 > **Known gap:** these checks were run through browser automation during
 > development and are **not committed as an automated test**. Re-run them
-> manually after any colour or layout change — a passing `npm run build` says
+> manually after any colour or layout change: a passing `npm run build` says
 > nothing about contrast.
 
 ---
@@ -171,7 +171,7 @@ Things that already cost time once. Please read before changing them.
 
 - **Scroll reveal is gated behind a `.js` class** added by the inline head
   script. Without it, `.rv` elements render normally. Never write a rule that
-  hides content unless `.js` is present — a failed script would blank the page.
+  hides content unless `.js` is present: a failed script would blank the page.
 
 - **Open Graph images are committed, not generated during the Netlify build.**
   SVG text rasterisation depends on the fonts installed on the build host, so
@@ -192,7 +192,7 @@ Netlify builds `npm run build` and publishes `dist/`. `netlify.toml` also sets
 cache headers for hashed assets and OG images, plus `X-Content-Type-Options`
 and `Referrer-Policy`.
 
-The contact form uses **Netlify Forms** — detected at deploy time from the
+The contact form uses **Netlify Forms**, detected at deploy time from the
 `data-netlify="true"` attribute in the built HTML, with a honeypot field. It
 will not work on `localhost`; submissions only succeed on the deployed site.
 
