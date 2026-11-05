@@ -14,6 +14,7 @@ import DetectionLogic from './DetectionLogic.astro';
 import PipelineDiagram from './PipelineDiagram.astro';
 import CoverageChart from './CoverageChart.astro';
 import AccuracyMeter from './AccuracyMeter.astro';
+import NusaLensRouting from './NusaLensRouting.astro';
 
 export interface Props {
   project: any;
@@ -33,6 +34,7 @@ const asArchitecture = variant === 'architecture';
   )
 ) : (
   <>
+    {type === 'nusalens-routing' && <NusaLensRouting compact={compact} showCaption={showCaption} />}
     {type === 'roc' && <RocCurve compact={compact} />}
     {type === 'lorenz' && <LorenzCurve />}
     {type === 'detection-logic' && <DetectionLogic />}

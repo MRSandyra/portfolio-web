@@ -132,8 +132,8 @@ const pages = [
   },
   {
     file: 'projects',
-    eyebrow: 'Portfolio · 12 projects',
-    title: 'Twelve systems, with their evidence',
+    eyebrow: 'Portfolio · 13 projects',
+    title: 'Thirteen systems, with their evidence',
     meta: 'Governed pipelines, the models on top of them, and the analysis out of them',
   },
   {

@@ -153,6 +153,59 @@ export const projects = [
     },
   },
   {
+    slug: 'nusalens',
+    title: 'NusaLens: grounded answers about Indonesia',
+    shortTitle: 'NusaLens',
+    categories: ['Machine Learning & AI'],
+    featured: true,
+    summary:
+      'A local Indonesian question-answering system that combines World Bank indicators and indexed Wikipedia articles, exposes citations and SQL, and abstains when the evidence is not strong enough.',
+    kpis: [
+      { value: '+61.5%', label: 'Retrieval gain' },
+      { value: '99.2%', label: 'Routing accuracy' },
+      { value: '100%', label: 'Abstain recall' },
+    ],
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Ollama', 'Streamlit', 'Docker', 'HNSW'],
+    github: 'https://github.com/MRSandyra/NusaLens',
+    demo: '',
+    demoNote: 'Local demo · code only',
+    evidence: {
+      type: 'nusalens-routing',
+      status: 'measured',
+      note: 'The routing structure is from the running local system. The metrics in the tiles come from its traced evaluation reports.',
+      stages: [
+        { label: 'Question', detail: 'Indonesian' },
+        { label: 'Router', detail: 'rules + LLM fallback' },
+        { label: 'SQL and retrieval', detail: 'parallel paths' },
+        { label: 'Evidence gate', detail: 'confidence check' },
+        { label: 'Answer or abstain', detail: 'citations + SQL' },
+      ],
+    },
+    study: {
+      problem:
+        'Public information about Indonesia is split between structured indicators and unstructured documents. A direct LLM answer has no reliable way to retrieve the numbers, cite the source text, or admit that the available evidence does not support an answer.',
+      data:
+        'World Bank indicators provide the structured numeric source. Indexed Indonesian Wikipedia articles provide document evidence. The system keeps source chunks, executed SQL, and confidence separate from the generated response.',
+      approach: [
+        'A fast rule-based router classifies predictable phrasing, with a local LLM fallback for questions that do not match its patterns.',
+        'Text-to-SQL resolves entities, checks query cost with EXPLAIN, uses a read-only database role, and enforces a 5-second statement timeout.',
+        'Hybrid retrieval combines dense pgvector HNSW search with sparse search, RRF fusion, and cross-encoder reranking.',
+        'SQL and retrieval can run concurrently. An evidence gate abstains before synthesis when the evidence is empty or low-confidence.',
+        'A local Ollama model synthesizes only from returned evidence, exposing citations, SQL, and confidence with the final answer.',
+      ],
+      result:
+        'The production retrieval configuration lifts nDCG@10 from 0.390 to 0.630, a 61.5% gain. The 120-item end-to-end run records 99.2% routing accuracy, 100% abstain recall across 15 abstention cases, and 35 out of 35 text-to-SQL queries executed correctly.',
+      impact:
+        'The key output is not simply an answer. It is an answer whose evidence can be inspected, or an explicit refusal when that evidence is not sufficient. This keeps a fluent local model from becoming an untraceable source of plausible claims.',
+      broke: [
+        'Groundedness missed its 80% target. Fact coverage measured 68.6% on answered items, with the synthesizer sometimes denying a fact that appears verbatim in a top-ranked chunk.',
+        'Three prompt iterations did not improve groundedness. The v3 prompt over-abstained, while v4 matched the original fact coverage and recorded no abstentions in its follow-up trial.',
+        'The local LLM judge is not a release gate. Its best calibration reached 60% agreement against hand labels, below the 70% target.',
+        'DOC and HYBRID paths have a 31 to 46 second p95 latency, driven mainly by local generation and CPU reranking.',
+      ],
+    },
+  },
+  {
     slug: 'jakarta-air-quality-pipeline',
     title: 'Jakarta air quality pipeline',
     shortTitle: 'Jakarta Air Quality',

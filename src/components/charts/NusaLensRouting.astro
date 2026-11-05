@@ -1,0 +1,72 @@
+---
+export interface Props {
+  compact?: boolean;
+  showCaption?: boolean;
+}
+
+const { compact = false, showCaption = true } = Astro.props;
+const W = 620;
+const H = 334;
+---
+
+<figure class="m-0 w-full">
+  <svg
+    class="chart"
+    viewBox={`0 0 ${W} ${H}`}
+    role="img"
+    aria-label="NusaLens routing architecture. An Indonesian question reaches a rule-based router, then SQL and document retrieval run in parallel. An evidence gate either abstains or sends grounded evidence to a local synthesizer, which returns citations, SQL, and confidence."
+  >
+    <defs>
+      <marker id="nl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="var(--line-2)" />
+      </marker>
+    </defs>
+
+    <text class="alab" x="22" y="18">NUSALENS · EVIDENCE ROUTING</text>
+
+    <rect x="22" y="42" width="138" height="48" rx="10" fill="var(--card)" stroke="var(--accent-solid)" stroke-width="1.6" />
+    <text class="dlab" x="38" y="64" fill="var(--ink)">Question</text>
+    <text class="tick" x="38" y="79">Indonesian</text>
+
+    <rect x="222" y="42" width="174" height="48" rx="10" fill="var(--card)" stroke="var(--line-2)" />
+    <text class="dlab" x="238" y="64" fill="var(--ink)">Router</text>
+    <text class="tick" x="238" y="79">rules first · LLM fallback</text>
+
+    <rect x="222" y="142" width="174" height="52" rx="10" fill="var(--card)" stroke="var(--line-2)" />
+    <text class="dlab" x="238" y="164" fill="var(--ink)">Text-to-SQL</text>
+    <text class="tick" x="238" y="180">read-only · 5s timeout</text>
+
+    <rect x="222" y="236" width="174" height="52" rx="10" fill="var(--card)" stroke="var(--line-2)" />
+    <text class="dlab" x="238" y="258" fill="var(--ink)">Hybrid retrieval</text>
+    <text class="tick" x="238" y="274">pgvector · RRF · rerank</text>
+
+    <rect x="458" y="142" width="140" height="52" rx="10" fill="var(--card)" stroke="var(--line-2)" />
+    <text class="dlab" x="474" y="164" fill="var(--ink)">Evidence gate</text>
+    <text class="tick" x="474" y="180">empty or low confidence?</text>
+
+    <rect x="458" y="236" width="140" height="52" rx="10" fill="var(--sunk)" stroke="var(--line-2)" />
+    <text class="dlab" x="474" y="258" fill="var(--ink)">Abstain</text>
+    <text class="tick" x="474" y="274">no invented answer</text>
+
+    <rect x="458" y="42" width="140" height="48" rx="10" fill="var(--card)" stroke="var(--line-2)" />
+    <text class="dlab" x="474" y="64" fill="var(--ink)">Answer</text>
+    <text class="tick" x="474" y="79">citations · SQL · confidence</text>
+
+    <line x1="162" y1="66" x2="220" y2="66" class="draw" style="--len:60" stroke="var(--line-2)" stroke-width="1.5" marker-end="url(#nl-arrow)" />
+    <path d="M309 92 V140" class="draw" style="--len:50" fill="none" stroke="var(--line-2)" stroke-width="1.5" marker-end="url(#nl-arrow)" />
+    <path d="M309 92 V234" class="draw" style="--len:142;--d:90ms" fill="none" stroke="var(--line-2)" stroke-width="1.5" marker-end="url(#nl-arrow)" />
+    <path d="M398 168 H456" class="draw" style="--len:60;--d:130ms" fill="none" stroke="var(--line-2)" stroke-width="1.5" marker-end="url(#nl-arrow)" />
+    <path d="M398 262 H426 V194 H456" class="draw" style="--len:96;--d:180ms" fill="none" stroke="var(--line-2)" stroke-width="1.5" marker-end="url(#nl-arrow)" />
+    <path d="M528 140 V92" class="draw" style="--len:50;--d:230ms" fill="none" stroke="var(--accent-solid)" stroke-width="1.6" marker-end="url(#nl-arrow)" />
+    <path d="M528 196 V234" class="draw" style="--len:40;--d:230ms" fill="none" stroke="var(--line-2)" stroke-width="1.5" marker-end="url(#nl-arrow)" />
+
+    <text class="tick" x="410" y="128" style="fill:var(--accent)">evidence found</text>
+    <text class="tick" x="540" y="218">no</text>
+  </svg>
+
+  {showCaption && (
+    <figcaption class="text-sm mt-3" style="color:var(--muted);max-width:62ch">
+      <b style="color:var(--ink)">Evidence route.</b> SQL and document retrieval are separated from synthesis so each answer can expose its sources, query, and confidence. Low-confidence paths abstain instead of guessing.
+    </figcaption>
+  )}
+</figure>

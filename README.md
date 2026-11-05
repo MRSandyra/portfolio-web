@@ -3,7 +3,7 @@
 Data engineering, machine learning and analytics portfolio.
 Live at **[mrsandyra.netlify.app](https://mrsandyra.netlify.app/)**.
 
-A static Astro site: 12 project case studies, each carrying its own evidence:
+A static Astro site: 13 project case studies, each carrying its own evidence:
 a chart drawn from the project's real numbers, or an honest statement that no
 numbers were recorded. Nothing on the site is invented.
 
@@ -43,7 +43,7 @@ npm run dev
 
 ```
 src/
-  data/projects.js        Single source of truth for all 12 projects
+  data/projects.js        Single source of truth for all 13 projects
   layouts/Layout.astro    Head, SEO, JSON-LD, theme script, reveal observer
   pages/
     index.astro           Hero, lifecycle, stats, featured work, toolbox, about
@@ -70,7 +70,7 @@ scripts/og.mjs            Open Graph image generator (uses Astro's bundled sharp
 
 | Status | Meaning | Count |
 |---|---|---|
-| `measured` | The visual is drawn from numbers the project actually reports | 7 |
+| `measured` | The visual is drawn from numbers the project actually reports | 8 |
 | `method` | The visual explains a technique and asserts no result | 1 |
 | `structural` | No numbers were recorded, so the visual shows verifiable structure only | 4 |
 

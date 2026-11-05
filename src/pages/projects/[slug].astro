@@ -17,7 +17,7 @@ const prev = projects[(index - 1 + projects.length) % projects.length];
 const next = projects[(index + 1) % projects.length];
 const recordId = String(index + 1).padStart(2, '0');
 /* A project whose card visual is a chart still has an architecture worth showing. */
-const hasSeparateArchitecture = Boolean(evidence?.stages) && evidence.type !== 'pipeline';
+const hasSeparateArchitecture = Boolean(evidence?.stages) && !['pipeline', 'nusalens-routing'].includes(evidence.type);
 
 const sections = [
   { key: 'problem', label: 'Problem', body: study.problem },
