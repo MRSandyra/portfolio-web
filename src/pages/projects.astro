@@ -5,13 +5,6 @@ import { projects, CATEGORIES } from '../data/projects.js';
 
 const featured = projects.filter((p) => p.featured);
 const rest = projects.filter((p) => !p.featured);
-const evidence = projects.reduce(
-  (totals, project) => {
-    totals[project.evidence.status] = (totals[project.evidence.status] ?? 0) + 1;
-    return totals;
-  },
-  {} as Record<string, number>,
-);
 
 /* Only offer a filter for categories that actually have projects behind them. */
 const usable = CATEGORIES.filter((c) => projects.some((p) => p.categories.includes(c)));
@@ -19,7 +12,7 @@ const usable = CATEGORIES.filter((c) => projects.some((p) => p.categories.includ
 
 <Layout
   title="Projects"
-  description={`${projects.length} projects by Muhammad Rizky Sandyra across data engineering, machine learning, applied systems and analytics: governed pipelines on Airflow, Kafka, Spark and dbt, plus the models and dashboards built on them.`}
+  description={`${projects.length} projects by Muhammad Rizky Sandyra across data analysis, machine learning, applied AI and software development.`}
   ogImage="/og/projects.png"
 >
   <section class="shell band-lg">
@@ -29,13 +22,12 @@ const usable = CATEGORIES.filter((c) => projects.some((p) => p.categories.includ
         Selected <em style="font-style:italic;color:var(--accent)">projects</em>
       </h1>
       <p class="text-lg mt-6 mb-0 rv rv-up" style="--d:160ms;color:var(--muted);max-width:58ch">
-        {projects.length} systems across the data lifecycle: governed ingestion pipelines, the
-        models that run on them, and the analysis that comes out. Each card carries its own
-        evidence rather than a stock thumbnail, and says plainly where that evidence stops.
+        {projects.length} projects across data analysis, machine learning, applied AI and software
+        development. Each one starts with a practical question—finding insight, building a useful
+        application, or making information easier to use.
       </p>
       <p class="font-mono text-xs mt-5 mb-0 rv rv-up" style="--d:190ms;color:var(--muted);letter-spacing:.04em;line-height:1.7">
-        {evidence.measured ?? 0} measured records · {evidence.method ?? 0} method record{(evidence.method ?? 0) === 1 ? '' : 's'} ·
-        {evidence.structural ?? 0} structural record{(evidence.structural ?? 0) === 1 ? '' : 's'}
+        Data analysis · machine learning &amp; applied AI · software development · data engineering
       </p>
     </div>
 

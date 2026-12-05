@@ -4,22 +4,11 @@ import SpecimenPlate from '../components/SpecimenPlate.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { featuredProjects, projects } from '../data/projects.js';
 
-/* Every figure below is traceable to a project on this site.
-   Keep the overview coupled to the portfolio record so it cannot become stale
-   when a new case study is added. */
-const evidence = projects.reduce(
-  (totals, project) => {
-    totals[project.evidence.status] = (totals[project.evidence.status] ?? 0) + 1;
-    return totals;
-  },
-  {} as Record<string, number>,
-);
-
 const stats = [
   { value: '6.36M', label: 'Transactions processed' },
   { value: '311K', label: 'Events streamed, never loaded' },
   { value: '159', label: 'dbt tests blocking pipelines' },
-  { value: String(projects.length), label: 'Project case studies' },
+  { value: String(projects.length), label: 'Portfolio projects' },
 ];
 
 /* The spine: one job title does not cover this, the lifecycle does. */
@@ -31,7 +20,7 @@ const lifecycle = [
   'Deployment',
 ];
 
-const roles = ['Data Engineer', 'Data Scientist', 'ML Engineer', 'Data Analyst'];
+const roles = ['Data Analysis', 'Machine Learning', 'Applied AI', 'Software Development'];
 
 /* Same spec-sheet treatment as before, widened to cover the data engineering
    stack that the site previously left out entirely. Every tool here appears in
@@ -51,7 +40,7 @@ const toolCount = toolbox.reduce((n, g) => n + g.items.length, 0);
 
 <Layout
   title="Home"
-  description="Muhammad Rizky Sandyra, data engineer and data scientist. Governed pipelines on Airflow, Kafka, Spark and dbt; machine learning from chest X-ray classification to streamed match analytics. From raw data to deployed intelligence."
+  description="Muhammad Rizky Sandyra’s portfolio of projects in data analysis, machine learning, applied AI and software development."
 >
   <!-- ============ HERO ============ -->
   <section class="shell band-lg">
@@ -91,18 +80,17 @@ const toolCount = toolbox.reduce((n, g) => n + g.items.length, 0);
           class="font-display m-0 mt-7 rv rv-up"
           style="--d:200ms;color:var(--ink);font-size:clamp(1.5rem,4vw,2.25rem);line-height:1.2;letter-spacing:-.02em"
         >
-          Data products with <em style="font-style:italic;color:var(--accent)">evidence attached</em>.
+          Turning data into <em style="font-style:italic;color:var(--accent)">useful applications</em>.
         </p>
 
         <p class="text-lg mt-6 mb-0 max-w-measure rv rv-up" style="--d:240ms;color:var(--muted)">
-          I build governed ingestion pipelines on Airflow, Kafka and dbt, then the
-          models and decision surfaces that run on top of them. Each case study records
-          the data, the method, the result, and the limits behind the claim.
+          I build projects across data analysis, artificial intelligence and software
+          development—turning complex data into clear insights, useful tools and practical
+          solutions.
         </p>
 
         <p class="font-mono text-xs mt-5 mb-0 rv rv-up" style="--d:270ms;color:var(--muted);letter-spacing:.04em;line-height:1.7">
-          {projects.length} project records · {evidence.measured ?? 0} with measured results ·
-          {(evidence.method ?? 0) + (evidence.structural ?? 0)} transparent about method or structure
+          {projects.length} projects · data analysis · machine learning &amp; applied AI · software development
         </p>
 
         <div class="flex flex-wrap items-center gap-3.5 mt-8 rv rv-up" style="--d:300ms">
@@ -127,7 +115,7 @@ const toolCount = toolbox.reduce((n, g) => n + g.items.length, 0);
   <!-- ============ LIFECYCLE ============ -->
   <section class="band-tight" style="border-top:1px solid var(--line);background:var(--sunk)">
     <div class="shell">
-      <p class="eyebrow m-0 mb-6 rv rv-up">The work, end to end</p>
+      <p class="eyebrow m-0 mb-6 rv rv-up">From questions to useful applications</p>
       <ol class="flex flex-col sm:flex-row sm:flex-wrap list-none m-0 p-0 rv rv-up" style="--d:60ms;gap:10px">
         {lifecycle.map((step, i) => (
           <Fragment>
@@ -169,7 +157,7 @@ const toolCount = toolbox.reduce((n, g) => n + g.items.length, 0);
       <div class="rv rv-up">
         <p class="eyebrow m-0">Selected work</p>
         <h2 class="mt-3.5 mb-0" style="font-size:clamp(1.875rem,5vw,2.75rem)">
-          Three systems, with the record behind them
+          Selected projects, built for real questions
         </h2>
       </div>
       <a href="/projects" class="btn btn-link rv rv-up" style="--d:80ms">
@@ -238,9 +226,8 @@ const toolCount = toolbox.reduce((n, g) => n + g.items.length, 0);
       </blockquote>
       <p class="mt-7 mb-0 rv rv-up" style="--d:160ms;color:var(--muted);max-width:60ch">
         Computer Science graduate from Universitas Negeri Padang, based in Padang, West Sumatera.
-        I work across the whole data lifecycle: governed ingestion with lineage and data
-        contracts, warehouses guarded by tests that fail the build rather than the reader,
-        models that survive a leakage audit, and dashboards that say where the gaps are.
+        My work spans data analysis, machine learning, applied AI and software development—from
+        understanding feedback and market trends to building tools that make information easier to use.
       </p>
       <div class="flex flex-wrap gap-3.5 mt-9 rv rv-up" style="--d:220ms">
         <a href="/contact" class="btn btn-primary">Get in touch</a>
