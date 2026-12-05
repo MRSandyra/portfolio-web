@@ -206,6 +206,52 @@ export const projects = [
     },
   },
   {
+    slug: 'fulfilliq',
+    title: 'FulfillIQ: cloud delivery performance dashboard',
+    shortTitle: 'FulfillIQ',
+    categories: ['Data Engineering', 'Applied Systems'],
+    featured: true,
+    summary:
+      'A cloud delivery-performance dashboard backed by a replay-safe AWS pipeline, an independent DuckDB reference, and a one-row-per-order model that keeps local and cloud results reconciled.',
+    kpis: [
+      { value: '98,665', label: 'Orders reconciled' },
+      { value: '96,384', label: 'Eligible deliveries' },
+      { value: '6.71%', label: 'Late-delivery rate' },
+    ],
+    stack: ['Python', 'DuckDB', 'AWS', 'Terraform', 'React', 'TypeScript', 'Vite'],
+    github: 'https://github.com/MRSandyra/fulfilliq',
+    demo: '',
+    demoNote: 'React dashboard · run locally',
+    evidence: {
+      type: 'pipeline',
+      status: 'measured',
+      note: 'The independent DuckDB reference and AWS pipeline produce the same reported delivery metrics.',
+      stages: [
+        { label: 'Order model', detail: 'one row per order' },
+        { label: 'AWS pipeline', detail: 'replay-safe' },
+        { label: 'DuckDB reference', detail: 'independent check' },
+        { label: 'Aggregate API', detail: 'no row-level browser data' },
+        { label: 'React dashboard', detail: 'delivery metrics' },
+      ],
+    },
+    study: {
+      problem:
+        'Delivery metrics become difficult to trust when local analysis, cloud processing and dashboard definitions drift apart. A dashboard is useful only when each layer is calculating the same thing.',
+      data:
+        'A one-row-per-order model covering 98,665 orders and 96,384 eligible deliveries. The browser dashboard receives aggregate data only, keeping the detailed records in the pipeline rather than the client.',
+      approach: [
+        'Built a replay-safe AWS pipeline around a one-row-per-order delivery model.',
+        'Kept an independent DuckDB reference so the cloud output could be checked rather than assumed correct.',
+        'Served only aggregate delivery metrics to a React dashboard, separating the decision surface from row-level data.',
+        'Provisioned the cloud infrastructure with Terraform and kept the dashboard implementation in TypeScript and Vite.',
+      ],
+      result:
+        'Local and AWS results reconciled exactly across 98,665 orders and 96,384 eligible deliveries, reporting the same 6.71% late-delivery rate. All 987 placement batches and 964 outcome batches completed without full-run quarantine records.',
+      impact:
+        'The useful result is a dashboard whose delivery metrics can be traced back to an independently reconciled reference, reducing the chance that a cloud implementation changes the decision being presented.',
+    },
+  },
+  {
     slug: 'jakarta-air-quality-pipeline',
     title: 'Jakarta air quality pipeline',
     shortTitle: 'Jakarta Air Quality',
