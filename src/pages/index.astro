@@ -5,12 +5,21 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { featuredProjects, projects } from '../data/projects.js';
 
 /* Every figure below is traceable to a project on this site.
-   159 blocking dbt tests = 134 PanganWatch + 14 Fraud + 11 Jakarta. */
+   Keep the overview coupled to the portfolio record so it cannot become stale
+   when a new case study is added. */
+const evidence = projects.reduce(
+  (totals, project) => {
+    totals[project.evidence.status] = (totals[project.evidence.status] ?? 0) + 1;
+    return totals;
+  },
+  {} as Record<string, number>,
+);
+
 const stats = [
   { value: '6.36M', label: 'Transactions processed' },
   { value: '311K', label: 'Events streamed, never loaded' },
   { value: '159', label: 'dbt tests blocking pipelines' },
-  { value: '13', label: 'End-to-end projects' },
+  { value: String(projects.length), label: 'Project case studies' },
 ];
 
 /* The spine: one job title does not cover this, the lifecycle does. */
@@ -82,12 +91,18 @@ const toolCount = toolbox.reduce((n, g) => n + g.items.length, 0);
           class="font-display m-0 mt-7 rv rv-up"
           style="--d:200ms;color:var(--ink);font-size:clamp(1.5rem,4vw,2.25rem);line-height:1.2;letter-spacing:-.02em"
         >
-          From raw data to <em style="font-style:italic;color:var(--accent)">deployed intelligence</em>.
+          Data products with <em style="font-style:italic;color:var(--accent)">evidence attached</em>.
         </p>
 
         <p class="text-lg mt-6 mb-0 max-w-measure rv rv-up" style="--d:240ms;color:var(--muted)">
-          I build the whole path, governed ingestion pipelines on Airflow, Kafka and dbt,
-          then the models that run on top of them and the dashboards people actually read.
+          I build governed ingestion pipelines on Airflow, Kafka and dbt, then the
+          models and decision surfaces that run on top of them. Each case study records
+          the data, the method, the result, and the limits behind the claim.
+        </p>
+
+        <p class="font-mono text-xs mt-5 mb-0 rv rv-up" style="--d:270ms;color:var(--muted);letter-spacing:.04em;line-height:1.7">
+          {projects.length} project records · {evidence.measured ?? 0} with measured results ·
+          {(evidence.method ?? 0) + (evidence.structural ?? 0)} transparent about method or structure
         </p>
 
         <div class="flex flex-wrap items-center gap-3.5 mt-8 rv rv-up" style="--d:300ms">
@@ -112,7 +127,7 @@ const toolCount = toolbox.reduce((n, g) => n + g.items.length, 0);
   <!-- ============ LIFECYCLE ============ -->
   <section class="band-tight" style="border-top:1px solid var(--line);background:var(--sunk)">
     <div class="shell">
-      <p class="eyebrow m-0 mb-6 rv rv-up">The path I work across</p>
+      <p class="eyebrow m-0 mb-6 rv rv-up">The work, end to end</p>
       <ol class="flex flex-col sm:flex-row sm:flex-wrap list-none m-0 p-0 rv rv-up" style="--d:60ms;gap:10px">
         {lifecycle.map((step, i) => (
           <Fragment>
@@ -154,11 +169,11 @@ const toolCount = toolbox.reduce((n, g) => n + g.items.length, 0);
       <div class="rv rv-up">
         <p class="eyebrow m-0">Selected work</p>
         <h2 class="mt-3.5 mb-0" style="font-size:clamp(1.875rem,5vw,2.75rem)">
-          Three systems, with their evidence
+          Three systems, with the record behind them
         </h2>
       </div>
       <a href="/projects" class="btn btn-link rv rv-up" style="--d:80ms">
-        All thirteen projects
+        All {projects.length} projects
         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
         </svg>
