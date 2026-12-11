@@ -1,237 +1,45 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import SpecimenPlate from '../components/SpecimenPlate.astro';
+import Arrow from '../components/Arrow.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { featuredProjects, projects } from '../data/projects.js';
-
-const stats = [
-  { value: '6.36M', label: 'Transactions processed' },
-  { value: '311K', label: 'Events streamed, never loaded' },
-  { value: '159', label: 'dbt tests blocking pipelines' },
-  { value: String(projects.length), label: 'Portfolio projects' },
+import { projects } from '../data/projects.js';
+const selected = ['panganwatch', 'nusalens', 'fraud-transaction-risk-pipeline', 'fulfilliq'].map(slug => projects.find(project => project.slug === slug)!);
+const questions = [
+  { slug: 'panganwatch', question: 'Can you trust this price?', name: 'PanganWatch', discipline: 'Data engineering' },
+  { slug: 'nusalens', question: 'When should AI say “I don’t know”?', name: 'NusaLens', discipline: 'Applied AI' },
+  { slug: 'fulfilliq', question: 'Will the totals survive a replay?', name: 'FulfillIQ', discipline: 'Cloud analytics' },
 ];
-
-/* The spine: one job title does not cover this, the lifecycle does. */
-const lifecycle = [
-  'Ingestion',
-  'Cleaning & features',
-  'Modelling',
-  'Interpretation',
-  'Deployment',
-];
-
-const roles = ['Data & ML Engineering', 'Analytics Engineering', 'Applied AI'];
-
-/* Same spec-sheet treatment as before, widened to cover the data engineering
-   stack that the site previously left out entirely. Every tool here appears in
-   a project on this site. */
-const toolbox = [
-  { group: 'Languages', items: ['Python', 'SQL', 'PHP'] },
-  { group: 'Orchestration & streaming', items: ['Airflow', 'Kafka', 'Redpanda', 'Spark'] },
-  { group: 'Storage & warehouse', items: ['PostgreSQL', 'MongoDB', 'ClickHouse', 'DuckDB', 'MinIO'] },
-  { group: 'Transformation & quality', items: ['dbt', 'Pydantic', 'Pandas', 'NumPy', 'Regex'] },
-  { group: 'ML & deep learning', items: ['TensorFlow', 'Keras', 'Scikit-learn', 'XGBoost', 'SHAP', 'DenseNet-169'] },
-  { group: 'Visualization', items: ['Tableau', 'Superset', 'Metabase', 'Streamlit', 'Plotly', 'Seaborn'] },
-  { group: 'Web & ops', items: ['Laravel', 'Docker', 'Git', 'pytest'] },
-];
-
-const toolCount = toolbox.reduce((n, g) => n + g.items.length, 0);
 ---
-
-<Layout
-  title="Home"
-  description="Rizky Sandyra’s Data & AI portfolio: reliable data products, analytics engineering and applied AI for decisions people can act on."
->
-  <!-- ============ HERO ============ -->
-  <section class="shell band-lg">
-    <div class="grid gap-10 lg:gap-14 items-end lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+<Layout title="Data & AI" description="Rizky Sandyra builds data pipelines, analytics, and applied AI that make their sources, assumptions, and limits visible. Explore the work and the decisions behind it.">
+  <div data-hero>
+    <section class="shell hero" aria-labelledby="hero-title">
       <div>
-        <p class="font-mono text-xs uppercase flex items-center gap-3 flex-wrap m-0 rv rv-up"
-           style="letter-spacing:.14em;line-height:1">
-          <span style="color:var(--faint)">Padang, Indonesia</span>
-          <span class="inline-flex items-center gap-1.5 font-medium" style="color:var(--ok-text)">
-            <span aria-hidden="true" class="status-dot" style="width:6px;height:6px;border-radius:99px;background:var(--ok);display:block"></span>
-            Open to work
-          </span>
-        </p>
-
-        <h1
-          class="mt-5 mb-0 rv rv-wipe"
-          style="--d:80ms;font-size:clamp(2.75rem,8.2vw,4.125rem);letter-spacing:-.03em;line-height:1.04"
-        >
-          Muhammad<em class="block not-italic" style="font-style:italic;color:var(--accent)">Rizky Sandyra</em>
+        <h1 id="hero-title" class="hero-title">
+          <span class="hero-line"><span data-hero-line>Data you can trace.</span></span>
+          <span class="hero-line"><span data-hero-line>AI you can</span></span>
+          <span class="hero-line"><span data-hero-line><em>question.</em></span></span>
         </h1>
-
-        <ul
-          class="flex flex-wrap list-none m-0 mt-7 p-0 rv rv-up"
-          style="--d:160ms;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"
-        >
-          {roles.map((r, i) => (
-            <li
-              class="flex items-center font-mono text-xs font-medium whitespace-nowrap"
-              style={`flex:1 1 auto;padding:12px 16px 12px ${i === 0 ? '0' : '16px'};letter-spacing:.04em;color:var(--ink-2);${i > 0 ? 'border-left:1px solid var(--line)' : ''}`}
-            >
-              {r}
-            </li>
-          ))}
-        </ul>
-
-        <p
-          class="font-display m-0 mt-7 rv rv-up"
-          style="--d:200ms;color:var(--ink);font-size:clamp(1.5rem,4vw,2.25rem);line-height:1.2;letter-spacing:-.02em"
-        >
-          Reliable data products for <em style="font-style:italic;color:var(--accent)">better decisions</em>.
-        </p>
-
-        <p class="text-lg mt-6 mb-0 max-w-measure rv rv-up" style="--d:240ms;color:var(--muted)">
-          I build reliable data products that turn complex information into decisions people
-          can act on—from governed platforms and cloud analytics to applied AI and dashboards.
-        </p>
-
-        <p class="font-mono text-xs mt-5 mb-0 rv rv-up" style="--d:270ms;color:var(--muted);letter-spacing:.04em;line-height:1.7">
-          {projects.length} projects · data &amp; ML engineering · analytics engineering · applied AI
-        </p>
-
-        <div class="flex flex-wrap items-center gap-3.5 mt-8 rv rv-up" style="--d:300ms">
-          <a href="/projects" class="btn btn-primary">See the evidence</a>
-          <a href="/resume" class="btn btn-link">
-            Download CV
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0l-5-5m5 5l5-5M4 20h16" />
-            </svg>
-          </a>
+        <p class="hero-copy">I build data pipelines, analytics, and applied AI that make their sources, assumptions, and limits visible.</p>
+        <div class="actions">
+          <a href="#work" class="text-link"><span>Explore the work</span><Arrow /></a>
+          <a href="/resume" class="text-link"><span>Read my CV</span><Arrow /></a>
         </div>
       </div>
-
-      <div class="rv rv-scale glow" style="--d:200ms">
-        <div class="specimen-frame">
-          <SpecimenPlate />
-        </div>
-      </div>
-    </div>
+      <ul class="hero-index" aria-label="Start with a project question">
+        {questions.map(project => <li><a href={`/projects/${project.slug}`}><strong>{project.question}</strong><small>{project.name} · {project.discipline}</small></a></li>)}
+      </ul>
+    </section>
+    <div class="shell"><div class="hero-rule" aria-hidden="true"></div></div>
+  </div>
+  <section id="work" class="shell work-section" aria-labelledby="work-heading">
+    <div class="section-heading"><h2 id="work-heading">Selected work</h2><a href="/projects" class="text-link"><span>All projects</span><Arrow /></a></div>
+    <div class="work-grid">{selected.map(project => <ProjectCard project={project} />)}</div>
   </section>
-
-  <!-- ============ LIFECYCLE ============ -->
-  <section class="band-tight" style="border-top:1px solid var(--line);background:var(--sunk)">
-    <div class="shell">
-      <p class="eyebrow m-0 mb-6 rv rv-up">From data to decisions</p>
-      <ol class="flex flex-col sm:flex-row sm:flex-wrap list-none m-0 p-0 rv rv-up" style="--d:60ms;gap:10px">
-        {lifecycle.map((step, i) => (
-          <Fragment>
-            <li class="pipeline-node" data-first={i === 0 ? '' : undefined}>
-              <span class="pipeline-badge" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <span class="text-sm" style="color:var(--ink-2)">{step}</span>
-            </li>
-            {i < lifecycle.length - 1 && (
-              <li class="pipeline-arrow" aria-hidden="true">
-                <svg class="w-3.5 h-3.5 rotate-90 sm:rotate-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </li>
-            )}
-          </Fragment>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- ============ STATS ============ -->
-  <section class="band-tight" style="border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-    <div class="shell grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-9">
-      {stats.map((s, i) => (
-        <div class="rv rv-scale min-w-0" style={`--d:${i * 50}ms`}>
-          <div
-            class="font-display"
-            style="color:var(--ink);font-size:clamp(1.875rem,5vw,2.75rem);line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums"
-          ><span data-count={s.value}>{s.value}</span></div>
-          <div class="font-mono text-xs mt-2" style="color:var(--muted);letter-spacing:.04em">{s.label}</div>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- ============ FEATURED WORK ============ -->
-  <section class="shell band">
-    <div class="flex flex-wrap items-end justify-between gap-5 mb-10">
-      <div class="rv rv-up">
-        <p class="eyebrow m-0">Selected work</p>
-        <h2 class="mt-3.5 mb-0" style="font-size:clamp(1.875rem,5vw,2.75rem)">
-          Selected work, built to support decisions
-        </h2>
-      </div>
-      <a href="/projects" class="btn btn-link rv rv-up" style="--d:80ms">
-        All {projects.length} projects
-        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
-        </svg>
-      </a>
-    </div>
-
-    <div class="flex flex-col gap-6">
-      {featuredProjects.map((p, i) => (
-        <Fragment>
-          {i > 0 && (
-            <div class="seq-link rv rv-up" aria-hidden="true">
-              <span class="font-mono text-xs" style="letter-spacing:.08em">NEXT RECORD</span>
-            </div>
-          )}
-          <div class="rv rv-rise" style={`--d:${i * 90}ms`}>
-            <ProjectCard project={p} index={projects.indexOf(p)} variant="feature" />
-          </div>
-        </Fragment>
-      ))}
-    </div>
-  </section>
-
-  <!-- ============ TOOLBOX ============ -->
-  <section class="shell band" style="border-top:1px solid var(--line)">
-    <div class="grid gap-10 lg:grid-cols-[minmax(0,.4fr)_minmax(0,.6fr)]">
-      <div class="rv rv-up">
-        <p class="eyebrow m-0">Toolbox</p>
-        <h2 class="mt-3.5 mb-0" style="font-size:clamp(1.875rem,5vw,2.75rem)">
-          What I reach for
-        </h2>
-        <p class="text-sm mt-4 mb-0 max-w-measure" style="color:var(--muted)">
-          {toolCount} tools, grouped by the job they do. Every one appears in a project on this site.
-        </p>
-      </div>
-
-      <div class="grid toolbox-rail rv rv-up" style="--d:100ms;border-top:1px solid var(--line)">
-        {toolbox.map((g) => (
-          <div
-            class="toolbox-row grid gap-y-1 gap-x-5 py-4 sm:grid-cols-[170px_1fr] sm:items-baseline"
-            style="border-bottom:1px solid var(--line)"
-          >
-            <h3 class="font-mono text-xs font-semibold uppercase m-0"
-                style="color:var(--accent);letter-spacing:.12em;line-height:1.6">{g.group}</h3>
-            <ul class="flex flex-wrap list-none m-0 p-0" style="gap:6px">
-              {g.items.map((it) => <li class="chip">{it}</li>)}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ ABOUT ============ -->
-  <section class="band" style="background:var(--sunk);border-top:1px solid var(--line)">
-    <div class="shell-narrow">
-      <p class="eyebrow m-0 rv rv-up">About</p>
-      <blockquote
-        class="font-display m-0 mt-6 rv rv-wipe"
-        style="--d:80ms;color:var(--ink);font-size:clamp(1.5rem,4.2vw,2.25rem);line-height:1.22;letter-spacing:-.02em"
-      >
-        A number is only worth what the pipeline behind it can prove.
-      </blockquote>
-      <p class="mt-7 mb-0 rv rv-up" style="--d:160ms;color:var(--muted);max-width:60ch">
-        Computer Science graduate from Universitas Negeri Padang, based in Padang, West Sumatera.
-        My work spans data and ML engineering, analytics engineering and applied AI—from governed
-        platforms and cloud analytics to decision-focused dashboards and useful tools.
-      </p>
-      <div class="flex flex-wrap gap-3.5 mt-9 rv rv-up" style="--d:220ms">
-        <a href="/contact" class="btn btn-primary">Get in touch</a>
-        <a href="/resume" class="btn btn-outline">Read the resume</a>
-      </div>
+  <section id="approach" class="shell approach" aria-labelledby="approach-heading">
+    <h2 id="approach-heading">A plausible result<br />isn’t enough.</h2>
+    <div>
+      <p>I keep the source, test the assumption, and make the limitation visible. Sometimes that means <a href="/projects/panganwatch#decision">reviewing 27 city mappings by hand</a>. Sometimes it means <a href="/projects/nusalens#decision">an AI system refusing to answer</a>.</p>
+      <p>The useful result is one you can inspect, challenge, and improve.</p>
     </div>
   </section>
 </Layout>

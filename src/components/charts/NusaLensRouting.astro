@@ -1,78 +1,14 @@
 ---
-export interface Props {
-  compact?: boolean;
-  showCaption?: boolean;
-}
-
-const { compact = false, showCaption = true } = Astro.props;
-const W = 620;
-const H = 366;
+export interface Props { compact?: boolean; showCaption?: boolean; }
+const { showCaption = true } = Astro.props;
 ---
-
 <figure class="m-0 w-full">
-  <svg
-    class="chart"
-    viewBox={`0 0 ${W} ${H}`}
-    role="img"
-    aria-label="NusaLens routing architecture. An Indonesian question reaches a rule-based router, then SQL and document retrieval run in parallel. An evidence gate either abstains or sends grounded evidence to a local synthesizer, which returns citations, SQL, and confidence."
-  >
-    <defs>
-      <marker id="nl-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto">
-        <path d="M0 0 L10 5 L0 10 z" fill="var(--line-2)" />
-      </marker>
-    </defs>
-
-    <text class="alab" x="22" y="18">NUSALENS · EVIDENCE ROUTING</text>
-
-    <rect x="22" y="42" width="138" height="62" rx="10" fill="var(--card)" stroke="var(--accent-solid)" stroke-width="1.6" />
-    <text class="dlab" x="38" y="64" fill="var(--ink)">Question</text>
-    <text class="tick" x="38" y="82">Indonesian</text>
-
-    <rect x="222" y="42" width="174" height="62" rx="10" fill="var(--card)" stroke="var(--line-2)" />
-    <text class="dlab" x="238" y="64" fill="var(--ink)">Router</text>
-    <text class="tick" x="238" y="82">rules first</text>
-    <text class="tick" x="238" y="95">LLM fallback</text>
-
-    <rect x="222" y="156" width="174" height="62" rx="10" fill="var(--card)" stroke="var(--line-2)" />
-    <text class="dlab" x="238" y="178" fill="var(--ink)">Text-to-SQL</text>
-    <text class="tick" x="238" y="196">read-only</text>
-    <text class="tick" x="238" y="209">5s timeout</text>
-
-    <rect x="222" y="270" width="174" height="62" rx="10" fill="var(--card)" stroke="var(--line-2)" />
-    <text class="dlab" x="238" y="292" fill="var(--ink)">Hybrid retrieval</text>
-    <text class="tick" x="238" y="310">pgvector + RRF</text>
-    <text class="tick" x="238" y="323">cross-encoder</text>
-
-    <rect x="458" y="156" width="140" height="62" rx="10" fill="var(--card)" stroke="var(--line-2)" />
-    <text class="dlab" x="474" y="178" fill="var(--ink)">Evidence gate</text>
-    <text class="tick" x="474" y="196">empty or low</text>
-    <text class="tick" x="474" y="209">confidence?</text>
-
-    <rect x="458" y="270" width="140" height="62" rx="10" fill="var(--sunk)" stroke="var(--line-2)" />
-    <text class="dlab" x="474" y="292" fill="var(--ink)">Abstain</text>
-    <text class="tick" x="474" y="310">no answer</text>
-    <text class="tick" x="474" y="323">returned</text>
-
-    <rect x="458" y="42" width="140" height="62" rx="10" fill="var(--card)" stroke="var(--line-2)" />
-    <text class="dlab" x="474" y="64" fill="var(--ink)">Answer</text>
-    <text class="tick" x="474" y="82">citations + SQL</text>
-    <text class="tick" x="474" y="95">confidence</text>
-
-    <line x1="162" y1="73" x2="220" y2="73" class="draw" style="--len:60" stroke="var(--line-2)" stroke-width="1.5" marker-end="url(#nl-arrow)" />
-    <path d="M309 106 V154" class="draw" style="--len:50" fill="none" stroke="var(--line-2)" stroke-width="1.5" marker-end="url(#nl-arrow)" />
-    <path d="M309 106 V268" class="draw" style="--len:162;--d:90ms" fill="none" stroke="var(--line-2)" stroke-width="1.5" marker-end="url(#nl-arrow)" />
-    <path d="M398 187 H456" class="draw" style="--len:60;--d:130ms" fill="none" stroke="var(--line-2)" stroke-width="1.5" marker-end="url(#nl-arrow)" />
-    <path d="M398 301 H426 V220 H456" class="draw" style="--len:110;--d:180ms" fill="none" stroke="var(--line-2)" stroke-width="1.5" marker-end="url(#nl-arrow)" />
-    <path d="M528 154 V106" class="draw" style="--len:50;--d:230ms" fill="none" stroke="var(--accent-solid)" stroke-width="1.6" marker-end="url(#nl-arrow)" />
-    <path d="M528 220 V268" class="draw" style="--len:50;--d:230ms" fill="none" stroke="var(--line-2)" stroke-width="1.5" marker-end="url(#nl-arrow)" />
-
-    <text class="tick" x="410" y="142" style="fill:var(--accent)">evidence found</text>
-    <text class="tick" x="540" y="246">no</text>
-  </svg>
-
-  {showCaption && (
-    <figcaption class="text-sm mt-3" style="color:var(--muted);max-width:62ch">
-      <b style="color:var(--ink)">Evidence route.</b> SQL and document retrieval are separated from synthesis so each answer can expose its sources, query, and confidence. Low-confidence paths abstain instead of guessing.
-    </figcaption>
-  )}
+  <ol class="evidence-pipeline" aria-label="NusaLens evidence route">
+    <li><strong>Question</strong><span>Indonesian language</span></li>
+    <li><strong>Router</strong><span>Rules with local-model fallback</span></li>
+    <li><strong>SQL and document retrieval</strong><span>Separate paths; hybrid questions can use both</span></li>
+    <li><strong>Evidence gate</strong><span>Check whether sources support the requested answer</span></li>
+    <li><strong>Cited answer, partial answer, or abstention</strong><span>Expose sources, query, and missing evidence</span></li>
+  </ol>
+  {showCaption && <figcaption class="text-sm" style="margin-top:24px;color:var(--muted)">Retrieval and numerical queries are separated from synthesis. An empty or insufficient evidence set can stop the answer instead of encouraging the model to guess.</figcaption>}
 </figure>

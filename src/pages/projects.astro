@@ -1,134 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Arrow from '../components/Arrow.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { projects, CATEGORIES } from '../data/projects.js';
-
-const featured = projects.filter((p) => p.featured);
-const rest = projects.filter((p) => !p.featured);
-
-/* Only offer a filter for categories that actually have projects behind them. */
-const usable = CATEGORIES.filter((c) => projects.some((p) => p.categories.includes(c)));
+const order = ['panganwatch', 'nusalens', 'fraud-transaction-risk-pipeline', 'fulfilliq'];
+const sorted = [...order.map(slug => projects.find(p => p.slug === slug)!), ...projects.filter(p => !order.includes(p.slug))];
 ---
-
-<Layout
-  title="Projects"
-  description={`${projects.length} projects by Muhammad Rizky Sandyra across applied AI, cloud analytics, governed data platforms and decision-focused dashboards.`}
-  ogImage="/og/projects.png"
->
-  <section class="shell band-lg">
-    <div class="max-w-prose">
-      <p class="eyebrow m-0 rv rv-up">Portfolio</p>
-      <h1 class="mt-4 mb-0 rv rv-wipe" style="--d:80ms;font-size:clamp(2.5rem,7vw,3.375rem);letter-spacing:-.03em">
-        Selected <em style="font-style:italic;color:var(--accent)">projects</em>
-      </h1>
-      <p class="text-lg mt-6 mb-0 rv rv-up" style="--d:160ms;color:var(--muted);max-width:58ch">
-        {projects.length} projects across applied AI, cloud analytics, governed data platforms and
-        decision-focused dashboards. Each one starts with a practical question and ends with a
-        result that can be inspected, reproduced or used to make a decision.
-      </p>
-      <p class="font-mono text-xs mt-5 mb-0 rv rv-up" style="--d:190ms;color:var(--muted);letter-spacing:.04em;line-height:1.7">
-        Data &amp; ML engineering · analytics engineering · applied AI
-      </p>
-    </div>
-
-    <!-- filter -->
-    <div class="mt-10 rv rv-up" style="--d:220ms">
-      <div class="flex flex-wrap items-center gap-2.5" role="group" aria-label="Filter projects by category">
-        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">
-          All <span class="ml-1.5" style="opacity:.7">{projects.length}</span>
-        </button>
-        {usable.map((c) => (
-          <button class="filter-btn" type="button" data-filter={c} aria-pressed="false">
-            {c}
-            <span class="ml-1.5" style="opacity:.7">
-              {projects.filter((p) => p.categories.includes(c)).length}
-            </span>
-          </button>
-        ))}
-      </div>
-      <p
-        id="filter-status"
-        class="font-mono text-xs mt-4 mb-0"
-        style="color:var(--faint);letter-spacing:.04em"
-        role="status"
-        aria-live="polite"
-      >
-        Showing all {projects.length} projects
-      </p>
-    </div>
+<Layout title="Work" description="Data systems, machine learning, applied AI, and analytics. Fourteen case studies with their sources, decisions, results, and limitations." ogImage="/og/projects.png">
+  <section class="shell page-intro">
+    <h1 class="page-title">The work,<br /><em>and the reasoning.</em></h1>
+    <p>Data systems, applied AI, and analysis. Each project opens up the choices behind the result, including what the evidence cannot tell us.</p>
   </section>
-
-  <!-- featured: asymmetric, full width each -->
-  <section class="shell" style="padding-bottom:clamp(2rem,5vw,3rem)">
-    <div class="flex flex-col gap-6" id="featured-group">
-      {featured.map((p, i) => (
-        <div class="rv rv-rise" data-item data-categories={p.categories.join('|')} style={`--d:${i * 90}ms`}>
-          <ProjectCard project={p} index={projects.indexOf(p)} variant="feature" />
-        </div>
-      ))}
+  <section class="shell" style="padding-bottom:96px" aria-label="Project collection">
+    <div class="filter-bar" data-filter-controls hidden role="group" aria-label="Filter projects by discipline">
+      <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All work <span aria-hidden="true">({projects.length})</span></button>
+      {CATEGORIES.map(category => <button class="filter-btn" type="button" data-filter={category} aria-pressed="false">{category}</button>)}
     </div>
-  </section>
-
-  <!-- the rest: standard grid -->
-  <section class="shell" style="padding-bottom:clamp(4rem,9vw,7.5rem)">
-    <div class="grid gap-6 md:grid-cols-2" id="grid-group">
-      {rest.map((p, i) => (
-        <div class="rv rv-rise flex" data-item data-categories={p.categories.join('|')} style={`--d:${i * 70}ms`}>
-          <ProjectCard project={p} index={projects.indexOf(p)} variant="grid" />
-        </div>
-      ))}
-    </div>
-
-    <p id="empty-state" class="hidden text-center py-16 m-0" style="color:var(--muted)">
-      No projects in that category yet.
-    </p>
-
-    <div class="mt-14 text-center rv rv-up">
-      <p class="font-mono text-sm mb-4 m-0" style="color:var(--muted)">More on GitHub</p>
-      <a
-        href="https://github.com/MRSandyra/portfolio"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn-outline"
-      >
-        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-        </svg>
-        View all on GitHub
-      </a>
-    </div>
+    <p id="filter-status" class="filter-status" role="status" aria-live="polite">All {projects.length} projects</p>
+    <div class="work-grid" data-project-grid>{sorted.map(project => <ProjectCard project={project} />)}</div>
+    <p id="empty-state" hidden>No projects match that discipline. Choose “All work” to see the collection.</p>
+    <div class="index-close"><p>The source is part of the story: implementations, evaluation notes, and the details that don’t fit on a case-study page.</p><a class="text-link" href="https://github.com/MRSandyra/portfolio" target="_blank" rel="noopener noreferrer"><span>Explore the repositories<span class="sr-only"> (opens in a new tab)</span></span><Arrow direction="up" /></a></div>
   </section>
 </Layout>
-
-<script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  const items = document.querySelectorAll<HTMLElement>('[data-item]');
-  const status = document.getElementById('filter-status');
-  const empty = document.getElementById('empty-state');
-
-  function apply(filter: string) {
-    let shown = 0;
-    items.forEach((el) => {
-      const cats = (el.dataset.categories || '').split('|');
-      const match = filter === 'all' || cats.includes(filter);
-      el.classList.toggle('hidden', !match);
-      if (match) shown++;
-    });
-
-    buttons.forEach((b) =>
-      b.setAttribute('aria-pressed', String(b.dataset.filter === filter))
-    );
-
-    if (status) {
-      status.textContent =
-        filter === 'all'
-          ? `Showing all ${shown} projects`
-          : `Showing ${shown} ${shown === 1 ? 'project' : 'projects'} in ${filter}`;
-    }
-    empty?.classList.toggle('hidden', shown > 0);
-  }
-
-  buttons.forEach((b) =>
-    b.addEventListener('click', () => apply(b.dataset.filter || 'all'))
-  );
-</script>

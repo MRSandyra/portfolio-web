@@ -30,7 +30,7 @@ export const projects = [
     categories: ['Data Engineering'],
     featured: true,
     summary:
-      'A governed data platform for Indonesian food prices. Three public APIs land in MongoDB as raw payloads with per-record lineage, flow through PostgreSQL into dbt marts guarded by 134 tests, and reach users in Tableau.',
+      'A governed Indonesian food-price platform with a local Airflow/dbt implementation and an executed Databricks Lakehouse migration. Source lineage, official region mapping, coverage checks, and replay reconciliation make published figures inspectable.',
     kpis: [
       { value: '134', label: 'dbt tests' },
       { value: '513', label: 'Regencies reconciled' },
@@ -162,8 +162,8 @@ export const projects = [
       'A local Indonesian question-answering system that combines World Bank indicators and indexed Wikipedia articles, exposes citations and SQL, and abstains when the evidence is not strong enough.',
     kpis: [
       { value: '+61.5%', label: 'Retrieval gain' },
-      { value: '99.2%', label: 'Routing accuracy' },
-      { value: '100%', label: 'Abstain recall' },
+      { value: '99.2%', label: 'Routing · 120 simulated items' },
+      { value: '100%', label: 'Recall · 15 abstention cases' },
     ],
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'pgvector', 'Ollama', 'Streamlit', 'Docker', 'HNSW'],
     github: 'https://github.com/MRSandyra/NusaLens',
@@ -194,7 +194,7 @@ export const projects = [
         'A local Ollama model synthesizes only from returned evidence, exposing citations, SQL, and confidence with the final answer.',
       ],
       result:
-        'The production retrieval configuration lifts nDCG@10 from 0.390 to 0.630, a 61.5% gain. The 120-item end-to-end run records 99.2% routing accuracy, 100% abstain recall across 15 abstention cases, and 35 out of 35 text-to-SQL queries executed correctly.',
+        'The recorded retrieval evaluation lifts nDCG@10 from 0.390 to 0.630, a 61.5% gain. An earlier 120-item simulated end-to-end evaluation records 99.2% routing accuracy, 100% abstain recall across 15 abstention cases, and 35 out of 35 text-to-SQL queries executed correctly. These are controlled project evaluations, not results from human users.',
       impact:
         'The key output is not simply an answer. It is an answer whose evidence can be inspected, or an explicit refusal when that evidence is not sufficient. This keeps a fluent local model from becoming an untraceable source of plausible claims.',
       broke: [

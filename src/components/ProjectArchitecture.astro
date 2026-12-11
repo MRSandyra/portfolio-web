@@ -1,0 +1,11 @@
+---
+export interface Props { project: any; }
+const { project } = Astro.props;
+const stages = project.evidence.stages;
+---
+{stages && <div class="case-architecture">
+  <ol class="architecture-flow" aria-label="System architecture">
+    {stages.map((stage: { label: string; detail?: string }) => <li><strong>{stage.label}</strong>{stage.detail && <small>{stage.detail}</small>}</li>)}
+  </ol>
+  <p class="architecture-note">{project.evidence.status === 'structural' ? 'Implementation structure. No measured performance is implied by this diagram.' : 'The implementation path. Reported results and their limitations follow below.'}</p>
+</div>}
