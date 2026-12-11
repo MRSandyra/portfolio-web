@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T07:53:05.527Z",
+  "generatedAt": "2026-12-11T08:40:23.905Z",
   "title": "Design System: Rizky Sandyra — Data & AI portfolio",
   "extensions": {
     "colorMeta": {
@@ -344,23 +344,23 @@
     "typographyMeta": {
       "display": {
         "displayName": "Hero statement",
-        "purpose": "Actual desktop hero; responsive overrides live in Layout."
+        "purpose": "Actual desktop hero; 650 weight, optical size 10; responsive overrides live in Layout."
       },
       "headline": {
         "displayName": "Case headline",
-        "purpose": "Persistent project identity and shared-title navigation."
+        "purpose": "Case-study title and persistent project identity, with 600 display weight and optical size 10."
       },
       "section-title": {
         "displayName": "Section title",
-        "purpose": "Primary selected-work section heading."
+        "purpose": "Primary selected-work section heading at 600 display weight and optical size 10."
       },
       "title": {
         "displayName": "Project title",
-        "purpose": "Persistent name below each project figure."
+        "purpose": "Persistent 600-weight project name below each thumbnail."
       },
       "body": {
         "displayName": "Reading text",
-        "purpose": "Sustained explanation with a 70ch case-study measure."
+        "purpose": "Sustained explanation at 450 weight with a 70ch case-study measure."
       },
       "label": {
         "displayName": "Navigation label",
@@ -400,13 +400,13 @@
       },
       {
         "name": "hero-line",
-        "value": "620ms",
-        "purpose": "GSAP power3.out headline transform through static masks."
+        "value": "700ms",
+        "purpose": "GSAP power2.out headline movement through static masks."
       },
       {
         "name": "hero-stagger",
-        "value": "70ms",
-        "purpose": "Three hero lines; 760ms total sequence."
+        "value": "50ms",
+        "purpose": "Three home headline lines; 800ms total sequence."
       },
       {
         "name": "hero-rule",
@@ -417,6 +417,11 @@
         "name": "outcome",
         "value": "400ms",
         "purpose": "Once-only 24px translateY and opacity; observer threshold .12."
+      },
+      {
+        "name": "home-gallery",
+        "value": "460ms",
+        "purpose": "Opacity-and-scale entrance after scroll and intersection; 50ms stagger."
       }
     ],
     "breakpoints": [
@@ -495,9 +500,9 @@
       "name": "Open project figure",
       "kind": "card",
       "refersTo": "project-figure",
-      "description": "One link, a contained evidence preview, and persistent title/caption. Only the preview and metadata move.",
+      "description": "One link, a contained evidence preview, and persistent title/caption. The home gallery enters once on scroll; hover moves the preview, title strip, and metadata.",
       "html": "<a class=\"ds-project\" href=\"/projects/panganwatch\" aria-labelledby=\"ds-project-title ds-project-caption\"><div class=\"ds-figure\" aria-hidden=\"true\"><div class=\"ds-preview\"><span class=\"ds-number\">34 of 38</span><span class=\"ds-preview-label\">provinces covered</span><div class=\"ds-marks\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i data-missing=\"\"></i><i data-missing=\"\"></i><i data-missing=\"\"></i><i data-missing=\"\"></i></div><p class=\"ds-preview-note\">Coverage gaps stay visible.</p></div><div class=\"ds-overlay\"><span>PanganWatch <small>Read case study <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M4 12h16m-6-6 6 6-6 6\"/></svg></small></span></div></div><h3 class=\"ds-project-title\" id=\"ds-project-title\">PanganWatch</h3><p class=\"ds-project-caption\" id=\"ds-project-caption\">134 dbt tests guarding public food-price data.</p><p class=\"ds-project-meta\">Data engineering</p></a>",
-      "css": ".ds-project{position:relative;display:block;min-width:0;text-decoration:none;color:var(--body,#47463f);font:16px/1.65 var(--font-body, 'Hanken Grotesk', sans-serif)}.ds-figure{position:relative;display:grid;align-items:center;overflow:hidden;aspect-ratio:1.85;background:var(--surface,#e7e2d8)}.ds-preview{width:100%;min-width:0;padding:32px;transition:transform 200ms var(--ease,cubic-bezier(.16,1,.3,1))}.ds-number{display:block;font:500 clamp(2.5rem,5vw,5rem)/1 var(--font-display, 'Bodoni Moda', Georgia, serif);letter-spacing:-.04em;color:var(--accent,#a13d2d);font-variant-numeric:tabular-nums}.ds-preview-label{display:block;margin-top:8px;color:var(--ink,#25241f);font-size:14px}.ds-marks{display:grid;grid-template-columns:repeat(38,minmax(0,1fr));gap:3px;margin-top:24px}.ds-marks i{display:block;height:9px;background:var(--accent,#a13d2d)}.ds-marks i[data-missing]{border:1px solid var(--line-strong,#8c8578);background:transparent}.ds-preview-note{font-size:12px;color:var(--muted,#68645b);margin:12px 0 0}.ds-overlay{position:absolute;inset:auto 0 0;overflow:hidden;pointer-events:none}.ds-overlay>span{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:var(--ink,#25241f);color:var(--bg,#f1eee7);font-size:13px;transform:translateY(102%);transition:transform 200ms var(--ease,cubic-bezier(.16,1,.3,1))}.ds-overlay small{display:flex;align-items:center;gap:6px}.ds-overlay svg{width:14px;height:14px}.ds-project-title{font:500 clamp(1.75rem,3.15vw,2.75rem)/1.12 var(--font-display, 'Bodoni Moda', Georgia, serif);letter-spacing:-.03em;color:var(--ink,#25241f);margin:20px 0 0;width:fit-content}.ds-project-caption{margin:8px 0 0;font-size:15px;line-height:1.6}.ds-project-meta{margin:8px 0 0;font-size:13px;color:var(--muted,#68645b);transition:transform 200ms var(--ease,cubic-bezier(.16,1,.3,1))}.ds-project:hover .ds-preview,.ds-project:focus-visible .ds-preview{transform:scale(1.02)}.ds-project:hover .ds-overlay>span,.ds-project:focus-visible .ds-overlay>span{transform:none}.ds-project:hover .ds-project-meta,.ds-project:focus-visible .ds-project-meta{transform:translateX(4px)}.ds-project:focus-visible{outline:2px solid var(--focus,#a13d2d);outline-offset:5px}@media(max-width:1100px){.ds-preview{padding:24px}}@media(max-width:760px){.ds-figure{aspect-ratio:1.65}.ds-project-title{font-size:32px;margin-top:16px}.ds-number{font-size:clamp(2.5rem,10vw,4.5rem)}}@media(max-width:360px){.ds-preview{padding:20px}}@media(prefers-reduced-motion:reduce){.ds-preview,.ds-project-meta,.ds-overlay>span{transition:none}.ds-project:hover .ds-preview,.ds-project:focus-visible .ds-preview,.ds-project:hover .ds-project-meta,.ds-project:focus-visible .ds-project-meta{transform:none}}"
+      "css": ".ds-project{position:relative;display:block;min-width:0;text-decoration:none;color:var(--body,#47463f);font:450 16px/1.65 var(--font-body, 'Hanken Grotesk', sans-serif)}.ds-figure{position:relative;display:grid;align-items:center;overflow:hidden;aspect-ratio:1.85;background:var(--surface,#e7e2d8)}.ds-preview{width:100%;min-width:0;padding:32px;transition:transform 200ms var(--ease,cubic-bezier(.16,1,.3,1))}.ds-number{display:block;font:600 clamp(2.5rem,5vw,5rem)/1 var(--font-display, 'Bodoni Moda', Georgia, serif);font-optical-sizing:none;font-variation-settings:'opsz' 10;letter-spacing:-.04em;color:var(--accent,#a13d2d);font-variant-numeric:tabular-nums}.ds-preview-label{display:block;margin-top:8px;color:var(--ink,#25241f);font-size:14px}.ds-marks{display:grid;grid-template-columns:repeat(38,minmax(0,1fr));gap:3px;margin-top:24px}.ds-marks i{display:block;height:9px;background:var(--accent,#a13d2d)}.ds-marks i[data-missing]{border:1px solid var(--line-strong,#8c8578);background:transparent}.ds-preview-note{font-size:12px;color:var(--muted,#68645b);margin:12px 0 0}.ds-overlay{position:absolute;inset:auto 0 0;overflow:hidden;pointer-events:none}.ds-overlay>span{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:var(--ink,#25241f);color:var(--bg,#f1eee7);font-size:13px;transform:translateY(102%);transition:transform 200ms var(--ease,cubic-bezier(.16,1,.3,1))}.ds-overlay small{display:flex;align-items:center;gap:6px}.ds-overlay svg{width:14px;height:14px}.ds-project-title{font:600 clamp(1.75rem,3.15vw,2.75rem)/1.12 var(--font-display, 'Bodoni Moda', Georgia, serif);font-optical-sizing:none;font-variation-settings:'opsz' 10;letter-spacing:-.03em;color:var(--ink,#25241f);margin:20px 0 0;width:fit-content}.ds-project-caption{margin:8px 0 0;font-size:16px;line-height:1.6}.ds-project-meta{margin:8px 0 0;font-size:14px;font-weight:500;color:var(--muted,#68645b);transition:transform 200ms var(--ease,cubic-bezier(.16,1,.3,1))}.ds-project:hover .ds-preview,.ds-project:focus-visible .ds-preview{transform:scale(1.02)}.ds-project:hover .ds-overlay>span,.ds-project:focus-visible .ds-overlay>span{transform:none}.ds-project:hover .ds-project-meta,.ds-project:focus-visible .ds-project-meta{transform:translateX(4px)}.ds-project:focus-visible{outline:2px solid var(--focus,#a13d2d);outline-offset:5px}@media(max-width:1100px){.ds-preview{padding:24px}}@media(max-width:760px){.ds-figure{aspect-ratio:1.65}.ds-project-title{font-size:32px;margin-top:16px}.ds-number{font-size:clamp(2.5rem,10vw,4.5rem)}}@media(max-width:360px){.ds-preview{padding:20px}}@media(prefers-reduced-motion:reduce){.ds-preview,.ds-project-meta,.ds-overlay>span{transition:none}.ds-project:hover .ds-preview,.ds-project:focus-visible .ds-preview,.ds-project:hover .ds-project-meta,.ds-project:focus-visible .ds-project-meta{transform:none}}"
     },
     {
       "name": "Architecture flow",

@@ -78,18 +78,49 @@ function initializePage() {
 
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   if (hero && !motion.matches && !hero.dataset.played) {
-    hero.dataset.played = 'true';
     // Nothing is hidden before the optional engine is ready.
     import('gsap').then(({ gsap }) => {
       if (signal.aborted || motion.matches || !hero.isConnected) return;
+      hero.dataset.played = 'true';
+      hero.dataset.heroState = 'playing';
       const context = gsap.context(() => {
-        const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
-        timeline.fromTo('[data-hero-line]', { yPercent: 110 }, { yPercent: 0, duration: .62, stagger: .07 }, 0);
+        const timeline = gsap.timeline({ defaults: { ease: 'power2.out' }, onComplete: () => { hero.dataset.heroState = 'complete'; } });
+        timeline.fromTo('[data-hero-line]', { yPercent: 110 }, { yPercent: 0, duration: .7, stagger: .05 }, 0);
         timeline.fromTo('.hero-rule', { scaleX: 0 }, { scaleX: 1, duration: .5 }, .12);
       }, hero);
-      cleanups.push(() => context.revert());
-      motion.addEventListener('change', event => { if (event.matches) context.revert(); }, { signal });
-    }).catch(() => { /* Static content is already visible. */ });
+      cleanups.push(() => { context.revert(); delete hero.dataset.played; delete hero.dataset.heroState; });
+      motion.addEventListener('change', event => { if (event.matches) { context.revert(); hero.dataset.heroState = 'static'; } }, { signal });
+    }).catch(() => { hero.dataset.heroState = 'static'; });
+  }
+
+  // One earned scroll moment on home: introduce the project figures as a list.
+  // Their titles, captions, and links remain static and usable throughout.
+  const gallery = document.querySelector<HTMLElement>('[data-work-gallery]');
+  if (gallery && !motion.matches && 'IntersectionObserver' in window) {
+    const animations: Animation[] = [];
+    let visible = false;
+    let scrolled = window.scrollY > 0;
+    let revealed = false;
+    const revealGallery = () => {
+      if (!visible || !scrolled || revealed || motion.matches || signal.aborted) return;
+      revealed = true;
+      observer.disconnect();
+      gallery.dataset.revealed = 'true';
+      gallery.querySelectorAll<HTMLElement>('.project-figure').forEach((figure, index) => {
+        animations.push(figure.animate(
+          [{ opacity: .25, transform: 'scale(.97)' }, { opacity: 1, transform: 'scale(1)' }],
+          { duration: 460, delay: Math.min(index, 9) * 50, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' },
+        ));
+      });
+    };
+    const observer = new IntersectionObserver(entries => {
+      visible = entries.some(entry => entry.isIntersecting && entry.intersectionRatio >= .25);
+      revealGallery();
+    }, { threshold: .25 });
+    observer.observe(gallery.querySelector('.project-figure') || gallery);
+    document.addEventListener('scroll', () => { scrolled = true; revealGallery(); }, { once: true, passive: true, signal });
+    cleanups.push(() => { observer.disconnect(); animations.forEach(animation => animation.cancel()); });
+    motion.addEventListener('change', event => { if (event.matches) { observer.disconnect(); animations.forEach(animation => animation.cancel()); } }, { signal });
   }
 
   const outcome = document.querySelector<HTMLElement>('[data-outcome-visual]');

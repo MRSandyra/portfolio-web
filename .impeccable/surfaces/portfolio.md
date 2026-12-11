@@ -3,9 +3,11 @@
 Mode: Experience on the homepage and gallery; Read inside a case study.
 Status: user approved the visual direction and section-by-section implementation
 on 11 December 2026; implementation, independent finish review (ship; no material
-fixes), and implementation-grounded design documentation are complete. The
-current values are recorded in DESIGN.md and .impeccable/design.json. Local work
-is verified; publication was not requested.
+fixes), and implementation-grounded design documentation are complete. A
+follow-up pass addresses the user's feedback on headline weight and animation
+visibility. Current values are recorded in DESIGN.md and .impeccable/design.json.
+Build and browser checks passed locally. Netlify publishes changes from this
+repository.
 
 ## Direction contract
 
@@ -20,8 +22,8 @@ square image edges, generous margins. No decorative metadata or shadows.
 STORY: Understand the owner's Data & AI scope, choose an actual project, read
 the decision behind its result, then find source code or a professional contact.
 
-FIRST VIEWPORT: A content-height 7/5 hero. Large left-aligned “Data you can
-trace. AI you can question.” at 96–112px beside a real project question index.
+FIRST VIEWPORT: A content-height 8/4 hero. Readable left-aligned “Data you can
+trace. AI you can question.” beside a real project question index.
 Inline work and CV links sit below the unanimated support sentence.
 
 FORM: Engineering monograph, candidate 7; seed:f68aceca2df975e2. The brief pins

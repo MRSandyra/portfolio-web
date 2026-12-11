@@ -29,32 +29,32 @@ colors:
 typography:
   display:
     fontFamily: "Bodoni Moda, Georgia, serif"
-    fontSize: "clamp(3rem, 5.8vw, 7rem)"
-    fontWeight: 500
-    lineHeight: 1.04
+    fontSize: "clamp(3rem, 5.8vw, 5.25rem)"
+    fontWeight: 650
+    lineHeight: 1.08
     letterSpacing: "-0.035em"
   headline:
     fontFamily: "Bodoni Moda, Georgia, serif"
     fontSize: "clamp(3rem, 7vw, 6.5rem)"
-    fontWeight: 500
+    fontWeight: 600
     lineHeight: 1.05
     letterSpacing: "-0.03em"
   section-title:
     fontFamily: "Bodoni Moda, Georgia, serif"
     fontSize: "clamp(2.5rem, 4.6vw, 4.5rem)"
-    fontWeight: 500
+    fontWeight: 600
     lineHeight: 1.12
     letterSpacing: "-0.03em"
   title:
     fontFamily: "Bodoni Moda, Georgia, serif"
     fontSize: "clamp(1.75rem, 3.15vw, 2.75rem)"
-    fontWeight: 500
+    fontWeight: 600
     lineHeight: 1.12
     letterSpacing: "-0.03em"
   body:
     fontFamily: "Hanken Grotesk, sans-serif"
     fontSize: "clamp(1rem, 1.15vw, 1.125rem)"
-    fontWeight: 400
+    fontWeight: 450
     lineHeight: 1.65
   label:
     fontFamily: "Hanken Grotesk, sans-serif"
@@ -142,16 +142,16 @@ as shipping application captures.
 - Square evidence surfaces, thin rules, and minimal containment.
 - Bounded motion that leaves static content readable when scripts fail.
 
-Implementation and finish review are complete as of 11 December 2026. The
-independent finish verdict was **ship**, with no material fixes. Build and browser
-checks passed for 19 routes at 320, 390, 768, 1024, and 1440px in both themes;
-the stored report contains no contrast, layout, internal-link, or client-error
-findings. The reviewer sampled primary sources; supporting routes and chart
-internals were not exhaustively source-audited. Three local 4G/4× CPU FCP samples
-were 980, 924, and 964ms (median
-964ms). These are local laboratory results; contact request states were mocked
-and deployed delivery was not verified. Review artifacts live in the ignored
-`.impeccable/review/` directory. Local implementation does not imply publication.
+The independent finish verdict on the redesign was **ship**, with no material
+fixes. After the readability and motion feedback, the follow-up browser check
+passed for 19 routes at 320, 390, 768, 1024, and 1440px in both themes; it found
+no contrast, layout, internal-link, or client-error issues. The check also
+confirmed a 96px sampled hero movement, a played gallery reveal, and reduced
+motion and no-JavaScript fallbacks. The reviewer sampled primary sources;
+supporting routes and chart internals were not exhaustively source-audited. Three
+local 4G/4× CPU FCP samples were 964, 904, and 916ms (median 916ms). These are
+local laboratory results; contact request states were mocked. Review artifacts
+live in the ignored `.impeccable/review/` directory.
 
 ## Colors
 
@@ -198,15 +198,18 @@ direct labels; name important states in text.
 
 The high-contrast serif gives statements and project names their editorial
 presence; the sans keeps dense methods, qualifications, and controls practical.
+The current readability pass uses 650-weight display type, 600-weight headings,
+and 450-weight reading text. Bodoni's variable optical axis is held at 10 so its
+hairlines stay visible at display sizes.
 The build bundles three Latin WOFF2 files: Bodoni Moda normal and italic, plus
 Hanken Grotesk normal variable. All use `font-display: swap`; only the normal
 display face is preloaded. SIL licenses are kept in `public/fonts/`.
 
 ### Hierarchy
 
-- **Display:** the `display` token is the actual desktop hero, with three
-  explicit line blocks and oxide italic emphasis on “question.” The responsive
-  overrides are recorded below; the earlier proposed hero size is superseded.
+- **Display:** the `display` token is the actual desktop hero, capped at 5.25rem,
+  with three explicit line blocks and oxide italic emphasis on “question.” Its
+  weight is 650; responsive overrides are recorded below.
 - **Headline:** `headline` is the case-study title, constrained to 22ch with
   overflow wrapping. General page titles use `clamp(3rem, 6.5vw, 6rem)` and 20ch.
 - **Section title:** `section-title` is the selected-work heading. Case section
@@ -218,12 +221,13 @@ display face is preloaded. SIL licenses are kept in `public/fonts/`.
   18px at a 47ch measure; case summaries use 18px and 76ch.
 - **Label / caption:** navigation uses `label`; most metadata and evidence
   notes use `caption`. Filters, field labels, and architecture labels use 14–15px.
-  Strong sans labels are weight 500. Project captions use 15px with 1.6 leading.
+  Strong sans labels are weight 500. Project captions use 16px with 1.6 leading.
 
-Metadata remains sentence case with ordinary tracking. Comparable thumbnail
-numbers explicitly use tabular numerals. Italic is reserved for serif emphasis;
-there is no third decorative monospace family. The retained Tailwind `mono`
-alias resolves to Hanken Grotesk.
+Metadata remains sentence case with ordinary tracking. Gallery captions use 16px
+and metadata uses 14px at weight 500. Comparable thumbnail numbers explicitly
+use tabular numerals. Italic is reserved for serif emphasis; there is no third
+decorative monospace family. The retained Tailwind `mono` alias resolves to
+Hanken Grotesk.
 
 **The Statement and Evidence Rule.** Use serif for statements and project
 identity; use sans for explanations, controls, labels, and qualifications.
@@ -236,7 +240,7 @@ shell has a 960px maximum. At 1100px and below both become viewport width minus
 and below. The spacing entries record steps actually reused by the source;
 there is no fixed ratio imposed on every component.
 
-The implemented homepage hero is content-height, with 7/5 columns, a 64px gap,
+The implemented homepage hero is content-height, with 8/4 columns, a 64px gap,
 and end alignment. Its padding is 72px above and 80px below, becoming 96px on
 both sides above 1440px. At 1100px the gap becomes 40px. At 900px it stacks with
 64px vertical padding and a 48px gap; the project-question index becomes three
@@ -355,15 +359,17 @@ generic promotional footnotes.
 
 ### Motion and static fallback
 
-The homepage has one dynamically imported GSAP timeline: three headline lines
-enter through static masks over 620ms with 70ms stagger (760ms total); one rule
-scales over 500ms from a 120ms offset. Body copy and the question index are static.
-One Outcome figure per case receives a once-only native observer animation:
-24px vertical movement plus opacity over 400ms at a .12 intersection threshold.
-No other reading section receives a scroll reveal.
+The homepage entrance uses one dynamically imported GSAP timeline. Three
+headline lines move through static masks for 700ms with 50ms stagger (800ms total);
+the rule scales for 500ms from a 120ms offset. Home gallery figures receive a
+single 460ms opacity-and-scale entrance after the visitor scrolls and the gallery
+enters view; each starts 50ms after the previous figure. Body copy and the
+question index remain static. One Outcome figure per case receives a once-only
+native observer animation: 24px vertical movement plus opacity over 400ms at a
+.12 intersection threshold.
 
 The standard UI easing is `cubic-bezier(.16, 1, .3, 1)`; the home entrance uses
-GSAP `power3.out`. Reduced motion removes choreography, shared transitions,
+GSAP `power2.out`. Reduced motion removes choreography, shared transitions,
 hover transforms, and smooth scrolling. Content is visible before any runtime
 loads; a failed dynamic import leaves it visible. Native form validation and
 mobile links remain available without JavaScript.

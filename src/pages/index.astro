@@ -33,7 +33,7 @@ const questions = [
   </div>
   <section id="work" class="shell work-section" aria-labelledby="work-heading">
     <div class="section-heading"><h2 id="work-heading">Selected work</h2><a href="/projects" class="text-link"><span>All projects</span><Arrow /></a></div>
-    <div class="work-grid">{selected.map(project => <ProjectCard project={project} />)}</div>
+    <div class="work-grid" data-work-gallery>{selected.map(project => <ProjectCard project={project} />)}</div>
   </section>
   <section id="approach" class="shell approach" aria-labelledby="approach-heading">
     <h2 id="approach-heading">A plausible result<br />isn’t enough.</h2>
