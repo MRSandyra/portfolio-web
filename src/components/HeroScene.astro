@@ -1,24 +1,17 @@
 ---
 import Arrow from './Arrow.astro';
-// Server-rendered equivalent: the figure remains complete without a runtime.
-const dots = { neutral: [] as string[], accent: [] as string[] };
-for (let z=0;z<16;z++) for (let x=0;x<29;x++) {
-  const u=(x-14)/14,v=(z-7.5)/7.5,angle=-.34;
-  const y=Math.sin(u*3)*.2+Math.cos(v*3)*.13;
-  const px=u*Math.cos(angle)-v*Math.sin(angle),pz=u*Math.sin(angle)+v*Math.cos(angle),scale=1/(1+pz*.2);
-  const point=`M${(250+px*215*scale).toFixed(1)} ${(195+(pz*.28-y)*181*scale).toFixed(1)}h.1`;
-  dots[(x+z)%6===0?'accent':'neutral'].push(point);
-}
+const nodes = [{x:65,y:205},{x:188,y:125},{x:315,y:205},{x:435,y:125}];
+const path = 'M65 205C125 205 128 125 188 125S255 205 315 205S375 125 435 125';
 ---
 <div class="hero-scene" data-hero-scene>
   <div class="scene-top"><span data-scene-name>PanganWatch</span><button type="button" class="scene-pause" data-scene-pause aria-pressed="false" aria-label="Pause visualization" hidden>Pause motion</button></div>
   <div class="scene-stage">
-    <svg class="scene-static" viewBox="0 0 500 342" preserveAspectRatio="none" fill="none" stroke-linecap="round" aria-hidden="true"><path d={dots.neutral.join('')} stroke="var(--muted)" stroke-width="1.8" opacity=".45" /><path d={dots.accent.join('')} stroke="var(--accent)" stroke-width="2" /></svg>
+    <svg class="scene-static" viewBox="0 0 500 342" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d={path} stroke="var(--accent)" stroke-width="1.6" />{nodes.map(node=><g><circle cx={node.x} cy={node.y} r="14" fill="var(--bg)" stroke="var(--line-strong)" /><circle cx={node.x} cy={node.y} r="4" fill="var(--accent)" /></g>)}</svg>
     <canvas data-scene-canvas aria-hidden="true"></canvas>
-    <div class="scene-center" aria-hidden="true"><span>source</span><span class="scene-core">data<span>→</span>decision</span><span>with evidence at every step</span></div>
-    <span class="scene-axis scene-axis-x" aria-hidden="true">source integrity</span><span class="scene-axis scene-axis-y" aria-hidden="true">inspectable outcomes</span>
+    <div class="scene-center" aria-hidden="true"><span class="scene-core">Traceable by design.</span><span>Every result has a route back.</span></div>
+    <ol class="scene-stages" aria-label="PanganWatch implementation flow" data-scene-stages><li>Sources</li><li>Raw records</li><li>Quality gates</li><li>Data marts</li></ol>
   </div>
-  <p class="sr-only">An interactive, animated illustration of data becoming an inspectable result. This is a conceptual visualization, not live project data.</p>
+  <p class="sr-only">An interactive illustration of each project's implementation flow. Moving markers illustrate the path through the system; they are not live project data.</p>
   <div class="scene-tabs" role="group" aria-label="Explore a field of work" hidden>
     <button type="button" data-scene-mode="0" aria-pressed="true">Data engineering</button><button type="button" data-scene-mode="1" aria-pressed="false">Applied AI</button><button type="button" data-scene-mode="2" aria-pressed="false">Analytics</button>
   </div>

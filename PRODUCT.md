@@ -43,15 +43,14 @@ The current deployment is https://mrsandyra.netlify.app/.
 
 ## Brand Commitments
 
-The user's latest visual direction is https://www.allaboutghaza.online/,
-explicitly chosen on 11 December 2026. Follow its professional dark graphite
-appearance, lime accent, strong Inter typography, compact navigation, interactive
-data visual, project panels, and experience navigation. This replaces the earlier
-engineering-monograph appearance and its serif pairing. The user also explicitly
-requires readable type and clearly visible animation. Retain truthful project
-evidence, accessible static fallbacks, and the balanced Data & AI positioning.
-Use Rizky's own identity, work, metrics, and images. The reference's personal
-portrait, experience, credentials, and claims are not source material for Rizky.
+The latest request is a modest upgrade with a personal identity, reducing visual
+similarity to the earlier All About Ghaza reference. The current identity uses
+midnight blue grounds, copper accents, an authored RS monogram, strong Inter
+typography, and project-specific data-lineage animations. Project cards foreground
+the owner's technical decisions. Compact navigation and the readable professional
+structure remain. The user explicitly requires readable type and visible motion.
+Retain truthful evidence, accessible static fallbacks, and balanced Data & AI
+positioning. All identity, work, metrics, and images belong to Rizky.
 
 The existing English language content and the owner's name, education, location,
 public professional links, and project facts remain authoritative.

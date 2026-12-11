@@ -4,9 +4,9 @@ export function initializeScene(root: HTMLElement, signal: AbortSignal) {
   if (!canvas || !context) return () => {};
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const modes = [
-    {name:'PanganWatch',slug:'panganwatch',caption:'From public sources to tested, traceable data.'},
-    {name:'NusaLens',slug:'nusalens',caption:'From a question to an answer with inspectable evidence.'},
-    {name:'FulfillIQ',slug:'fulfilliq',caption:'From order records to independently reconciled metrics.'},
+    {name:'PanganWatch',slug:'panganwatch',caption:'From public sources to tested, traceable data.',stages:['Sources','Raw records','Quality gates','Data marts']},
+    {name:'NusaLens',slug:'nusalens',caption:'From a question to an answer with inspectable evidence.',stages:['Question','Retrieval','Evidence gate','Answer']},
+    {name:'FulfillIQ',slug:'fulfilliq',caption:'From order records to independently reconciled metrics.',stages:['Orders','Order model','Reconciliation','Metrics']},
   ];
   let mode = 0, width = 0, height = 0, frame = 0, time = 0, previous = 0;
   let paused = motion.matches, visible = true, pointer = 0;
@@ -16,22 +16,42 @@ export function initializeScene(root: HTMLElement, signal: AbortSignal) {
   function draw() {
     if (!canvas || !context) return;
     context.clearRect(0,0,width,height);
-    const dark = document.documentElement.classList.contains('dark');
-    const accent = dark ? '204,232,57' : '65,93,0';
-    const neutral = dark ? '126,149,171' : '87,110,132';
-    const angle = -.34 + Math.sin(time * .12) * .08 + pointer * .12;
-    const points: {x:number;y:number;r:number;bright:boolean;depth:number}[] = [];
-    for (let z=0;z<30;z++) for(let x=0;x<43;x++) {
-      const u=(x-21)/21, v=(z-14.5)/14.5;
-      let y = Math.sin(u*3 + time*.55)*.2 + Math.cos(v*3-time*.35)*.13;
-      if(mode===1) y = Math.cos(Math.sqrt(u*u+v*v)*6-time*.8)*.25;
-      if(mode===2) y = Math.sin(u*4+v*2+time*.45)*.13 + u*.22;
-      const px=u*Math.cos(angle)-v*Math.sin(angle), pz=u*Math.sin(angle)+v*Math.cos(angle);
-      const scale=1/(1+pz*.2);
-      points.push({x:width*.5+px*width*.43*scale,y:height*.57+(pz*.28-y)*height*.53*scale,r:scale,bright:mode===0?(x+z)%8===0:mode===1?Math.abs(y)>.2:(z%6===0),depth:pz});
-    }
-    points.sort((a,b)=>b.depth-a.depth);
-    for(const p of points){context.fillStyle=`rgba(${p.bright?accent:neutral},${p.bright?.85:.3})`;context.beginPath();context.arc(p.x,p.y,p.r,0,Math.PI*2);context.fill();}
+    const styles=getComputedStyle(root);
+    const accent=styles.getPropertyValue('--accent').trim();
+    const line=styles.getPropertyValue('--line').trim();
+    const bg=styles.getPropertyValue('--bg').trim();
+    const ink=styles.getPropertyValue('--ink').trim();
+    const positions=mode===1?[145,220,135,210]:mode===2?[210,135,205,135]:[205,125,205,125];
+    const nodes=[65,188,315,435].map((x,index)=>({x:x/500*width,y:(positions[index]+Math.sin(time*.7+index)*5+pointer*index*3)/342*height}));
+    const curve=(from:typeof nodes[0],to:typeof nodes[0],t:number)=>{
+      const u=1-t,half=(to.x-from.x)*.5;
+      return {x:u*u*u*from.x+3*u*u*t*(from.x+half)+3*u*t*t*(to.x-half)+t*t*t*to.x,y:u*u*u*from.y+3*u*u*t*from.y+3*u*t*t*to.y+t*t*t*to.y};
+    };
+    // A quiet coordinate field supports the route; it does not imply measured data.
+    context.fillStyle=line;
+    for(let x=20;x<width;x+=24)for(let y=105/342*height;y<height-55;y+=24){context.beginPath();context.arc(x,y,.7,0,Math.PI*2);context.fill();}
+    nodes.slice(0,-1).forEach((from,index)=>{
+      const to=nodes[index+1],half=(to.x-from.x)*.5;
+      for(let offset=-2;offset<=2;offset++){
+        context.strokeStyle=offset===0?accent:line;context.lineWidth=offset===0?1.3:.6;
+        context.beginPath();context.moveTo(from.x,from.y+offset*4);context.bezierCurveTo(from.x+half,from.y+offset*4,to.x-half,to.y+offset*4,to.x,to.y+offset*4);context.stroke();
+      }
+      for(let packet=0;packet<3;packet++){
+        const t=(time*.16+packet/3+index*.12)%1;
+        for(let trail=0;trail<6;trail++){
+          const p=curve(from,to,Math.max(0,t-trail*.009));
+          context.globalAlpha=(1-trail/6)*.9;context.fillStyle=accent;context.beginPath();context.arc(p.x,p.y,2.2-trail*.2,0,Math.PI*2);context.fill();
+        }
+        context.globalAlpha=1;
+      }
+    });
+    nodes.forEach((node,index)=>{
+      context.fillStyle=bg;context.strokeStyle=line;context.lineWidth=1.2;context.beginPath();context.arc(node.x,node.y,15,0,Math.PI*2);context.fill();context.stroke();
+      context.strokeStyle=index===3?accent:ink;context.lineWidth=1.5;context.beginPath();
+      if(index===3){context.moveTo(node.x-5,node.y);context.lineTo(node.x-1,node.y+4);context.lineTo(node.x+6,node.y-4);}
+      else{context.moveTo(node.x-4,node.y-4);context.lineTo(node.x+4,node.y-4);context.lineTo(node.x+4,node.y+4);context.lineTo(node.x-4,node.y+4);context.closePath();}
+      context.stroke();
+    });
     root.dataset.rendered = 'true';
     pause.hidden = false;
     root.querySelector<HTMLElement>('.scene-tabs')!.hidden = false;
@@ -57,6 +77,9 @@ export function initializeScene(root: HTMLElement, signal: AbortSignal) {
     controls.forEach(control=>control.setAttribute('aria-pressed',String(control===button)));
     root.querySelector('[data-scene-name]')!.textContent=modes[mode].name;
     root.querySelector('[data-scene-caption]')!.textContent=modes[mode].caption;
+    const stages=root.querySelector<HTMLOListElement>('[data-scene-stages]')!;
+    stages.setAttribute('aria-label',modes[mode].name+' implementation flow');
+    [...stages.children].forEach((stage,index)=>{stage.textContent=modes[mode].stages[index];});
     const link=root.querySelector<HTMLAnchorElement>('[data-scene-link]')!;
     link.href='/projects/'+modes[mode].slug;link.setAttribute('aria-label','Explore '+modes[mode].name);draw();
   },{signal}));

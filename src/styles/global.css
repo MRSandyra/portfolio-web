@@ -9,10 +9,10 @@
 @layer base {
   :root {
     color-scheme: light;
-    --bg: #f5f7f9; --surface: #e9eef2; --surface-raised: #ffffff;
-    --ink: #111820; --body: #384453; --muted: #536274;
-    --line: #d4dce3; --line-strong: #8a99a8;
-    --accent: #456100; --accent-soft: #e2edc6; --on-accent: #ffffff; --focus: #456100;
+    --bg: #f6f3ef; --surface: #eae7e2; --surface-raised: #ffffff;
+    --ink: #18212b; --body: #3f4853; --muted: #606975;
+    --line: #d7d7d3; --line-strong: #8a929b;
+    --accent: #984323; --accent-soft: #f0dfd5; --on-accent: #ffffff; --focus: #984323;
     --font-display: 'Inter', sans-serif; --font-body: 'Inter', sans-serif;
     --ease: cubic-bezier(.16, 1, .3, 1); --ease-io: cubic-bezier(.65, 0, .35, 1);
     --dur-ui: 200ms; --dur-slow: 350ms;
@@ -28,10 +28,10 @@
   }
   .dark {
     color-scheme: dark;
-    --bg: #0a0c0f; --surface: #11151b; --surface-raised: #161c23;
-    --ink: #f1f4f7; --body: #bbc5d0; --muted: #9ca8b7;
-    --line: #28313c; --line-strong: #637182;
-    --accent: #cce839; --accent-soft: #242b13; --on-accent: #101503; --focus: #cce839;
+    --bg: #0d141c; --surface: #151e28; --surface-raised: #1a2531;
+    --ink: #f4f1ec; --body: #c2cbd4; --muted: #a1adba;
+    --line: #2a3745; --line-strong: #657486;
+    --accent: #ffad88; --accent-soft: #38291f; --on-accent: #2b170e; --focus: #ffad88;
   }
   html { scroll-behavior: smooth; scroll-padding-top: 32px; scrollbar-color: var(--line-strong) var(--bg); }
   body { margin: 0; background: var(--bg); color: var(--body); font: 450 clamp(1rem, 1.15vw, 1.125rem)/1.65 var(--font-body); -webkit-font-smoothing: antialiased; }

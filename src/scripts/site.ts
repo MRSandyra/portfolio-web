@@ -15,7 +15,7 @@ function initializePage() {
     themeToggle?.setAttribute('aria-pressed', String(dark));
     themeToggle?.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach(meta => {
-      meta.content = dark ? '#0a0c0f' : '#f5f7f9';
+      meta.content = dark ? '#0d141c' : '#f6f3ef';
     });
   };
   syncTheme();

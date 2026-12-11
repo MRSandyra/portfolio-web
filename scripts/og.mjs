@@ -3,7 +3,7 @@ import sharp from 'sharp';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { projects } from '../src/data/projects.js';
 import { editorial } from '../src/data/editorial.js';
-const C = { bg: '#0a0c0f', ink: '#f1f4f7', body: '#bbc5d0', muted: '#9ca8b7', accent: '#cce839', line: '#28313c' };
+const C = { bg: '#0d141c', ink: '#f4f1ec', body: '#c2cbd4', muted: '#a1adba', accent: '#ffad88', line: '#2a3745' };
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 function wrap(text, maxChars = 30) {
   const lines = []; let line = '';

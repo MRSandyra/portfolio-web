@@ -1,9 +1,10 @@
 # Rizky Sandyra — Data & AI portfolio
 
 An Astro portfolio organized around project evidence and engineering decisions.
-The current direction follows the user's chosen [All About Ghaza reference](https://www.allaboutghaza.online/):
-graphite dark surfaces, lime accents, bold self-hosted Inter, an interactive
-point-cloud hero, project screenshots, and keyboard-accessible experience tabs.
+The current identity uses midnight blue grounds, copper accents, an authored RS
+monogram, bold self-hosted Inter, and an animated data-lineage map. Project cards
+foreground technical decisions alongside screenshots and evidence. This refines
+the earlier reference-directed version into Rizky's own visual identity.
 The implemented system is recorded in [DESIGN.md](DESIGN.md).
 
 The existing production address is [mrsandyra.netlify.app](https://mrsandyra.netlify.app/).
@@ -46,7 +47,7 @@ src/
   styles/global.css             Tokens, responsive layouts, and component rules
   styles/reference.css          Current reference-directed visual system
   scripts/site.ts               Navigation, filters, theme, form, bounded motion
-  scripts/hero-scene.ts          Interactive point-cloud renderer and controls
+  scripts/hero-scene.ts          Project-specific lineage animation and controls
   layouts/Layout.astro          SEO, fonts, shared routing, structured identity
   pages/index.astro             Hero, selected work, and approach
   pages/projects.astro          All projects with URL-restored discipline filters
@@ -89,7 +90,7 @@ claims an unverified public-service or clinical outcome.
 
 - The home headline and one rule share a single GSAP entrance. The engine is
   imported only when a home hero exists and reduced motion is not requested.
-- The hero point cloud has three project modes and a pause control. It suspends
+- The hero data-lineage map has three project modes and a pause control. It suspends
   offscreen rendering, starts paused with reduced motion, and has a server-rendered
   static equivalent. Interactive controls appear only after initialization.
 - Project hover scales the thumbnail to 1.02, reveals a bounded title strip,

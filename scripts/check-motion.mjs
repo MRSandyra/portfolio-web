@@ -25,10 +25,13 @@ export async function checkMotion(browser, baseURL) {
     assert.equal(await scene.locator('canvas').evaluate(canvas => canvas.toDataURL()), pausedFrame, 'pause stops canvas motion');
     await scene.locator('[data-scene-mode="1"]').click();
     assert.equal(await scene.locator('[data-scene-link]').getAttribute('href'), '/projects/nusalens');
+    assert.equal(await scene.locator('[data-scene-stages]').getAttribute('aria-label'), 'NusaLens implementation flow');
+    assert.deepEqual(await scene.locator('[data-scene-stages] li').allTextContents(), ['Question', 'Retrieval', 'Evidence gate', 'Answer']);
     assert.equal(await scene.locator('[data-scene-mode="1"]').getAttribute('aria-pressed'), 'true');
     assert.notEqual(await scene.locator('canvas').evaluate(canvas => canvas.toDataURL()), pausedFrame, 'changing discipline redraws the visualization');
     await scene.locator('[data-scene-mode="2"]').click();
     assert.equal(await scene.locator('[data-scene-link]').getAttribute('href'), '/projects/fulfilliq');
+    assert.deepEqual(await scene.locator('[data-scene-stages] li').allTextContents(), ['Orders', 'Order model', 'Reconciliation', 'Metrics']);
     await scene.locator('[data-scene-pause]').click();
     assert.equal(await scene.getAttribute('data-motion'), 'playing');
     await page.locator('[data-work-gallery] .project-figure').first().scrollIntoViewIfNeeded();

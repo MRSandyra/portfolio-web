@@ -129,7 +129,7 @@ const server = createServer(async (req, res) => {
       await staticPage.goto('http://127.0.0.1:4322'+route); assert.equal(await staticPage.locator('h1').isVisible(),true);
       assert.equal(await staticPage.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
       if (route === '/') {
-        assert.equal(await staticPage.locator('.scene-static').isVisible(),true,'server-rendered point cloud survives without JavaScript');
+        assert.equal(await staticPage.locator('.scene-static').isVisible(),true,'implementation flow survives without JavaScript');
         assert.equal(await staticPage.locator('[data-scene-pause]').isVisible(),false,'no inert pause control without JavaScript');
         assert.equal(await staticPage.locator('.scene-tabs').isVisible(),false,'no inert visualization controls without JavaScript');
         await staticPage.screenshot({path:path.join(reviewDirectory,'no-js-mobile.png'),fullPage:true});
