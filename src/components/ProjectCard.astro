@@ -9,10 +9,10 @@ const captionId = `caption-${project.slug}`;
 ---
 <a class="project-card" href={`/projects/${project.slug}`} data-project data-categories={project.categories.join('|')} aria-labelledby={`${titleId} ${captionId}`}>
   <div class="project-figure" aria-hidden="true">
-    <ProjectThumbnail project={project} />
+    {copy?.image ? <div class="preview-content screenshot-preview"><img src={copy.image.src} width={copy.image.width} height={copy.image.height} alt="" loading="lazy" /></div> : <ProjectThumbnail project={project} />}
     <div class="project-overlay"><span>{project.shortTitle} <small>Read case study →</small></span></div>
   </div>
-  <h3 class="project-title" id={titleId} transition:name={`project-${project.slug}`}>{project.shortTitle}</h3>
+  <div class="project-title-row"><h3 class="project-title" id={titleId} transition:name={`project-${project.slug}`}>{project.shortTitle}</h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14" /></svg></div>
   <p class="project-caption" id={captionId}>{copy?.caption || project.summary}</p>
   <p class="project-meta">{copy?.discipline || project.categories[0]}</p>
 </a>

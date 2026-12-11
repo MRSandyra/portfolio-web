@@ -1,559 +1,515 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T08:40:23.905Z",
+  "generatedAt": "2026-12-11T13:09:08.444Z",
   "title": "Design System: Rizky Sandyra — Data & AI portfolio",
   "extensions": {
     "colorMeta": {
       "bg": {
         "role": "neutral",
-        "displayName": "Limestone",
+        "displayName": "Cool paper",
         "tonalRamp": [
-          "oklch(15% 0.0032 87.47)",
-          "oklch(26% 0.0063 87.47)",
-          "oklch(38% 0.0088 87.47)",
-          "oklch(49% 0.0098 87.47)",
-          "oklch(61% 0.0095 87.47)",
-          "oklch(72% 0.0079 87.47)",
-          "oklch(84% 0.0050 87.47)",
-          "oklch(95% 0.0016 87.47)"
+          "oklch(15% 0.0010 247.86)",
+          "oklch(26% 0.0021 247.86)",
+          "oklch(38% 0.0031 247.86)",
+          "oklch(49% 0.0034 247.86)",
+          "oklch(61% 0.0034 247.86)",
+          "oklch(72% 0.0027 247.86)",
+          "oklch(84% 0.0017 247.86)",
+          "oklch(95% 0.0005 247.86)"
         ]
       },
       "surface": {
         "role": "neutral",
-        "displayName": "Warm inset",
+        "displayName": "Cool inset",
         "tonalRamp": [
-          "oklch(15% 0.0047 84.58)",
-          "oklch(26% 0.0093 84.58)",
-          "oklch(38% 0.0129 84.58)",
-          "oklch(49% 0.0144 84.58)",
-          "oklch(61% 0.0139 84.58)",
-          "oklch(72% 0.0116 84.58)",
-          "oklch(84% 0.0073 84.58)",
-          "oklch(95% 0.0024 84.58)"
+          "oklch(15% 0.0023 241.67)",
+          "oklch(26% 0.0046 241.67)",
+          "oklch(38% 0.0068 241.67)",
+          "oklch(49% 0.0076 241.67)",
+          "oklch(61% 0.0075 241.67)",
+          "oklch(72% 0.0061 241.67)",
+          "oklch(84% 0.0038 241.67)",
+          "oklch(95% 0.0011 241.67)"
         ]
       },
       "surface-raised": {
         "role": "neutral",
-        "displayName": "Raised paper",
+        "displayName": "White panel",
         "tonalRamp": [
-          "oklch(15% 0.0032 87.47)",
-          "oklch(26% 0.0063 87.47)",
-          "oklch(38% 0.0087 87.47)",
-          "oklch(49% 0.0098 87.47)",
-          "oklch(61% 0.0094 87.47)",
-          "oklch(72% 0.0078 87.47)",
-          "oklch(84% 0.0050 87.47)",
-          "oklch(95% 0.0016 87.47)"
+          "oklch(15% 0.0000 90.79)",
+          "oklch(26% 0.0000 90.79)",
+          "oklch(38% 0.0000 90.79)",
+          "oklch(49% 0.0000 90.79)",
+          "oklch(61% 0.0000 90.79)",
+          "oklch(72% 0.0000 90.79)",
+          "oklch(84% 0.0000 90.79)",
+          "oklch(95% 0.0000 90.79)"
         ]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Ink",
+        "displayName": "Deep ink",
         "tonalRamp": [
-          "oklch(15% 0.0030 97.70)",
-          "oklch(26% 0.0059 97.70)",
-          "oklch(38% 0.0082 97.70)",
-          "oklch(49% 0.0092 97.70)",
-          "oklch(61% 0.0089 97.70)",
-          "oklch(72% 0.0074 97.70)",
-          "oklch(84% 0.0046 97.70)",
-          "oklch(95% 0.0015 97.70)"
+          "oklch(15% 0.0058 252.10)",
+          "oklch(26% 0.0115 252.10)",
+          "oklch(38% 0.0173 252.10)",
+          "oklch(49% 0.0192 252.10)",
+          "oklch(61% 0.0188 252.10)",
+          "oklch(72% 0.0154 252.10)",
+          "oklch(84% 0.0096 252.10)",
+          "oklch(95% 0.0029 252.10)"
         ]
       },
       "body": {
         "role": "neutral",
         "displayName": "Reading ink",
         "tonalRamp": [
-          "oklch(15% 0.0038 100.27)",
-          "oklch(26% 0.0074 100.27)",
-          "oklch(38% 0.0103 100.27)",
-          "oklch(49% 0.0115 100.27)",
-          "oklch(61% 0.0111 100.27)",
-          "oklch(72% 0.0093 100.27)",
-          "oklch(84% 0.0058 100.27)",
-          "oklch(95% 0.0019 100.27)"
+          "oklch(15% 0.0090 254.19)",
+          "oklch(26% 0.0181 254.19)",
+          "oklch(38% 0.0271 254.19)",
+          "oklch(49% 0.0301 254.19)",
+          "oklch(61% 0.0295 254.19)",
+          "oklch(72% 0.0241 254.19)",
+          "oklch(84% 0.0151 254.19)",
+          "oklch(95% 0.0045 254.19)"
         ]
       },
       "muted": {
         "role": "neutral",
-        "displayName": "Caption ink",
+        "displayName": "Slate caption",
         "tonalRamp": [
-          "oklch(15% 0.0048 86.88)",
-          "oklch(26% 0.0095 86.88)",
-          "oklch(38% 0.0131 86.88)",
-          "oklch(49% 0.0147 86.88)",
-          "oklch(61% 0.0142 86.88)",
-          "oklch(72% 0.0118 86.88)",
-          "oklch(84% 0.0075 86.88)",
-          "oklch(95% 0.0024 86.88)"
+          "oklch(15% 0.0103 253.16)",
+          "oklch(26% 0.0206 253.16)",
+          "oklch(38% 0.0309 253.16)",
+          "oklch(49% 0.0344 253.16)",
+          "oklch(61% 0.0337 253.16)",
+          "oklch(72% 0.0275 253.16)",
+          "oklch(84% 0.0172 253.16)",
+          "oklch(95% 0.0052 253.16)"
         ]
       },
       "line": {
         "role": "neutral",
-        "displayName": "Hairline",
+        "displayName": "Light rule",
         "tonalRamp": [
-          "oklch(15% 0.0058 84.59)",
-          "oklch(26% 0.0114 84.59)",
-          "oklch(38% 0.0157 84.59)",
-          "oklch(49% 0.0176 84.59)",
-          "oklch(61% 0.0171 84.59)",
-          "oklch(72% 0.0142 84.59)",
-          "oklch(84% 0.0090 84.59)",
-          "oklch(95% 0.0029 84.59)"
+          "oklch(15% 0.0039 244.27)",
+          "oklch(26% 0.0078 244.27)",
+          "oklch(38% 0.0117 244.27)",
+          "oklch(49% 0.0130 244.27)",
+          "oklch(61% 0.0127 244.27)",
+          "oklch(72% 0.0104 244.27)",
+          "oklch(84% 0.0065 244.27)",
+          "oklch(95% 0.0019 244.27)"
         ]
       },
       "line-strong": {
         "role": "neutral",
         "displayName": "Strong rule",
         "tonalRamp": [
-          "oklch(15% 0.0068 83.05)",
-          "oklch(26% 0.0133 83.05)",
-          "oklch(38% 0.0185 83.05)",
-          "oklch(49% 0.0207 83.05)",
-          "oklch(61% 0.0200 83.05)",
-          "oklch(72% 0.0167 83.05)",
-          "oklch(84% 0.0105 83.05)",
-          "oklch(95% 0.0034 83.05)"
+          "oklch(15% 0.0084 248.24)",
+          "oklch(26% 0.0168 248.24)",
+          "oklch(38% 0.0253 248.24)",
+          "oklch(49% 0.0281 248.24)",
+          "oklch(61% 0.0275 248.24)",
+          "oklch(72% 0.0225 248.24)",
+          "oklch(84% 0.0140 248.24)",
+          "oklch(95% 0.0042 248.24)"
         ]
       },
       "accent": {
         "role": "primary",
-        "displayName": "Iron oxide",
+        "displayName": "Deep lime",
         "tonalRamp": [
-          "oklch(15% 0.0442 31.42)",
-          "oklch(26% 0.0872 31.42)",
-          "oklch(38% 0.1209 31.42)",
-          "oklch(49% 0.1353 31.42)",
-          "oklch(61% 0.1309 31.42)",
-          "oklch(72% 0.1089 31.42)",
-          "oklch(84% 0.0688 31.42)",
-          "oklch(95% 0.0224 31.42)"
+          "oklch(15% 0.0349 126.67)",
+          "oklch(26% 0.0698 126.67)",
+          "oklch(38% 0.1048 126.67)",
+          "oklch(49% 0.1164 126.67)",
+          "oklch(61% 0.1141 126.67)",
+          "oklch(72% 0.0931 126.67)",
+          "oklch(84% 0.0582 126.67)",
+          "oklch(95% 0.0175 126.67)"
         ]
       },
       "accent-soft": {
         "role": "primary",
-        "displayName": "Oxide tint",
+        "displayName": "Pale lime",
         "tonalRamp": [
-          "oklch(15% 0.0075 52.66)",
-          "oklch(26% 0.0149 52.66)",
-          "oklch(38% 0.0206 52.66)",
-          "oklch(49% 0.0231 52.66)",
-          "oklch(61% 0.0223 52.66)",
-          "oklch(72% 0.0186 52.66)",
-          "oklch(84% 0.0117 52.66)",
-          "oklch(95% 0.0038 52.66)"
+          "oklch(15% 0.0158 120.23)",
+          "oklch(26% 0.0316 120.23)",
+          "oklch(38% 0.0474 120.23)",
+          "oklch(49% 0.0527 120.23)",
+          "oklch(61% 0.0517 120.23)",
+          "oklch(72% 0.0422 120.23)",
+          "oklch(84% 0.0264 120.23)",
+          "oklch(95% 0.0079 120.23)"
         ]
       },
       "on-accent": {
         "role": "neutral",
-        "displayName": "On oxide",
+        "displayName": "White on lime",
         "tonalRamp": [
-          "oklch(15% 0.0032 87.47)",
-          "oklch(26% 0.0063 87.47)",
-          "oklch(38% 0.0087 87.47)",
-          "oklch(49% 0.0098 87.47)",
-          "oklch(61% 0.0094 87.47)",
-          "oklch(72% 0.0078 87.47)",
-          "oklch(84% 0.0050 87.47)",
-          "oklch(95% 0.0016 87.47)"
+          "oklch(15% 0.0000 90.79)",
+          "oklch(26% 0.0000 90.79)",
+          "oklch(38% 0.0000 90.79)",
+          "oklch(49% 0.0000 90.79)",
+          "oklch(61% 0.0000 90.79)",
+          "oklch(72% 0.0000 90.79)",
+          "oklch(84% 0.0000 90.79)",
+          "oklch(95% 0.0000 90.79)"
         ]
       },
       "focus": {
         "role": "primary",
-        "displayName": "Focus oxide",
+        "displayName": "Deep lime focus",
         "tonalRamp": [
-          "oklch(15% 0.0442 31.42)",
-          "oklch(26% 0.0872 31.42)",
-          "oklch(38% 0.1209 31.42)",
-          "oklch(49% 0.1353 31.42)",
-          "oklch(61% 0.1309 31.42)",
-          "oklch(72% 0.1089 31.42)",
-          "oklch(84% 0.0688 31.42)",
-          "oklch(95% 0.0224 31.42)"
+          "oklch(15% 0.0349 126.67)",
+          "oklch(26% 0.0698 126.67)",
+          "oklch(38% 0.1048 126.67)",
+          "oklch(49% 0.1164 126.67)",
+          "oklch(61% 0.1141 126.67)",
+          "oklch(72% 0.0931 126.67)",
+          "oklch(84% 0.0582 126.67)",
+          "oklch(95% 0.0175 126.67)"
         ]
       },
       "dark-bg": {
         "role": "neutral",
-        "displayName": "Charcoal",
+        "displayName": "Graphite",
         "tonalRamp": [
-          "oklch(15% 0.0019 91.62)",
-          "oklch(26% 0.0038 91.62)",
-          "oklch(38% 0.0053 91.62)",
-          "oklch(49% 0.0059 91.62)",
-          "oklch(61% 0.0057 91.62)",
-          "oklch(72% 0.0047 91.62)",
-          "oklch(84% 0.0030 91.62)",
-          "oklch(95% 0.0010 91.62)"
+          "oklch(15% 0.0022 258.40)",
+          "oklch(26% 0.0043 258.40)",
+          "oklch(38% 0.0065 258.40)",
+          "oklch(49% 0.0072 258.40)",
+          "oklch(61% 0.0071 258.40)",
+          "oklch(72% 0.0058 258.40)",
+          "oklch(84% 0.0036 258.40)",
+          "oklch(95% 0.0011 258.40)"
         ]
       },
       "dark-surface": {
         "role": "neutral",
-        "displayName": "Dark warm inset",
+        "displayName": "Graphite panel",
         "tonalRamp": [
-          "oklch(15% 0.0036 91.72)",
-          "oklch(26% 0.0072 91.72)",
-          "oklch(38% 0.0100 91.72)",
-          "oklch(49% 0.0111 91.72)",
-          "oklch(61% 0.0108 91.72)",
-          "oklch(72% 0.0090 91.72)",
-          "oklch(84% 0.0057 91.72)",
-          "oklch(95% 0.0018 91.72)"
+          "oklch(15% 0.0041 258.36)",
+          "oklch(26% 0.0082 258.36)",
+          "oklch(38% 0.0123 258.36)",
+          "oklch(49% 0.0137 258.36)",
+          "oklch(61% 0.0134 258.36)",
+          "oklch(72% 0.0109 258.36)",
+          "oklch(84% 0.0068 258.36)",
+          "oklch(95% 0.0021 258.36)"
         ]
       },
       "dark-surface-raised": {
         "role": "neutral",
-        "displayName": "Dark raised paper",
+        "displayName": "Raised graphite",
         "tonalRamp": [
-          "oklch(15% 0.0042 87.57)",
-          "oklch(26% 0.0083 87.57)",
-          "oklch(38% 0.0115 87.57)",
-          "oklch(49% 0.0129 87.57)",
-          "oklch(61% 0.0125 87.57)",
-          "oklch(72% 0.0104 87.57)",
-          "oklch(84% 0.0066 87.57)",
-          "oklch(95% 0.0021 87.57)"
+          "oklch(15% 0.0049 252.48)",
+          "oklch(26% 0.0098 252.48)",
+          "oklch(38% 0.0147 252.48)",
+          "oklch(49% 0.0164 252.48)",
+          "oklch(61% 0.0161 252.48)",
+          "oklch(72% 0.0131 252.48)",
+          "oklch(84% 0.0082 252.48)",
+          "oklch(95% 0.0025 252.48)"
         ]
       },
       "dark-ink": {
         "role": "neutral",
-        "displayName": "Light ink",
+        "displayName": "Near white",
         "tonalRamp": [
-          "oklch(15% 0.0047 84.58)",
-          "oklch(26% 0.0092 84.58)",
-          "oklch(38% 0.0128 84.58)",
-          "oklch(49% 0.0143 84.58)",
-          "oklch(61% 0.0138 84.58)",
-          "oklch(72% 0.0115 84.58)",
-          "oklch(84% 0.0073 84.58)",
-          "oklch(95% 0.0024 84.58)"
+          "oklch(15% 0.0015 247.88)",
+          "oklch(26% 0.0031 247.88)",
+          "oklch(38% 0.0046 247.88)",
+          "oklch(49% 0.0051 247.88)",
+          "oklch(61% 0.0050 247.88)",
+          "oklch(72% 0.0041 247.88)",
+          "oklch(84% 0.0026 247.88)",
+          "oklch(95% 0.0008 247.88)"
         ]
       },
       "dark-body": {
         "role": "neutral",
-        "displayName": "Light reading ink",
+        "displayName": "Cool reading text",
         "tonalRamp": [
-          "oklch(15% 0.0059 81.33)",
-          "oklch(26% 0.0116 81.33)",
-          "oklch(38% 0.0161 81.33)",
-          "oklch(49% 0.0180 81.33)",
-          "oklch(61% 0.0174 81.33)",
-          "oklch(72% 0.0145 81.33)",
-          "oklch(84% 0.0092 81.33)",
-          "oklch(95% 0.0030 81.33)"
+          "oklch(15% 0.0057 250.62)",
+          "oklch(26% 0.0114 250.62)",
+          "oklch(38% 0.0171 250.62)",
+          "oklch(49% 0.0190 250.62)",
+          "oklch(61% 0.0186 250.62)",
+          "oklch(72% 0.0152 250.62)",
+          "oklch(84% 0.0095 250.62)",
+          "oklch(95% 0.0028 250.62)"
         ]
       },
       "dark-muted": {
         "role": "neutral",
-        "displayName": "Light caption ink",
+        "displayName": "Slate caption",
         "tonalRamp": [
-          "oklch(15% 0.0076 80.66)",
-          "oklch(26% 0.0150 80.66)",
-          "oklch(38% 0.0208 80.66)",
-          "oklch(49% 0.0233 80.66)",
-          "oklch(61% 0.0225 80.66)",
-          "oklch(72% 0.0188 80.66)",
-          "oklch(84% 0.0118 80.66)",
-          "oklch(95% 0.0039 80.66)"
+          "oklch(15% 0.0077 254.00)",
+          "oklch(26% 0.0154 254.00)",
+          "oklch(38% 0.0231 254.00)",
+          "oklch(49% 0.0257 254.00)",
+          "oklch(61% 0.0251 254.00)",
+          "oklch(72% 0.0205 254.00)",
+          "oklch(84% 0.0128 254.00)",
+          "oklch(95% 0.0038 254.00)"
         ]
       },
       "dark-line": {
         "role": "neutral",
-        "displayName": "Dark hairline",
+        "displayName": "Graphite rule",
         "tonalRamp": [
-          "oklch(15% 0.0055 78.08)",
-          "oklch(26% 0.0108 78.08)",
-          "oklch(38% 0.0150 78.08)",
-          "oklch(49% 0.0168 78.08)",
-          "oklch(61% 0.0163 78.08)",
-          "oklch(72% 0.0135 78.08)",
-          "oklch(84% 0.0086 78.08)",
-          "oklch(95% 0.0028 78.08)"
+          "oklch(15% 0.0070 253.63)",
+          "oklch(26% 0.0141 253.63)",
+          "oklch(38% 0.0211 253.63)",
+          "oklch(49% 0.0234 253.63)",
+          "oklch(61% 0.0230 253.63)",
+          "oklch(72% 0.0187 253.63)",
+          "oklch(84% 0.0117 253.63)",
+          "oklch(95% 0.0035 253.63)"
         ]
       },
       "dark-line-strong": {
         "role": "neutral",
-        "displayName": "Dark strong rule",
+        "displayName": "Strong graphite rule",
         "tonalRamp": [
-          "oklch(15% 0.0093 78.77)",
-          "oklch(26% 0.0183 78.77)",
-          "oklch(38% 0.0254 78.77)",
-          "oklch(49% 0.0284 78.77)",
-          "oklch(61% 0.0275 78.77)",
-          "oklch(72% 0.0229 78.77)",
-          "oklch(84% 0.0145 78.77)",
-          "oklch(95% 0.0047 78.77)"
+          "oklch(15% 0.0095 253.39)",
+          "oklch(26% 0.0189 253.39)",
+          "oklch(38% 0.0284 253.39)",
+          "oklch(49% 0.0315 253.39)",
+          "oklch(61% 0.0309 253.39)",
+          "oklch(72% 0.0252 253.39)",
+          "oklch(84% 0.0158 253.39)",
+          "oklch(95% 0.0047 253.39)"
         ]
       },
       "dark-accent": {
         "role": "primary",
-        "displayName": "Light oxide",
+        "displayName": "Electric lime",
         "tonalRamp": [
-          "oklch(15% 0.0281 39.74)",
-          "oklch(26% 0.0554 39.74)",
-          "oklch(38% 0.0769 39.74)",
-          "oklch(49% 0.0861 39.74)",
-          "oklch(61% 0.0832 39.74)",
-          "oklch(72% 0.0692 39.74)",
-          "oklch(84% 0.0437 39.74)",
-          "oklch(95% 0.0143 39.74)"
+          "oklch(15% 0.0569 118.64)",
+          "oklch(26% 0.1138 118.64)",
+          "oklch(38% 0.1708 118.64)",
+          "oklch(49% 0.1897 118.64)",
+          "oklch(61% 0.1859 118.64)",
+          "oklch(72% 0.1518 118.64)",
+          "oklch(84% 0.0949 118.64)",
+          "oklch(95% 0.0285 118.64)"
         ]
       },
       "dark-accent-soft": {
         "role": "primary",
-        "displayName": "Dark oxide tint",
+        "displayName": "Deep lime inset",
         "tonalRamp": [
-          "oklch(15% 0.0113 38.39)",
-          "oklch(26% 0.0222 38.39)",
-          "oklch(38% 0.0308 38.39)",
-          "oklch(49% 0.0345 38.39)",
-          "oklch(61% 0.0333 38.39)",
-          "oklch(72% 0.0277 38.39)",
-          "oklch(84% 0.0175 38.39)",
-          "oklch(95% 0.0057 38.39)"
+          "oklch(15% 0.0125 122.49)",
+          "oklch(26% 0.0250 122.49)",
+          "oklch(38% 0.0375 122.49)",
+          "oklch(49% 0.0417 122.49)",
+          "oklch(61% 0.0408 122.49)",
+          "oklch(72% 0.0333 122.49)",
+          "oklch(84% 0.0208 122.49)",
+          "oklch(95% 0.0063 122.49)"
         ]
       },
       "dark-on-accent": {
         "role": "neutral",
-        "displayName": "Dark on oxide",
+        "displayName": "Ink on lime",
         "tonalRamp": [
-          "oklch(15% 0.0030 97.70)",
-          "oklch(26% 0.0059 97.70)",
-          "oklch(38% 0.0082 97.70)",
-          "oklch(49% 0.0092 97.70)",
-          "oklch(61% 0.0089 97.70)",
-          "oklch(72% 0.0074 97.70)",
-          "oklch(84% 0.0046 97.70)",
-          "oklch(95% 0.0015 97.70)"
+          "oklch(15% 0.0109 121.71)",
+          "oklch(26% 0.0218 121.71)",
+          "oklch(38% 0.0327 121.71)",
+          "oklch(49% 0.0363 121.71)",
+          "oklch(61% 0.0356 121.71)",
+          "oklch(72% 0.0290 121.71)",
+          "oklch(84% 0.0181 121.71)",
+          "oklch(95% 0.0054 121.71)"
         ]
       },
       "dark-focus": {
         "role": "primary",
-        "displayName": "Light focus oxide",
+        "displayName": "Lime focus",
         "tonalRamp": [
-          "oklch(15% 0.0281 39.74)",
-          "oklch(26% 0.0554 39.74)",
-          "oklch(38% 0.0769 39.74)",
-          "oklch(49% 0.0861 39.74)",
-          "oklch(61% 0.0832 39.74)",
-          "oklch(72% 0.0692 39.74)",
-          "oklch(84% 0.0437 39.74)",
-          "oklch(95% 0.0143 39.74)"
+          "oklch(15% 0.0569 118.64)",
+          "oklch(26% 0.1138 118.64)",
+          "oklch(38% 0.1708 118.64)",
+          "oklch(49% 0.1897 118.64)",
+          "oklch(61% 0.1859 118.64)",
+          "oklch(72% 0.1518 118.64)",
+          "oklch(84% 0.0949 118.64)",
+          "oklch(95% 0.0285 118.64)"
         ]
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Hero statement",
-        "purpose": "Actual desktop hero; 650 weight, optical size 10; responsive overrides live in Layout."
+        "displayName": "display",
+        "purpose": "Bold home statement."
       },
       "headline": {
-        "displayName": "Case headline",
-        "purpose": "Case-study title and persistent project identity, with 600 display weight and optical size 10."
+        "displayName": "headline",
+        "purpose": "The headline hierarchy role."
       },
       "section-title": {
-        "displayName": "Section title",
-        "purpose": "Primary selected-work section heading at 600 display weight and optical size 10."
+        "displayName": "section-title",
+        "purpose": "The section-title hierarchy role."
       },
       "title": {
-        "displayName": "Project title",
-        "purpose": "Persistent 600-weight project name below each thumbnail."
+        "displayName": "title",
+        "purpose": "The title hierarchy role."
       },
       "body": {
-        "displayName": "Reading text",
-        "purpose": "Sustained explanation at 450 weight with a 70ch case-study measure."
+        "displayName": "body",
+        "purpose": "Sustained reading text."
       },
       "label": {
-        "displayName": "Navigation label",
-        "purpose": "Readable sentence-case navigation."
-      },
-      "caption": {
-        "displayName": "Caption and metadata",
-        "purpose": "Evidence notes, scope, discipline, and supporting information."
+        "displayName": "label",
+        "purpose": "The label hierarchy role."
       }
     },
     "shadows": [],
     "motion": [
       {
         "name": "ease",
-        "value": "cubic-bezier(.16, 1, .3, 1)",
-        "purpose": "UI state easing, shared title, and Outcome entrance."
-      },
-      {
-        "name": "dur-ui",
-        "value": "200ms",
-        "purpose": "Preview scaling, clipped title strip, and metadata shift."
-      },
-      {
-        "name": "dur-slow",
-        "value": "350ms",
-        "purpose": "Native shared project-title groups."
-      },
-      {
-        "name": "navigation-underline",
-        "value": "150ms",
-        "purpose": "Underline scales from the left."
-      },
-      {
-        "name": "root-transition",
-        "value": "180ms",
-        "purpose": "Native transition root fade."
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "UI state changes and native entrances."
       },
       {
         "name": "hero-line",
         "value": "700ms",
-        "purpose": "GSAP power2.out headline movement through static masks."
+        "purpose": "Masked lines with 50ms stagger, power2.out."
       },
       {
-        "name": "hero-stagger",
-        "value": "50ms",
-        "purpose": "Three home headline lines; 800ms total sequence."
+        "name": "gallery",
+        "value": "460ms",
+        "purpose": "Once-only home entry with 50ms stagger."
       },
       {
-        "name": "hero-rule",
-        "value": "500ms",
-        "purpose": "Rule scale begins at 120ms in the home timeline."
+        "name": "shared-title",
+        "value": "350ms",
+        "purpose": "Native shared project identity."
       },
       {
         "name": "outcome",
         "value": "400ms",
-        "purpose": "Once-only 24px translateY and opacity; observer threshold .12."
+        "purpose": "One case-study evidence entrance."
       },
       {
-        "name": "home-gallery",
-        "value": "460ms",
-        "purpose": "Opacity-and-scale entrance after scroll and intersection; 50ms stagger."
+        "name": "point-cloud",
+        "value": "30fps maximum",
+        "purpose": "Perspective surface; pause, reduced-motion, visibility and offscreen suspension."
       }
     ],
     "breakpoints": [
       {
-        "name": "compact",
+        "name": "viewport-360",
         "value": "360px"
       },
       {
-        "name": "mobile",
+        "name": "viewport-760",
         "value": "760px"
       },
       {
-        "name": "hero-stack",
+        "name": "viewport-900",
         "value": "900px"
       },
       {
-        "name": "medium",
+        "name": "viewport-1100",
         "value": "1100px"
       },
       {
-        "name": "wide-min",
+        "name": "viewport-1441",
         "value": "1441px"
       }
     ]
   },
   "components": [
     {
-      "name": "Contact submit",
+      "name": "Primary action",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The filled contact action; minimum height 48px. Hover retains the fill. Submission changes text and disabled state.",
-      "html": "<button class=\"ds-submit\" type=\"button\">Send message</button>",
-      "css": ".ds-submit{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:12px 24px;background:var(--accent,#a13d2d);color:var(--on-accent,#f7f4ed);border:1px solid var(--accent,#a13d2d);border-radius:2px;font:16px/1.65 var(--font-body, 'Hanken Grotesk', sans-serif);cursor:pointer}.ds-submit:hover{background:var(--accent,#a13d2d)}.ds-submit:disabled{opacity:.65;cursor:wait}.ds-submit:focus-visible{outline:2px solid var(--focus,#a13d2d);outline-offset:5px}"
+      "description": "Filled lime action, including the contact submit.",
+      "html": "<button class=\"ds ds-primary\">Get in touch <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 12h16m-6-6 6 6-6 6\"/></svg></button>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;gap:20px;min-height:48px;padding:12px 20px;border:1px solid transparent;border-radius:6px;background:var(--accent,#cce839);color:var(--on-accent,#101503);font:600 14px/1.65 var(--font-body,Inter,sans-serif);cursor:pointer;transition:background 160ms}.ds-primary:hover{background:var(--ink,#f1f4f7);color:var(--bg,#0a0c0f)}.ds:focus-visible{outline:2px solid var(--focus,#cce839);outline-offset:5px}"
     },
     {
-      "name": "Text action",
+      "name": "Secondary action",
       "kind": "button",
-      "refersTo": "text-link",
-      "description": "Open text action with an oxide SVG arrow and an underline on hover.",
-      "html": "<a class=\"ds-text-link\" href=\"/projects\"><span>Explore the work</span><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M4 12h16m-6-6 6 6-6 6\"/></svg></a>",
-      "css": ".ds-text-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;width:fit-content;color:var(--ink,#25241f);text-decoration:none;font:16px/1.65 var(--font-body, 'Hanken Grotesk', sans-serif)}.ds-text-link>span{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:6px}.ds-text-link:hover>span{text-decoration-color:currentColor}.ds-text-link svg{color:var(--accent,#a13d2d);flex-shrink:0}.ds-text-link:focus-visible{outline:2px solid var(--focus,#a13d2d);outline-offset:5px}"
+      "refersTo": "button-secondary",
+      "description": "Bordered panel action for exploration.",
+      "html": "<button class=\"ds ds-secondary\">Explore projects</button>",
+      "css": ".ds-secondary{min-height:48px;padding:12px 20px;border:1px solid var(--line,#28313c);border-radius:6px;background:var(--surface,#11151b);color:var(--ink,#f1f4f7);font:600 14px/1.65 var(--font-body,Inter,sans-serif);cursor:pointer}.ds-secondary:hover{border-color:var(--line-strong,#637182)}.ds:focus-visible{outline:2px solid var(--focus,#cce839);outline-offset:5px}"
     },
     {
       "name": "Contact field",
       "kind": "input",
       "refersTo": "field",
-      "description": "Visible label, raised-paper field, strong rule, and a written accessible error when invalid.",
-      "html": "<div class=\"ds-form-field\"><label class=\"ds-field-label\" for=\"ds-email\">Email</label><input class=\"ds-field\" id=\"ds-email\" name=\"email\" type=\"email\" placeholder=\"you@company.com\" required autocomplete=\"email\"/></div>",
-      "css": ".ds-form-field{font:16px/1.65 var(--font-body, 'Hanken Grotesk', sans-serif)}.ds-field-label{display:block;font-size:14px;color:var(--ink,#25241f);margin-bottom:8px}.ds-field{display:block;width:100%;min-width:0;max-width:100%;border:1px solid var(--line-strong,#8c8578);border-radius:2px;background:var(--surface-raised,#f7f4ed);color:var(--ink,#25241f);padding:12px 16px;min-height:48px;font:inherit;caret-color:var(--accent,#a13d2d)}.ds-field::placeholder{color:var(--muted,#68645b);opacity:1}.ds-field:hover{border-color:var(--line-strong,#8c8578)}.ds-field[aria-invalid=true]{border-color:var(--accent,#a13d2d)}.ds-field:focus-visible{outline:2px solid var(--focus,#a13d2d);outline-offset:5px}"
+      "description": "A labeled field with visible keyboard focus.",
+      "html": "<label class=\"ds-label\" for=\"ds-email\">Email</label><input class=\"ds ds-field\" id=\"ds-email\" type=\"email\" placeholder=\"you@example.com\" />",
+      "css": ".ds-label{display:block;font:14px/1.65 var(--font-body,Inter,sans-serif);color:var(--ink,#f1f4f7);margin-bottom:8px}.ds-field{width:100%;min-height:48px;padding:12px 16px;border:1px solid var(--line-strong,#637182);border-radius:6px;background:var(--surface-raised,#161c23);color:var(--ink,#f1f4f7);font:16px/1.65 var(--font-body,Inter,sans-serif);caret-color:var(--accent,#cce839)}.ds-field::placeholder{color:var(--muted,#9ca8b7);opacity:1}.ds:focus-visible{outline:2px solid var(--focus,#cce839);outline-offset:5px}"
     },
     {
-      "name": "Editorial navigation",
+      "name": "Navigation link",
       "kind": "nav",
       "refersTo": "navigation-link",
-      "description": "Name plus open text navigation. Current routes retain oxide and a one-pixel underline.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a class=\"ds-brand\" href=\"/\">Rizky Sandyra</a><a class=\"ds-nav-link\" href=\"/projects\" aria-current=\"page\">Work</a><a class=\"ds-nav-link\" href=\"/resume\">Resume</a><a class=\"ds-nav-link\" href=\"/contact\">Contact</a></nav>",
-      "css": ".ds-nav{display:flex;align-items:center;gap:32px;flex-wrap:wrap;min-height:104px;border-bottom:1px solid var(--line-strong,#8c8578);background:var(--bg,#f1eee7);font:15px/1.65 var(--font-body, 'Hanken Grotesk', sans-serif)}.ds-brand{margin-right:auto;padding-block:12px;color:var(--ink,#25241f);font:500 26px/1.2 var(--font-display, 'Bodoni Moda', Georgia, serif);letter-spacing:-.04em;text-decoration:none}.ds-nav-link{position:relative;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--ink,#25241f)}.ds-nav-link::after{content:'';position:absolute;bottom:5px;left:0;right:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 150ms var(--ease,cubic-bezier(.16,1,.3,1))}.ds-nav-link:hover::after,.ds-nav-link:focus-visible::after,.ds-nav-link[aria-current]::after{transform:scaleX(1)}.ds-nav-link[aria-current]{color:var(--accent,#a13d2d)}.ds-nav-link:focus-visible{outline:2px solid var(--focus,#a13d2d);outline-offset:5px}.ds-brand:focus-visible{outline:2px solid var(--focus,#a13d2d);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-nav-link::after{transition:none}}"
+      "description": "Compact navigation with persistent current-route state.",
+      "html": "<nav aria-label=\"Example navigation\"><a class=\"ds ds-nav\" href=\"/projects\" aria-current=\"page\">Work</a></nav>",
+      "css": ".ds-nav{display:inline-flex;align-items:center;min-height:44px;color:var(--accent,#cce839);font:500 13px/1.65 var(--font-body,Inter,sans-serif);text-decoration:underline;text-underline-offset:8px}.ds-nav:hover{text-decoration-thickness:2px}.ds:focus-visible{outline:2px solid var(--focus,#cce839);outline-offset:5px}"
     },
     {
       "name": "Project filter",
       "kind": "chip",
       "refersTo": "filter",
-      "description": "An unboxed text filter. This control uses no pill or badge containment.",
-      "html": "<button class=\"ds-filter\" type=\"button\" aria-pressed=\"false\">Applied AI</button>",
-      "css": ".ds-filter{border:0;background:transparent;padding:8px 0;min-height:44px;font:14px/1.65 var(--font-body, 'Hanken Grotesk', sans-serif);cursor:pointer;color:var(--muted,#68645b)}.ds-filter:hover{color:var(--ink,#25241f)}.ds-filter:focus-visible{outline:2px solid var(--focus,#a13d2d);outline-offset:5px}"
+      "description": "Selected project discipline filter.",
+      "html": "<button class=\"ds ds-filter\" type=\"button\" aria-pressed=\"true\">Data Engineering</button>",
+      "css": ".ds-filter{min-height:44px;padding:8px 14px;border:1px solid var(--accent,#cce839);border-radius:5px;background:var(--accent-soft,#242b13);color:var(--accent,#cce839);font:450 12px/1.65 var(--font-body,Inter,sans-serif);cursor:pointer}.ds-filter:hover{border-color:var(--line-strong,#637182)}.ds:focus-visible{outline:2px solid var(--focus,#cce839);outline-offset:5px}"
     },
     {
-      "name": "Selected project filter",
-      "kind": "chip",
-      "refersTo": "filter-selected",
-      "description": "The selected filter adds oxide and an underline; its state is announced with aria-pressed.",
-      "html": "<button class=\"ds-filter-selected\" type=\"button\" aria-pressed=\"true\">Applied AI</button>",
-      "css": ".ds-filter-selected{border:0;background:transparent;padding:8px 0;min-height:44px;font:14px/1.65 var(--font-body, 'Hanken Grotesk', sans-serif);cursor:pointer;color:var(--accent,#a13d2d);text-decoration:underline;text-underline-offset:8px}.ds-filter-selected:hover{color:var(--ink,#25241f)}.ds-filter-selected:focus-visible{outline:2px solid var(--focus,#a13d2d);outline-offset:5px}"
-    },
-    {
-      "name": "Open project figure",
+      "name": "Project card",
       "kind": "card",
-      "refersTo": "project-figure",
-      "description": "One link, a contained evidence preview, and persistent title/caption. The home gallery enters once on scroll; hover moves the preview, title strip, and metadata.",
-      "html": "<a class=\"ds-project\" href=\"/projects/panganwatch\" aria-labelledby=\"ds-project-title ds-project-caption\"><div class=\"ds-figure\" aria-hidden=\"true\"><div class=\"ds-preview\"><span class=\"ds-number\">34 of 38</span><span class=\"ds-preview-label\">provinces covered</span><div class=\"ds-marks\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i data-missing=\"\"></i><i data-missing=\"\"></i><i data-missing=\"\"></i><i data-missing=\"\"></i></div><p class=\"ds-preview-note\">Coverage gaps stay visible.</p></div><div class=\"ds-overlay\"><span>PanganWatch <small>Read case study <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M4 12h16m-6-6 6 6-6 6\"/></svg></small></span></div></div><h3 class=\"ds-project-title\" id=\"ds-project-title\">PanganWatch</h3><p class=\"ds-project-caption\" id=\"ds-project-caption\">134 dbt tests guarding public food-price data.</p><p class=\"ds-project-meta\">Data engineering</p></a>",
-      "css": ".ds-project{position:relative;display:block;min-width:0;text-decoration:none;color:var(--body,#47463f);font:450 16px/1.65 var(--font-body, 'Hanken Grotesk', sans-serif)}.ds-figure{position:relative;display:grid;align-items:center;overflow:hidden;aspect-ratio:1.85;background:var(--surface,#e7e2d8)}.ds-preview{width:100%;min-width:0;padding:32px;transition:transform 200ms var(--ease,cubic-bezier(.16,1,.3,1))}.ds-number{display:block;font:600 clamp(2.5rem,5vw,5rem)/1 var(--font-display, 'Bodoni Moda', Georgia, serif);font-optical-sizing:none;font-variation-settings:'opsz' 10;letter-spacing:-.04em;color:var(--accent,#a13d2d);font-variant-numeric:tabular-nums}.ds-preview-label{display:block;margin-top:8px;color:var(--ink,#25241f);font-size:14px}.ds-marks{display:grid;grid-template-columns:repeat(38,minmax(0,1fr));gap:3px;margin-top:24px}.ds-marks i{display:block;height:9px;background:var(--accent,#a13d2d)}.ds-marks i[data-missing]{border:1px solid var(--line-strong,#8c8578);background:transparent}.ds-preview-note{font-size:12px;color:var(--muted,#68645b);margin:12px 0 0}.ds-overlay{position:absolute;inset:auto 0 0;overflow:hidden;pointer-events:none}.ds-overlay>span{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:var(--ink,#25241f);color:var(--bg,#f1eee7);font-size:13px;transform:translateY(102%);transition:transform 200ms var(--ease,cubic-bezier(.16,1,.3,1))}.ds-overlay small{display:flex;align-items:center;gap:6px}.ds-overlay svg{width:14px;height:14px}.ds-project-title{font:600 clamp(1.75rem,3.15vw,2.75rem)/1.12 var(--font-display, 'Bodoni Moda', Georgia, serif);font-optical-sizing:none;font-variation-settings:'opsz' 10;letter-spacing:-.03em;color:var(--ink,#25241f);margin:20px 0 0;width:fit-content}.ds-project-caption{margin:8px 0 0;font-size:16px;line-height:1.6}.ds-project-meta{margin:8px 0 0;font-size:14px;font-weight:500;color:var(--muted,#68645b);transition:transform 200ms var(--ease,cubic-bezier(.16,1,.3,1))}.ds-project:hover .ds-preview,.ds-project:focus-visible .ds-preview{transform:scale(1.02)}.ds-project:hover .ds-overlay>span,.ds-project:focus-visible .ds-overlay>span{transform:none}.ds-project:hover .ds-project-meta,.ds-project:focus-visible .ds-project-meta{transform:translateX(4px)}.ds-project:focus-visible{outline:2px solid var(--focus,#a13d2d);outline-offset:5px}@media(max-width:1100px){.ds-preview{padding:24px}}@media(max-width:760px){.ds-figure{aspect-ratio:1.65}.ds-project-title{font-size:32px;margin-top:16px}.ds-number{font-size:clamp(2.5rem,10vw,4.5rem)}}@media(max-width:360px){.ds-preview{padding:20px}}@media(prefers-reduced-motion:reduce){.ds-preview,.ds-project-meta,.ds-overlay>span{transition:none}.ds-project:hover .ds-preview,.ds-project:focus-visible .ds-preview,.ds-project:hover .ds-project-meta,.ds-project:focus-visible .ds-project-meta{transform:none}}"
-    },
-    {
-      "name": "Architecture flow",
-      "kind": "custom",
-      "refersTo": "architecture",
-      "description": "A tonal implementation path with a scope note. It precedes the case-study prose and stacks on mobile.",
-      "html": "<div class=\"ds-architecture\"><ol class=\"ds-flow\" aria-label=\"System architecture\"><li><strong>Three public APIs</strong><small>WFP · Open-Meteo · BPS</small></li><li><strong>MongoDB bronze</strong><small>raw + lineage, 90d TTL</small></li><li><strong>PostgreSQL</strong><small>reconciled to BPS codes</small></li><li><strong>dbt marts</strong><small>134 tests</small></li><li><strong>Tableau</strong><small>published views</small></li></ol><p class=\"ds-architecture-note\">The implementation path. Reported results and their limitations follow below.</p></div>",
-      "css": ".ds-architecture{padding:32px 40px;background:var(--surface,#e7e2d8);font:16px/1.65 var(--font-body, 'Hanken Grotesk', sans-serif)}.ds-flow{display:flex;align-items:start;justify-content:space-between;gap:32px;list-style:none;margin:0;padding:0}.ds-flow li{position:relative;flex:1;min-width:0}.ds-flow li+li::before{content:'';position:absolute;width:16px;top:12px;left:-24px;height:1px;background:var(--accent,#a13d2d)}.ds-flow strong{display:block;font-size:15px;font-weight:500;color:var(--ink,#25241f)}.ds-flow small{display:block;font-size:12px;color:var(--muted,#68645b);margin-top:4px}.ds-architecture-note{border-top:1px solid var(--line-strong,#8c8578);padding-top:16px;margin:24px 0 0;font-size:13px;color:var(--muted,#68645b)}@media(max-width:900px){.ds-flow{flex-wrap:wrap;gap:24px}.ds-flow li{flex-basis:25%}.ds-flow li+li::before{display:none}}@media(max-width:760px){.ds-architecture{padding:24px}.ds-flow{flex-direction:column;gap:20px}.ds-flow li{width:100%}.ds-flow strong{font-size:16px}}@media(max-width:360px){.ds-architecture{padding:20px}}"
+      "refersTo": "project-card",
+      "description": "One link with persistent evidence context.",
+      "html": "<a class=\"ds ds-card\" href=\"/projects/panganwatch\"><div class=\"ds-preview\"><strong>34 of 38</strong><span>provinces covered</span></div><h3>PanganWatch</h3><p>134 dbt tests guarding public food-price data.</p><small>Data engineering</small></a>",
+      "css": ".ds-card{display:block;overflow:hidden;border:1px solid var(--line,#28313c);border-radius:10px;background:var(--surface,#11151b);color:var(--body,#bbc5d0);text-decoration:none;font:450 14px/1.65 var(--font-body,Inter,sans-serif);padding-bottom:24px}.ds-preview{padding:32px;border-bottom:1px solid var(--line,#28313c);background:var(--bg,#0a0c0f)}.ds-preview strong{display:block;color:var(--accent,#cce839);font-size:48px;font-weight:550;letter-spacing:-.04em}.ds-preview span{display:block}.ds-card h3{color:var(--ink,#f1f4f7);font-size:23px;font-weight:600;margin:24px 24px 0;line-height:1.3}.ds-card p{margin:12px 24px 0}.ds-card small{display:block;margin:16px 24px 0;color:var(--accent,#cce839);font-size:12px}.ds-card:hover{border-color:var(--line-strong,#637182)}.ds:focus-visible{outline:2px solid var(--focus,#cce839);outline-offset:5px}"
     }
   ],
   "narrative": {
-    "northStar": "Engineering monograph",
-    "overview": "Generous margins, expressive serif statements, precise captions, and open\nevidence figures make the work and the owner's judgment memorable. The warm\nlimestone light theme supports a recruiter reading on a laptop in ordinary\ndaylight; warm charcoal preserves the same hierarchy in dark mode. The balance\nof Data & AI is a durable identity commitment in [PRODUCT.md](PRODUCT.md).\n\n“Data you can trace. AI you can question.” gives the system its point of view:\nsources, assumptions, decisions, and limitations remain inspectable. The approved\neditorial direction is implemented in the local Astro source. This document\nmerges that direction with observed code; the frontmatter records current values\nrather than the earlier proposal. The approved homepage and case-study concepts\nremain in [design/references](design/references/README.md) as references, never\nas shipping application captures.",
+    "northStar": "Inspectable systems",
+    "overview": "A professional Data & AI portfolio with graphite grounds, electric lime actions, strong Inter type, and inspectable project evidence. The user explicitly chose All About Ghaza as the visual reference on 11 December 2026. This replaces the earlier serif monograph appearance.\n\nThe reference establishes the visual craft; Rizky’s own identity, experience, screenshots, and project data supply all factual content. The dark theme is the default. A cool light theme remains selectable and persists across navigation.",
     "keyCharacteristics": [
-      "Warm neutral grounds and one iron-oxide accent family.",
-      "Bodoni Moda statements paired with Hanken Grotesk reading text.",
-      "Asymmetric project selection and a calm, ordered case-study reading flow.",
-      "Square evidence surfaces, thin rules, and minimal containment.",
-      "Bounded motion that leaves static content readable when scripts fail."
+      "Strong sans-serif headings and readable supporting text.",
+      "Graphite panels, lime emphasis, subtle borders, and modest corner radii.",
+      "An interactive perspective point cloud, with equivalent static content.",
+      "Real project screenshots with scoped evidence and nearby limitations."
     ],
     "rules": [
       {
-        "name": "The One Accent Rule",
-        "body": "Authored interface and evidence graphics use oxide and warm neutrals. Distinguish other series with lightness, line style, and direct labels; name important states in text.",
+        "name": "The Evidence Rule",
+        "body": "Keep sources, evaluation scope, and limitations with every result.",
         "section": "colors"
       },
       {
-        "name": "The Statement and Evidence Rule",
-        "body": "Use serif for statements and project identity; use sans for explanations, controls, labels, and qualifications.",
+        "name": "The Readable Type Rule",
+        "body": "Use weight and a clear hierarchy; never return to thin display hairlines.",
         "section": "typography"
       },
       {
-        "name": "The Open Figure Rule",
-        "body": "Use containment for the evidence itself; keep its reading context on the page. Add depth with ground and rule, not shadow.",
+        "name": "The Static First Rule",
+        "body": "Render useful content before JavaScript and expose interactive controls only after initialization.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** retain the warm ground, oxide accent, and serif/sans relationship.",
-      "**Do** give genuine evidence clear labels, units, scope, and nearby limits.",
-      "**Do** preserve the source reading order when asymmetric layouts stack.",
-      "**Do** keep project identity visible before hover or focus.",
-      "**Do** retain visible keyboard focus and a complete static reading state."
+      "Do use graphite, lime, and Inter consistently across every route.",
+      "Do keep original screenshot colors and record their provenance.",
+      "Do retain keyboard focus, a pause control, reduced motion, and a static fallback.",
+      "Do place identity and date metadata below their corresponding headings."
     ],
     "donts": [
-      "**Don't** turn generated reference concepts into project screenshots.",
-      "**Don't** invent performance, commercial impact, dates, clients, or ownership.",
-      "**Don't** add decorative gradients, shadows, uppercase eyebrows, status dots, technology badge walls, or ornamental counters to this editorial world.",
-      "**Don't** replace the project gallery with a uniform three-column grid.",
-      "**Don't** lighten qualifications below readable contrast or hide content until animation runs.",
-      "**Don't** imply simulated, structural, historical, or internal evidence is a validated production, causal, public-service, or clinical result."
+      "Don’t present the conceptual point cloud as measured or live data.",
+      "Don’t borrow the reference owner’s portrait, credentials, employers, or results.",
+      "Don’t fabricate project metrics or remove their qualifications.",
+      "Don’t use decorative shadows, gradient text, or metadata eyebrows."
     ]
   }
 }

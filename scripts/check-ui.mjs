@@ -128,6 +128,12 @@ const server = createServer(async (req, res) => {
     for(const route of ['/','/projects','/projects/panganwatch','/contact']) {
       await staticPage.goto('http://127.0.0.1:4322'+route); assert.equal(await staticPage.locator('h1').isVisible(),true);
       assert.equal(await staticPage.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+      if (route === '/') {
+        assert.equal(await staticPage.locator('.scene-static').isVisible(),true,'server-rendered point cloud survives without JavaScript');
+        assert.equal(await staticPage.locator('[data-scene-pause]').isVisible(),false,'no inert pause control without JavaScript');
+        assert.equal(await staticPage.locator('.scene-tabs').isVisible(),false,'no inert visualization controls without JavaScript');
+        await staticPage.screenshot({path:path.join(reviewDirectory,'no-js-mobile.png'),fullPage:true});
+      }
     }
     assert.equal(await staticPage.locator('#contact-form').getAttribute('novalidate'),null);
     await staticPage.close();
@@ -165,6 +171,12 @@ const server = createServer(async (req, res) => {
     await page.setViewportSize({width:1440,height:1000});
     await page.goto('http://127.0.0.1:4322/',{waitUntil:'networkidle'});
     await page.screenshot({path:path.join(reviewDirectory,'desktop-dark.png'),fullPage:true});
+    await page.screenshot({path:path.join(reviewDirectory,'hero-dark.png')});
+    await page.setViewportSize({width:390,height:1000});
+    await page.screenshot({path:path.join(reviewDirectory,'mobile-dark.png'),fullPage:true});
+    await page.setViewportSize({width:1440,height:1000});
+    await page.goto('http://127.0.0.1:4322/projects/panganwatch',{waitUntil:'networkidle'});
+    await page.screenshot({path:path.join(reviewDirectory,'case-dark.png'),fullPage:true});
     assert.equal(failures.length,0,'layout failures'); assert.equal(brokenLinks.length,0,'broken links'); assert.equal(errors.length,0,'client errors'); assert.equal(contrast.length,0,'contrast failures');
   } finally { await browser.close(); server.close(); }
 })().catch(error=>{console.error(error);server.close();process.exitCode=1;});

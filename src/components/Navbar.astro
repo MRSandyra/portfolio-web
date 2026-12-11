@@ -3,19 +3,21 @@ const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const links = [
   { href: '/projects', label: 'Work', active: path.startsWith('/projects') },
   { href: '/#approach', label: 'Approach', active: false },
+  { href: '/#experience', label: 'Experience', active: false },
   { href: '/resume', label: 'Resume', active: path === '/resume' },
   { href: '/contact', label: 'Contact', active: path === '/contact' },
 ];
 ---
 <header class="site-header">
   <nav class="shell nav" aria-label="Main navigation">
-    <a class="brand" href="/" aria-label="Rizky Sandyra, home">Rizky Sandyra</a>
+    <a class="brand" href="/" aria-label="Rizky Sandyra, home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 2 8.5 5v10L12 22l-8.5-5V7L12 2Z" /><path d="m3.5 7 8.5 5 8.5-5M12 12v10" /></svg>Rizky Sandyra</a>
     <div class="desktop-links">{links.map(link => <a class="nav-link" href={link.href} aria-current={link.active ? 'page' : undefined}>{link.label}</a>)}</div>
     <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark theme" aria-pressed="false">
       <svg class="theme-icon theme-moon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 15A8 8 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z" /></svg>
       <svg class="theme-icon theme-sun" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></svg>
     </button>
     <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+    <a class="nav-cv" href="/resume.pdf" download data-astro-reload>Download CV</a>
   </nav>
   <div id="mobile-menu" class="shell mobile-menu" hidden>{links.map(link => <a class="nav-link" href={link.href} aria-current={link.active ? 'page' : undefined}>{link.label}</a>)}</div>
 </header>

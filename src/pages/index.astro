@@ -2,44 +2,53 @@
 import Layout from '../layouts/Layout.astro';
 import Arrow from '../components/Arrow.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import HeroScene from '../components/HeroScene.astro';
 import { projects } from '../data/projects.js';
+import { experience, pillars } from '../data/profile';
 const selected = ['panganwatch', 'nusalens', 'fraud-transaction-risk-pipeline', 'fulfilliq'].map(slug => projects.find(project => project.slug === slug)!);
-const questions = [
-  { slug: 'panganwatch', question: 'Can you trust this price?', name: 'PanganWatch', discipline: 'Data engineering' },
-  { slug: 'nusalens', question: 'When should AI say “I don’t know”?', name: 'NusaLens', discipline: 'Applied AI' },
-  { slug: 'fulfilliq', question: 'Will the totals survive a replay?', name: 'FulfillIQ', discipline: 'Cloud analytics' },
-];
 ---
-<Layout title="Data & AI" description="Rizky Sandyra builds data pipelines, analytics, and applied AI that make their sources, assumptions, and limits visible. Explore the work and the decisions behind it.">
-  <div data-hero>
+<Layout title="Data & AI" description="Rizky Sandyra builds traceable data pipelines, analytics, and applied AI. Explore the systems, decisions, and evidence behind the work.">
+  <div class="home-hero" data-hero>
     <section class="shell hero" aria-labelledby="hero-title">
-      <div>
+      <div class="hero-content">
         <h1 id="hero-title" class="hero-title">
-          <span class="hero-line"><span data-hero-line>Data you can trace.</span></span>
-          <span class="hero-line"><span data-hero-line>AI you can</span></span>
-          <span class="hero-line"><span data-hero-line><em>question.</em></span></span>
+          <span class="hero-line"><span data-hero-line>Building data systems.</span></span>
+          <span class="hero-line"><span data-hero-line>Making AI</span></span>
+          <span class="hero-line"><span data-hero-line><em>accountable.</em></span></span>
         </h1>
+        <p class="hero-person">Muhammad Rizky Sandyra <span>Data & AI</span></p>
         <p class="hero-copy">I build data pipelines, analytics, and applied AI that make their sources, assumptions, and limits visible.</p>
-        <div class="actions">
-          <a href="#work" class="text-link"><span>Explore the work</span><Arrow /></a>
-          <a href="/resume" class="text-link"><span>Read my CV</span><Arrow /></a>
+        <div class="actions hero-actions">
+          <a href="/contact" class="button-primary"><span>Let’s talk</span><Arrow /></a>
+          <a href="#work" class="button-secondary"><span>Explore projects</span><Arrow /></a>
         </div>
+        <a href="/resume.pdf" class="hero-cv" download data-astro-reload><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></svg>Download CV <span>PDF</span></a>
+        <p class="hero-location">Padang, Indonesia <span>·</span> Data engineering · Applied AI · Analytics</p>
       </div>
-      <ul class="hero-index" aria-label="Start with a project question">
-        {questions.map(project => <li><a href={`/projects/${project.slug}`}><strong>{project.question}</strong><small>{project.name} · {project.discipline}</small></a></li>)}
-      </ul>
+      <HeroScene />
     </section>
     <div class="shell"><div class="hero-rule" aria-hidden="true"></div></div>
   </div>
+  <section class="shell evidence-strip" aria-label="Selected project evidence">
+    <a href="/projects/panganwatch#outcome"><strong>134<span>dbt tests</span></strong><p>Guarding PanganWatch’s data marts</p></a>
+    <a href="/projects/nusalens#outcome"><strong>99.2%<span>routing accuracy</span></strong><p>NusaLens · 120 simulated questions</p></a>
+    <a href="/projects/fulfilliq#outcome"><strong>98,665<span>orders reconciled</span></strong><p>FulfillIQ · historical Olist records</p></a>
+  </section>
   <section id="work" class="shell work-section" aria-labelledby="work-heading">
-    <div class="section-heading"><h2 id="work-heading">Selected work</h2><a href="/projects" class="text-link"><span>All projects</span><Arrow /></a></div>
+    <div class="section-heading"><div><h2 id="work-heading">Systems built.<br /><span>Decisions explained.</span></h2><p>Explore the problem, the architecture, and the evidence behind each result.</p></div><a href="/projects" class="text-link"><span>All {projects.length} projects</span><Arrow /></a></div>
     <div class="work-grid" data-work-gallery>{selected.map(project => <ProjectCard project={project} />)}</div>
   </section>
-  <section id="approach" class="shell approach" aria-labelledby="approach-heading">
-    <h2 id="approach-heading">A plausible result<br />isn’t enough.</h2>
-    <div>
-      <p>I keep the source, test the assumption, and make the limitation visible. Sometimes that means <a href="/projects/panganwatch#decision">reviewing 27 city mappings by hand</a>. Sometimes it means <a href="/projects/nusalens#decision">an AI system refusing to answer</a>.</p>
-      <p>The useful result is one you can inspect, challenge, and improve.</p>
+  <section id="approach" class="capabilities-section" aria-labelledby="approach-heading"><div class="shell">
+    <div class="section-heading"><div><h2 id="approach-heading">From source to decision.</h2><p>Three connected disciplines. One standard: a result you can inspect.</p></div></div>
+    <div class="capabilities-grid">{pillars.map(pillar=><article class="capability"><h3>{pillar.name}</h3><p>{pillar.blurb}</p><ul>{pillar.items.slice(0,6).map(item=><li>{item}</li>)}</ul></article>)}</div>
+    <p class="approach-note">Sometimes that means <a href="/projects/panganwatch#decision">reviewing 27 city mappings by hand</a>. Sometimes it means <a href="/projects/nusalens#decision">giving AI permission not to answer</a>.</p>
+  </div></section>
+  <section id="experience" class="shell experience-section" aria-labelledby="experience-heading">
+    <div class="section-heading"><div><h2 id="experience-heading">Experience in practice.</h2><p>AI evaluation, industrial workflows, and public-sector data.</p></div><a href="/resume" class="text-link"><span>Full resume</span><Arrow /></a></div>
+    <div class="experience-layout" data-experience>
+      <div class="experience-tabs" role="tablist" aria-label="Work experience" data-experience-controls hidden>{experience.map((entry,index)=><button type="button" role="tab" id={`experience-tab-${index}`} aria-controls={`experience-panel-${index}`} aria-selected={index===0?'true':'false'} tabindex={index===0?0:-1} data-experience-tab={index}><strong>{entry.company}</strong><span>{entry.period}</span></button>)}</div>
+      <div class="experience-panels">{experience.map((entry,index)=><article id={`experience-panel-${index}`} class="experience-panel" data-experience-panel={index}><h3>{entry.role}</h3><p class="experience-company">{entry.company}</p><p class="experience-period">{entry.period} · {entry.location}</p><ul>{entry.bullets.map(bullet=><li>{bullet}</li>)}</ul></article>)}</div>
     </div>
   </section>
+  <section class="shell home-contact" aria-labelledby="home-contact-heading"><div><h2 id="home-contact-heading">Let’s build something<br /><span>worth trusting.</span></h2><p>Have a data problem, an AI question, or a role in mind? Let’s start a conversation.</p></div><div class="home-contact-actions"><a href="/contact" class="button-primary"><span>Get in touch</span><Arrow /></a><a href="https://linkedin.com/in/mrizkysandyra" target="_blank" rel="noopener noreferrer" class="text-link"><span>Connect on LinkedIn</span><Arrow /><span class="sr-only">(opens in a new tab)</span></a></div></section>
 </Layout>

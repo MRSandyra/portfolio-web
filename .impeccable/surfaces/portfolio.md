@@ -1,64 +1,52 @@
 # Portfolio redesign
 
-Mode: Experience on the homepage and gallery; Read inside a case study.
-Status: user approved the visual direction and section-by-section implementation
-on 11 December 2026; implementation, independent finish review (ship; no material
-fixes), and implementation-grounded design documentation are complete. A
-follow-up pass addresses the user's feedback on headline weight and animation
-visibility. Current values are recorded in DESIGN.md and .impeccable/design.json.
-Build and browser checks passed locally. Netlify publishes changes from this
-repository.
+Mode: Experience on the homepage and gallery; Read in case studies.
+Status: the user explicitly chose https://www.allaboutghaza.online/ as the new
+reference on 11 December 2026 after feedback that the original typography was
+thin and motion was hard to see. This replaces the engineering-monograph visual
+world. Retain balanced Data & AI positioning and all truthful project evidence.
 
 ## Direction contract
 
-THESIS: A balanced Data & AI portfolio organized around traceable evidence and
-inspectable decisions. The work, not technology badges or aggregate statistics,
-earns attention.
+THESIS: Strong, readable professional presentation, with moving data in the first
+viewport and inspectable work one action away.
 
-OWN-WORLD: An engineering monograph: warm limestone ground, oxide accent,
-Bodoni Moda headlines, Hanken Grotesk reading text, open figures, 1px rules,
-square image edges, generous margins. No decorative metadata or shadows.
+OWN-WORLD: The user's pinned reference: graphite black, lime accent, Inter sans,
+compact navigation, subtle panel borders, modest corner radii, clear actions.
+The user's reference outranks the earlier serif direction and concept seed.
+The seed service ran without challengers; the user's already chosen reference
+settled the visual identity, so no alternative concepts were presented.
 
-STORY: Understand the owner's Data & AI scope, choose an actual project, read
-the decision behind its result, then find source code or a professional contact.
+STORY: See Rizky's Data & AI scope; switch the hero visualization among actual
+project disciplines; inspect selected projects; see capabilities and experience;
+reach a CV, repository, or professional contact.
 
-FIRST VIEWPORT: A content-height 8/4 hero. Readable left-aligned “Data you can
-trace. AI you can question.” beside a real project question index.
-Inline work and CV links sit below the unanimated support sentence.
+FIRST VIEWPORT: Compact 80px sticky navigation. Bold three-line Inter statement
+on the left; a perspective point-cloud surface on the right with three working
+project modes and a pause control. Copy and visual remain readable without JS.
+Graphite dark is the default; an accessible light theme remains selectable.
 
-FORM: Engineering monograph, candidate 7; seed:f68aceca2df975e2. The brief pins
-the restrained editorial option, asymmetric hero, one accent, and staged
-approval. Other candidates considered: methods journal, statistical atlas,
-exhibition catalogue, typographic research poster, engineering annual, annotated
-technical essay. The monograph holds both project exploration and close reading.
+SIGNATURE INTERACTION: A moving perspective point cloud, responsive to pointer
+position. Three modes change the surface, explanatory copy, project identity,
+and case-study link. Pause stops animation. Reduced motion starts it paused;
+visibility and intersection suspend offscreen work. A bounded masked heading
+entrance and once-only gallery entrance complement this primary motion.
 
-FINISH: unreviewed and undocumented is unfinished; this build ends with the
-finish review, the verdict, DESIGN.md, and every shipping raster carrying its
-provenance
+FORM: User-pinned All About Ghaza reference; code-led implementation. The seed
+reference is seed:9eece212d3bc60ae; the user-pinned visual direction overrides it.
+No source
+code, personal portrait, credentials, factual claims, or image from the reference
+is shipped. The Canvas drawing is visibly labeled a concept visualization.
 
-## Grounded alternatives and constraints
+## Implementation and evidence
 
-The brief's requirement for readable engineering proof outranks decorative
-worlds. The concept service returned six unrelated source systems. The following
-verdicts preserve their useful discipline without adopting their visual motifs:
+Astro routes, semantic navigation, filtering, SEO, contact form, resume download,
+shared project-title transitions, and case-study evidence remain functional.
+Project screenshots retain provenance in design/asset-sources.md. Experience
+and capabilities are shared between homepage and resume through data/profile.ts.
 
-- Tensegrity column: declined; force tracing does not improve recruiter reading.
-  Keep its discipline that every visible claim has an inspectable support path.
-- Miura sheet: declined; folded states obscure scanability. Keep its discipline
-  that compact views must retain the whole information structure.
-- Depot destination blind: declined; condensed all-caps and stepped cloth
-  conflict with the reading task. Keep the clarity of a persistent active route.
-- Nixie laboratory counter: declined; metric-led display would overstate the
-  figures. Keep explicit units and stable tabular numerals in evidence.
-- Movida magazine: declined; scattered cover lines obstruct project selection.
-  Keep commitment to a dominant, memorable headline rather than generic polish.
-- Night-market signage: declined; many hues and location navigation do not fit
-  the one-accent brief. Keep a clear next route and an obvious exit to the index.
-
-## Implementation boundary
-
-The initial delivery was DESIGN.md, product truth, and visual mockups. Following
-explicit approval, the source was implemented in stages. The user also granted
-read access to D:/My Life/Projects/portfolio; genuine application screenshots
-and source evidence were used. Publication was not requested. The source
-framework and hosting configuration are preserved.
+Build and browser checks passed: 19 routes at 320, 390, 768, 1024, and 1440px,
+both themes, no contrast/layout/link/client-error findings. New interaction
+checks cover canvas pixels, pause, mode-linked destinations, keyboard experience
+tabs, and dynamic reduced motion. Throttled local FCP samples 1224/1372/1344ms;
+median 1344ms. These are laboratory measurements; contact responses are mocked.

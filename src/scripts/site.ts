@@ -1,3 +1,4 @@
+import { initializeScene } from './hero-scene';
 let disposePage = () => {};
 
 function initializePage() {
@@ -14,7 +15,7 @@ function initializePage() {
     themeToggle?.setAttribute('aria-pressed', String(dark));
     themeToggle?.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach(meta => {
-      meta.content = dark ? '#1b1a17' : '#f1eee7';
+      meta.content = dark ? '#0a0c0f' : '#f5f7f9';
     });
   };
   syncTheme();
@@ -26,7 +27,7 @@ function initializePage() {
   const systemTheme = matchMedia('(prefers-color-scheme: dark)');
   systemTheme.addEventListener('change', event => {
     try { if (localStorage.getItem('theme')) return; } catch {}
-    root.classList.toggle('dark', event.matches);
+    root.classList.add('dark');
     syncTheme();
   }, { signal });
 
@@ -74,6 +75,33 @@ function initializePage() {
     };
     applyFilter(new URL(location.href).searchParams.get('category') || 'all', false);
     filters.forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.filter || 'all'), { signal }));
+  }
+
+  const scene = document.querySelector<HTMLElement>('[data-hero-scene]');
+  if (scene) cleanups.push(initializeScene(scene, signal));
+
+  const experience = document.querySelector<HTMLElement>('[data-experience]');
+  if (experience) {
+    const tabs = [...experience.querySelectorAll<HTMLButtonElement>('[data-experience-tab]')];
+    const panels = [...experience.querySelectorAll<HTMLElement>('[data-experience-panel]')];
+    experience.querySelector<HTMLElement>('[data-experience-controls]')!.hidden = false;
+    const select = (index: number) => {
+      tabs.forEach((tab, i) => {tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1;});
+      panels.forEach((panel, i) => {panel.hidden = i !== index; panel.setAttribute('role', 'tabpanel'); panel.setAttribute('aria-labelledby', tabs[i].id); panel.tabIndex = 0;});
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(index), { signal });
+      tab.addEventListener('keydown', event => {
+        let next = index;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index + tabs.length - 1) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+        event.preventDefault(); select(next); tabs[next].focus();
+      }, { signal });
+    });
+    select(0);
   }
 
   const hero = document.querySelector<HTMLElement>('[data-hero]');

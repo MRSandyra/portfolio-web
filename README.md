@@ -1,12 +1,13 @@
 # Rizky Sandyra — Data & AI portfolio
 
 An Astro portfolio organized around project evidence and engineering decisions.
-The editorial redesign uses the approved direction in [DESIGN.md](DESIGN.md):
-warm limestone surfaces, one oxide accent, Bodoni Moda display type, Hanken
-Grotesk body type, an asymmetric project gallery, and restrained motion.
+The current direction follows the user's chosen [All About Ghaza reference](https://www.allaboutghaza.online/):
+graphite dark surfaces, lime accents, bold self-hosted Inter, an interactive
+point-cloud hero, project screenshots, and keyboard-accessible experience tabs.
+The implemented system is recorded in [DESIGN.md](DESIGN.md).
 
 The existing production address is [mrsandyra.netlify.app](https://mrsandyra.netlify.app/).
-Local source changes are not deployed automatically by this task.
+Netlify builds changes pushed to the connected GitHub branch.
 
 ## Develop
 
@@ -41,8 +42,11 @@ closes the browser and server afterward. It does not use the live website.
 src/
   data/projects.js               Project facts, results, and original case studies
   data/editorial.js              Subtitles, decisions, tradeoffs, source updates
+  data/profile.ts                Shared experience, education, and capabilities
   styles/global.css             Tokens, responsive layouts, and component rules
+  styles/reference.css          Current reference-directed visual system
   scripts/site.ts               Navigation, filters, theme, form, bounded motion
+  scripts/hero-scene.ts          Interactive point-cloud renderer and controls
   layouts/Layout.astro          SEO, fonts, shared routing, structured identity
   pages/index.astro             Hero, selected work, and approach
   pages/projects.astro          All projects with URL-restored discipline filters
@@ -85,6 +89,9 @@ claims an unverified public-service or clinical outcome.
 
 - The home headline and one rule share a single GSAP entrance. The engine is
   imported only when a home hero exists and reduced motion is not requested.
+- The hero point cloud has three project modes and a pause control. It suspends
+  offscreen rendering, starts paused with reduced motion, and has a server-rendered
+  static equivalent. Interactive controls appear only after initialization.
 - Project hover scales the thumbnail to 1.02, reveals a bounded title strip,
   and shifts metadata 4px; the card itself does not lift.
 - Astro View Transitions shares each project title with its case-study heading
@@ -109,8 +116,9 @@ Contact-form success and failure requests are intercepted locally during
 checks. Actual delivery requires Netlify Forms on the deployed site; the
 checks do not send a message or certify provider delivery.
 
-Normal-motion checks verify the hover behavior and actual invocation of the
-native View Transition API, including its 350ms title animation. Paint is
+Normal-motion checks verify the hero entrance, visualization modes and pause,
+keyboard experience navigation, gallery entrance, hover behavior, and actual
+invocation of the native View Transition API, including its 350ms title animation. Paint is
 measured in three cache-disabled runs at 390px with 1.6Mbps download, 750Kbps
 upload, 150ms latency, and 4× CPU throttling; the target is median FCP <1.5s.
 This is a local laboratory profile, not a field-performance guarantee.
@@ -124,8 +132,8 @@ in review captures by awaiting image decoding first.
 Netlify builds `npm run build` and publishes `dist/`; the existing configuration
 and Netlify Forms integration remain in place. `vercel.json` is also retained.
 Open Graph images are generated locally and committed; they are not rebuilt
-during hosting deployment. Their static raster text uses available local serif
-and sans fonts, while the website self-hosts its approved WOFF2 font pairing.
+during hosting deployment. Their static raster text uses available local sans
+fonts, while the website self-hosts the Inter variable WOFF2 font.
 
 Keep `PRODUCT.md`, `DESIGN.md`, `.impeccable/surfaces/`, and
 `.impeccable/design.json` with the source. Do not blanket-ignore `.impeccable/`;

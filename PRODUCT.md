@@ -39,17 +39,19 @@ The current deployment is https://mrsandyra.netlify.app/.
   evidence visualizations while replacing the visual presentation.
 - Implement incrementally after the user approves the visual direction, as
   requested in the supplied redesign brief.
-- Local repository work is the current task. Publishing is not part of this
-  design proposal.
+- The GitHub main branch deploys to the user's existing Netlify site.
 
 ## Brand Commitments
 
-The attached `prompt-redesign-portfolio.md` is the accepted redesign brief.
-It calls for an asymmetric, content-height hero; a deliberate font pairing;
-tinted neutrals and one accent; project-specific proof; minimal containment;
-one signature entrance; limited scroll motion; shared-element navigation;
-and a minimal footer. It prohibits decorative gradients, generic claims,
-invented metrics, and a uniform three-column project grid.
+The user's latest visual direction is https://www.allaboutghaza.online/,
+explicitly chosen on 11 December 2026. Follow its professional dark graphite
+appearance, lime accent, strong Inter typography, compact navigation, interactive
+data visual, project panels, and experience navigation. This replaces the earlier
+engineering-monograph appearance and its serif pairing. The user also explicitly
+requires readable type and clearly visible animation. Retain truthful project
+evidence, accessible static fallbacks, and the balanced Data & AI positioning.
+Use Rizky's own identity, work, metrics, and images. The reference's personal
+portrait, experience, credentials, and claims are not source material for Rizky.
 
 The existing English language content and the owner's name, education, location,
 public professional links, and project facts remain authoritative.

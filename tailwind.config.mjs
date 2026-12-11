@@ -9,9 +9,9 @@ export default {
       body: 'var(--body)', muted: 'var(--muted)', accent: 'var(--accent)', line: 'var(--line)',
     },
     fontFamily: {
-      display: ['"Bodoni Moda"', 'Georgia', 'serif'],
-      body: ['"Hanken Grotesk"', 'sans-serif'],
-      mono: ['"Hanken Grotesk"', 'sans-serif'],
+      display: ['Inter', 'sans-serif'],
+      body: ['Inter', 'sans-serif'],
+      mono: ['Inter', 'sans-serif'],
     },
     extend: {
       maxWidth: { measure: '46ch', prose: '68ch' },
