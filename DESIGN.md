@@ -186,8 +186,9 @@ is capped at 960px. Gutters reduce to 32px at 1100px, 20px at 760px, and 16px
 at 360px. Navigation is sticky, 80px tall on desktop and 68px on mobile.
 
 The home hero uses 1.22/1 columns, a 64px gap, and 64px vertical padding.
-It stacks below 760px with a 40px gap. The implementation-flow stage is 342px tall,
-310px at 1100px, 300px at 900px, and 280px on mobile. The gallery uses two
+The hero aligns at the top with a 24px desktop text offset and stacks below
+760px with a 40px gap. The implementation-flow stage is 300px tall,
+290px at 1100px and 280px at 900px and below. The gallery uses two
 equal columns with a 28px gap, becoming one column with 24px gaps on mobile.
 Preview aspect ratio is 2.15, changing to 1.85 on mobile. Case and resume
 reading sections retain a 3/9 grid that stacks on mobile.
@@ -231,6 +232,15 @@ One complete card is one accessible link, with persistent title, caption,
 discipline, a recorded design decision, and either a genuine application image
 or a semantic evidence preview. The decision paragraph has a thin separating
 rule and is associated with the link through aria-describedby.
+Eleven projects without application images have distinct, server-rendered SVG
+compositions: coverage, station availability, event scoring, leakage auditing,
+DenseNet architecture, language preprocessing, hybrid recommendations, attack
+detection, financial signal flow, the Lorenz method, and flight dimensions.
+Use the real image for projects with one. Diagrams use the same copper routes,
+midnight ground, and Inter as the interface; none require client JavaScript.
+Measured quantities, illustrative methods, and structural diagrams are labeled
+separately. No invented ROC coordinates, feature importance, sales patterns, or
+investment results are drawn.
 Hover scales only the preview to 1.02, reveals a clipped title strip, and shifts
 metadata 4px in 200ms. The card does not lift. Shared project titles transition
 for 350ms with a 180ms root fade. Filters update the URL, result count, and
@@ -246,6 +256,16 @@ claim live traffic or measured throughput. Pointer position gently shifts the
 route. Pause, offscreen suspension, and reduced motion remain supported.
 Controls appear only after a successful draw; a static SVG flow survives runtime
 failure. The RS monogram and copper route form the personal visual signature.
+
+Stage nodes are real 44px controls with authored icons. Clicking a node, or using
+Left/Right/Home/End, selects its explanation in a bounded inspector. Run a trace
+follows one illustrative record over 2.6 seconds and advances the inspector at
+stage boundaries; pause freezes it, switching projects cancels it, and completion
+is announced in a polite status region. Reduced motion completes the trace
+without spatial choreography. Drawing is capped at 30fps; paths, samples, the
+coordinate field, and theme colors are cached. The runtime is dynamically loaded
+only for home after static content can paint, uses a pixel-ratio cap of 1.5, and
+suspends when the canvas leaves view or the document is hidden.
 
 The three home headline lines enter for 700ms with 50ms stagger and GSAP
 'power2.out'; the rule takes 500ms from a 120ms offset. One home gallery entry

@@ -44,10 +44,12 @@ src/
   data/projects.js               Project facts, results, and original case studies
   data/editorial.js              Subtitles, decisions, tradeoffs, source updates
   data/profile.ts                Shared experience, education, and capabilities
+  data/scene.ts                  Project stages and inspectable trace explanations
   styles/global.css             Tokens, responsive layouts, and component rules
   styles/reference.css          Current reference-directed visual system
   scripts/site.ts               Navigation, filters, theme, form, bounded motion
   scripts/hero-scene.ts          Project-specific lineage animation and controls
+  components/ProjectArtwork.astro Eleven static project-specific SVG compositions
   layouts/Layout.astro          SEO, fonts, shared routing, structured identity
   pages/index.astro             Hero, selected work, and approach
   pages/projects.astro          All projects with URL-restored discipline filters
@@ -93,6 +95,10 @@ claims an unverified public-service or clinical outcome.
 - The hero data-lineage map has three project modes and a pause control. It suspends
   offscreen rendering, starts paused with reduced motion, and has a server-rendered
   static equivalent. Interactive controls appear only after initialization.
+- Nodes can be inspected with mouse, touch, or keyboard. Run a trace follows one
+  illustrative record, with replay, pause, mode-change cancellation, and an
+  immediate reduced-motion alternative. The optional home-only runtime caps at
+  30fps and caches geometry and colors; thumbnails require no client JavaScript.
 - Project hover scales the thumbnail to 1.02, reveals a bounded title strip,
   and shifts metadata 4px; the card itself does not lift.
 - Astro View Transitions shares each project title with its case-study heading

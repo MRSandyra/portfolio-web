@@ -1,0 +1,74 @@
+---
+export interface Props { project: any; }
+const {project}=Astro.props;
+const kinds:Record<string,string>={panganwatch:'coverage','jakarta-air-quality-pipeline':'air-quality','wikipedia-edit-stream-analytics':'stream','lol-challenger-analytics':'leakage','lung-disease-densenet169':'dense-net','sentiment-analysis-tokopedia':'language','anime-recommendation-system':'hybrid','multi-vector-attack-detection':'security','indostock-analyzer':'signals','global-income-inequality':'lorenz','flight-ticket-sales-analysis':'flight'};
+const kind=kinds[project.slug]||'pipeline';
+const id=`art-${project.slug}`;
+const footnotes:Record<string,string>={coverage:'Recorded coverage · typical month','air-quality':'Recorded source coverage · 11 blocking dbt tests',stream:'Scoring structure · heuristic risk, not a validated classifier',leakage:'Architecture illustration · no feature importance implied','dense-net':'Architecture illustration · internal validation only',language:'Illustrative preprocessing · balanced evaluation dataset',hybrid:'Architecture illustration · content fallback for new titles',security:'Detection logic · signatures and behavioural rules',signals:'Signal architecture · no trading-performance claim',lorenz:'Method illustration · not a country estimate',flight:'Analysis structure · no invented sales distribution'};
+---
+<div class="preview-content project-art" data-preview-kind={kind}>
+  <svg viewBox="0 0 640 300" fill="none" aria-hidden="true">
+    <defs><pattern id={`${id}-grid`} width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="var(--line)" /></pattern><marker id={`${id}-arrow`} markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="m1 1 4 2.5-4 2.5" stroke="var(--accent)" stroke-width="1.2" /></marker></defs>
+    <rect width="640" height="300" fill="var(--bg)" /><rect x="24" y="20" width="592" height="250" fill={`url(#${id}-grid)`} />
+    {kind==='coverage' ? <>
+      <text x="34" y="67" class="art-title">Every gap stays visible.</text>
+      <text x="34" y="143" class="art-stat">34<tspan class="art-stat-unit"> / 38</tspan></text><text x="36" y="185" class="art-label">provinces covered</text>
+      {Array.from({length:38},(_,i)=><rect x={320+(i%10)*26} y={74+Math.floor(i/10)*31} width="18" height="23" rx="3" fill={i<34?'var(--accent)':'var(--bg)'} stroke={i<34?'var(--accent)':'var(--line-strong)'} opacity={i<34?.84:1} />)}
+      <path d="M36 214h205m-8-5 8 5-8 5" class="art-route" /><text x="34" y="242" class="art-small">Source → contract → tested mart</text>
+    </> : kind==='air-quality' ? <>
+      <text x="34" y="62" class="art-title">Coverage before averages.</text>
+      {Array.from({length:27},(_,i)=><g><rect x={38+(i%9)*39} y={100+Math.floor(i/9)*35} width="28" height="24" rx="4" fill={i<2?'var(--accent-soft)':'var(--surface)'} stroke={i<2?'var(--accent)':'var(--line)'} /><circle cx={52+(i%9)*39} cy={112+Math.floor(i/9)*35} r="3" fill={i<2?'var(--accent)':'var(--line-strong)'} /></g>)}
+      <path d="M411 89v124" class="art-rule" /><text x="440" y="140" class="art-stat">2<tspan class="art-stat-unit"> / 27</tspan></text><text x="440" y="174" class="art-label">stations reporting</text><text x="38" y="238" class="art-small">OpenAQ + BMKG → Airflow → dbt → Metabase</text>
+    </> : kind==='stream' ? <>
+      <text x="34" y="62" class="art-title">An edit. A readable signal.</text>
+      {[0,1,2,3].map(i=><g><rect x={38+i*9} y={94+i*29} width="112" height="21" rx="4" class="art-panel" /><path d={`M${49+i*9} ${104+i*29}h${64-i*8}`} class="art-rule" /></g>)}
+      <path d="M187 150h52M368 150h50" class="art-route" marker-end={`url(#${id}-arrow)`} />
+      <rect x="245" y="96" width="121" height="108" rx="10" class="art-gate" /><text x="305" y="139" text-anchor="middle" class="art-stat-small">6</text><text x="305" y="171" text-anchor="middle" class="art-label">heuristics</text>
+      <rect x="432" y="101" width="164" height="98" rx="8" class="art-panel" />{[0,1,2].map(i=><path d={`M447 ${122+i*25}h134`} class="art-rule" />)}<text x="432" y="236" class="art-small">Gold refresh · 60s</text>
+    </> : kind==='leakage' ? <>
+      <text x="34" y="62" class="art-title">Audit what the model knows.</text>
+      {['Events','Features','Outcome'].map((text,i)=><g><rect x="36" y={90+i*49} width="125" height="34" rx="5" class="art-panel" /><text x="98" y={113+i*49} text-anchor="middle" class="art-label">{text}</text></g>)}
+      <path d="M163 106h60v48h43M163 155h103" class="art-route" /><path d="M163 204h60v-25h43" class="art-rule" stroke-dasharray="5 5" /><path d="m207 191 17 17m-17 0 17-17" class="art-route" />
+      <path d="m324 95 57 24v42c0 33-57 54-57 54s-57-21-57-54v-42l57-24Z" class="art-gate" /><path d="m303 150 14 14 29-31" class="art-route" />
+      <path d="M383 155h43" class="art-route" marker-end={`url(#${id}-arrow)`} /><text x="451" y="149" class="art-stat-small">SHAP</text><text x="452" y="180" class="art-label">Explain the model</text><text x="36" y="245" class="art-small">311K events · leakage and patch-robustness checks</text>
+    </> : kind==='dense-net' ? <>
+      <text x="34" y="62" class="art-title">Preserve the rare-class signal.</text>
+      {[0,1,2].map(layer=><g>{[0,1,2,3].map(row=><>{layer<2&&[0,1,2,3].map(next=><path d={`M${91+layer*95} ${108+row*29} ${186+layer*95} ${108+next*29}`} class="art-network" />)}<rect x={80+layer*95} y={98+row*29} width="22" height="20" rx="4" class={layer===1?'art-gate':'art-panel'} /></>)}</g>)}
+      <path d="M307 151h52" class="art-route" marker-end={`url(#${id}-arrow)`} />
+      {Array.from({length:11},(_,i)=><rect x={391+(i%6)*30} y={108+Math.floor(i/6)*38} width="20" height="26" rx="4" class="art-gate" />)}
+      <text x="81" y="239" class="art-label">DenseNet-169</text><text x="392" y="208" class="art-label">11 thoracic labels</text><text x="392" y="239" class="art-small">Weighted Focal Loss</text>
+    </> : kind==='language' ? <>
+      <text x="34" y="62" class="art-title">Indonesian, in context.</text>
+      <path d="M36 100h188v74H76l-24 18v-18H36v-74Z" class="art-panel" /><text x="50" y="144" class="art-label">“pengiriman cepat”</text>
+      <path d="M235 138h39" class="art-route" marker-end={`url(#${id}-arrow)`} /><rect x="286" y="99" width="114" height="80" rx="7" class="art-gate" /><text x="343" y="131" text-anchor="middle" class="art-stat-small">8</text><text x="343" y="159" text-anchor="middle" class="art-small">cleaning steps</text>
+      <path d="M411 138h38" class="art-route" marker-end={`url(#${id}-arrow)`} /><text x="471" y="132" class="art-stat-small">MNB</text><text x="471" y="160" class="art-label">Token counts</text><text x="471" y="185" class="art-small">Classification</text><text x="36" y="237" class="art-small">Illustrative text · stemming · stopwords · class balancing</text>
+    </> : kind==='hybrid' ? <>
+      <text x="34" y="62" class="art-title">A way in for new titles.</text>
+      <rect x="37" y="91" width="178" height="56" rx="7" class="art-gate" /><text x="126" y="125" text-anchor="middle" class="art-label">Content attributes</text><rect x="37" y="172" width="178" height="56" rx="7" class="art-panel" /><text x="126" y="206" text-anchor="middle" class="art-label">Preference history</text>
+      <path d="M216 119h61q30 0 30 30v6M216 200h61q30 0 30-30v-15M326 155h50" class="art-route" marker-end={`url(#${id}-arrow)`} />
+      <circle cx="307" cy="155" r="19" class="art-gate" /><path d="M299 155h16m-8-8v16" class="art-route" />
+      {[0,1,2].map(i=><g><rect x={407+i*55} y={102+i*10} width="43" height="89" rx="6" class="art-panel" /><path d={`M${416+i*55} ${117+i*10}h25m-25 11h17m-17 37h25`} class="art-rule" /></g>)}<text x="410" y="233" class="art-label">Hybrid ranking</text>
+    </> : kind==='security' ? <>
+      <text x="34" y="62" class="art-title">Decode first. Detect second.</text>
+      {[0,1,2,3].map(i=><path d={`M38 ${111+i*24}h${125-i*13}`} class="art-rule" />)}<text x="38" y="224" class="art-small">Apache / Nginx logs</text>
+      <path d="M182 149h42" class="art-route" marker-end={`url(#${id}-arrow)`} /><rect x="237" y="94" width="125" height="111" rx="9" class="art-gate" /><path d="m273 132-12 12 12 12m50-24 12 12-12 12m-33 17 16-46" class="art-route" /><text x="300" y="190" text-anchor="middle" class="art-small">URL decoding</text>
+      <path d="M375 149h42" class="art-route" marker-end={`url(#${id}-arrow)`} /><text x="446" y="130" class="art-stat-small">11 classes</text><text x="446" y="163" class="art-label">Signatures + IP</text><text x="446" y="193" class="art-small">SQLi · XSS · DoS · more</text>
+    </> : kind==='signals' ? <>
+      <text x="34" y="62" class="art-title">Three signals. One ticker.</text>
+      {['News','Fundamentals','Technicals'].map((text,i)=><g><rect x="39" y={87+i*52} width="177" height="37" rx="5" class="art-panel" /><text x="57" y={112+i*52} class="art-label">{text}</text><path d={`M217 ${105+i*52}h45q24 0 24 ${52-i*52}h57`} class="art-route" /></g>)}
+      <rect x="355" y="98" width="234" height="117" rx="9" class="art-gate" /><text x="380" y="131" class="art-label">IDX · per-ticker view</text><path d="M380 147h183m-183 25h111m-111 17h147" class="art-rule" /><circle cx="565" cy="184" r="8" stroke="var(--accent)" /><path d="M565 172v24m-12-12h24" class="art-route" />
+    </> : kind==='lorenz' ? <>
+      <text x="34" y="62" class="art-title">Look beyond the scalar.</text>
+      <path d="M57 95v144h255" class="art-rule" /><path d="m58 238 235-141" class="art-rule" stroke-dasharray="5 5" /><path d="M58 238C157 238 237 207 293 97" class="art-route" stroke-width="3" /><path d="M58 238C157 238 237 207 293 97L58 238Z" fill="var(--accent-soft)" opacity=".65" /><text x="99" y="256" class="art-small">Population share</text>
+      <text x="361" y="133" class="art-stat-small">Lorenz + Gini</text><text x="362" y="166" class="art-label">Distribution before conclusion</text><text x="362" y="203" class="art-small">2,400+ country-year records</text><text x="362" y="229" class="art-small">Subsidy / tax simulations</text>
+    </> : kind==='flight' ? <>
+      <text x="34" y="62" class="art-title">Five dimensions to a ticket.</text>
+      {['Price','Airline','Route','Transit','Date'].map((label,i)=>{const positions=[[118,113],[306,100],[499,113],[210,214],[408,214]];const [x,y]=positions[i];return <g><path d={`M306 159 ${x} ${y}`} class="art-network" /><rect x={x-55} y={y-18} width="110" height="36" rx="5" class="art-panel" /><text x={x} y={y+7} text-anchor="middle" class="art-label">{label}</text></g>})}
+      <circle cx="306" cy="159" r="31" class="art-gate" /><path d="m288 160 36-11-9 12 2 9-9-6-10 5 2-7-12-2Z" class="art-route" />
+    </> : <>
+      <text x="34" y="68" class="art-title">A system you can inspect.</text>
+      {(project.evidence?.stages||[]).slice(0,4).map((stage:any,i:number)=><g><rect x={34+i*150} y="121" width="130" height="68" rx="8" class="art-panel" /><text x={99+i*150} y="161" text-anchor="middle" class="art-label">{stage.label}</text>{i<3&&<path d={`M${166+i*150} 155h15`} class="art-route" />}</g>)}
+    </>}
+    <path d="M34 272h572" class="art-rule" /><text x="34" y="291" class="art-footnote">{footnotes[kind]||'Implementation structure · inspect the case study for evidence'}</text>
+  </svg>
+</div>

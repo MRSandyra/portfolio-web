@@ -51,6 +51,9 @@ the owner's technical decisions. Compact navigation and the readable professiona
 structure remain. The user explicitly requires readable type and visible motion.
 Retain truthful evidence, accessible static fallbacks, and balanced Data & AI
 positioning. All identity, work, metrics, and images belong to Rizky.
+The user also requested a richer but lightweight trace interaction and a distinct,
+recruiter-readable thumbnail for every project lacking an application image.
+Use project-specific diagrams and scoped evidence without fabricated results.
 
 The existing English language content and the owner's name, education, location,
 public professional links, and project facts remain authoritative.

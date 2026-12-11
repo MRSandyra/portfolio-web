@@ -1,4 +1,3 @@
-import { initializeScene } from './hero-scene';
 let disposePage = () => {};
 
 function initializePage() {
@@ -78,7 +77,15 @@ function initializePage() {
   }
 
   const scene = document.querySelector<HTMLElement>('[data-hero-scene]');
-  if (scene) cleanups.push(initializeScene(scene, signal));
+  if (scene) {
+    // Static SVG paints first. Only home needs the optional inspector runtime.
+    const frame = requestAnimationFrame(() => {
+      import('./hero-scene').then(({ initializeScene }) => {
+        if (!signal.aborted && scene.isConnected) cleanups.push(initializeScene(scene, signal));
+      }).catch(() => { /* The complete static illustration remains available. */ });
+    });
+    cleanups.push(() => cancelAnimationFrame(frame));
+  }
 
   const experience = document.querySelector<HTMLElement>('[data-experience]');
   if (experience) {

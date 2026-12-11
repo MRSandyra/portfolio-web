@@ -26,8 +26,10 @@ project modes and a pause control. Copy and visual remain readable without JS.
 Midnight dark is the default; an accessible warm light theme remains selectable.
 
 SIGNATURE INTERACTION: Animated markers follow curved routes through four
-project-specific stages. Three modes change geometry, stage names, explanatory
-copy, project identity, and case-study link. Pause stops motion. Reduced motion starts it paused;
+project-specific stages. Stage buttons expose explanations; Run a trace follows
+one illustrative record with replay and pause. Three modes change geometry,
+stage names, explanatory copy, project identity, and case-study link, canceling
+any active trace. Reduced motion completes a trace without spatial choreography;
 visibility and intersection suspend offscreen work. A bounded masked heading
 entrance and once-only gallery entrance complement this primary motion.
 
@@ -47,5 +49,7 @@ Build and browser checks passed: 19 routes at 320, 390, 768, 1024, and 1440px,
 both themes, no contrast/layout/link/client-error findings. New interaction
 checks cover canvas pixels, pause, mode-linked destinations, keyboard experience
 tabs, project-specific stage labels, and dynamic reduced motion. Throttled local
-FCP samples 1204/1288/1300ms; median 1288ms. These are laboratory measurements;
+FCP samples 1412/1352/1328ms; median 1352ms. The new checks include eleven unique
+SVG compositions, text bounds and overlap, trace replay and cancellation, keyboard
+stage inspection, a 30fps cap, and zero offscreen rendering. These are laboratory measurements;
 contact responses are mocked.

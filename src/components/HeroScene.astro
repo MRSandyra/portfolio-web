@@ -1,16 +1,19 @@
 ---
 import Arrow from './Arrow.astro';
+import { sceneModes } from '../data/scene';
 const nodes = [{x:65,y:205},{x:188,y:125},{x:315,y:205},{x:435,y:125}];
 const path = 'M65 205C125 205 128 125 188 125S255 205 315 205S375 125 435 125';
 ---
 <div class="hero-scene" data-hero-scene>
-  <div class="scene-top"><span data-scene-name>PanganWatch</span><button type="button" class="scene-pause" data-scene-pause aria-pressed="false" aria-label="Pause visualization" hidden>Pause motion</button></div>
+  <div class="scene-top"><span data-scene-name>PanganWatch</span><div class="scene-actions"><button type="button" class="scene-run" data-scene-run hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m7 4 8 6-8 6V4Z" /></svg><span>Run a trace</span></button><button type="button" class="scene-pause" data-scene-pause aria-pressed="false" aria-label="Pause visualization" hidden>Pause motion</button></div></div>
   <div class="scene-stage">
     <svg class="scene-static" viewBox="0 0 500 342" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d={path} stroke="var(--accent)" stroke-width="1.6" />{nodes.map(node=><g><circle cx={node.x} cy={node.y} r="14" fill="var(--bg)" stroke="var(--line-strong)" /><circle cx={node.x} cy={node.y} r="4" fill="var(--accent)" /></g>)}</svg>
     <canvas data-scene-canvas aria-hidden="true"></canvas>
     <div class="scene-center" aria-hidden="true"><span class="scene-core">Traceable by design.</span><span>Every result has a route back.</span></div>
-    <ol class="scene-stages" aria-label="PanganWatch implementation flow" data-scene-stages><li>Sources</li><li>Raw records</li><li>Quality gates</li><li>Data marts</li></ol>
+    <ol class="scene-stages" aria-label="PanganWatch implementation flow" data-scene-stages>{sceneModes[0].stages.map((stage,index)=><li style={`--node-x:${nodes[index].x/5}%;--node-y:${nodes[index].y/3.42}%`}><span class="scene-static-label" data-static-stage>{stage.name}</span><button type="button" class="scene-node" data-scene-stage={index} aria-pressed={index===0?'true':'false'} aria-label={`Inspect ${stage.name}`} aria-controls="scene-inspector" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">{index===0?<><ellipse cx="12" cy="6" rx="6" ry="3" /><path d="M6 6v12c0 4 12 4 12 0V6M6 12c0 4 12 4 12 0" /></>:index===1?<><path d="m3 8 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 18l9 5 9-5" /></>:index===2?<><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6l8-4Z" /><path d="m8 11 3 3 5-5" /></>:<><path d="M4 3v17h17M8 15v-4m5 4V6m5 9v-7" /></>}</svg><span data-stage-name>{stage.name}</span></button></li>)}</ol>
   </div>
+  <div class="scene-inspector" id="scene-inspector"><strong data-stage-title>Sources</strong><p data-stage-detail>{sceneModes[0].stages[0].detail}</p></div>
+  <p class="sr-only" role="status" aria-live="polite" data-trace-status></p>
   <p class="sr-only">An interactive illustration of each project's implementation flow. Moving markers illustrate the path through the system; they are not live project data.</p>
   <div class="scene-tabs" role="group" aria-label="Explore a field of work" hidden>
     <button type="button" data-scene-mode="0" aria-pressed="true">Data engineering</button><button type="button" data-scene-mode="1" aria-pressed="false">Applied AI</button><button type="button" data-scene-mode="2" aria-pressed="false">Analytics</button>

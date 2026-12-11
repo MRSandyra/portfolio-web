@@ -5,6 +5,9 @@ export async function checkMotion(browser, baseURL) {
   try {
     await page.addInitScript(() => {
       window.__heroDisplacement = 0;
+      window.__sceneDraws = 0;
+      const originalClear=CanvasRenderingContext2D.prototype.clearRect;
+      CanvasRenderingContext2D.prototype.clearRect=function(...args){window.__sceneDraws++;return originalClear.apply(this,args);};
       const sample = () => {
         const line = document.querySelector('[data-hero-line]');
         if (line) window.__heroDisplacement = Math.max(window.__heroDisplacement, new DOMMatrix(getComputedStyle(line).transform).m42);
@@ -18,6 +21,11 @@ export async function checkMotion(browser, baseURL) {
     const introDisplacement = await page.evaluate(() => window.__heroDisplacement);
     assert.equal(await page.evaluate(() => document.documentElement.classList.contains('dark')), true, 'new visitors see the chosen dark presentation');
     const scene = page.locator('[data-hero-scene]');
+    await page.waitForFunction(()=>document.querySelector('[data-hero-scene]')?.dataset.rendered==='true');
+    const startingDraws=await page.evaluate(()=>window.__sceneDraws);
+    await page.waitForTimeout(1100);
+    const activeDraws=await page.evaluate(()=>window.__sceneDraws)-startingDraws;
+    assert.ok(activeDraws>5&&activeDraws<=36,'visible scene renders within its 30fps budget');
     await scene.locator('[data-scene-pause]').click();
     assert.equal(await scene.getAttribute('data-motion'), 'paused');
     const pausedFrame = await scene.locator('canvas').evaluate(canvas => canvas.toDataURL());
@@ -26,18 +34,37 @@ export async function checkMotion(browser, baseURL) {
     await scene.locator('[data-scene-mode="1"]').click();
     assert.equal(await scene.locator('[data-scene-link]').getAttribute('href'), '/projects/nusalens');
     assert.equal(await scene.locator('[data-scene-stages]').getAttribute('aria-label'), 'NusaLens implementation flow');
-    assert.deepEqual(await scene.locator('[data-scene-stages] li').allTextContents(), ['Question', 'Retrieval', 'Evidence gate', 'Answer']);
+    assert.deepEqual(await scene.locator('[data-stage-name]').allTextContents(), ['Question', 'Retrieval', 'Evidence gate', 'Answer']);
     assert.equal(await scene.locator('[data-scene-mode="1"]').getAttribute('aria-pressed'), 'true');
     assert.notEqual(await scene.locator('canvas').evaluate(canvas => canvas.toDataURL()), pausedFrame, 'changing discipline redraws the visualization');
     await scene.locator('[data-scene-mode="2"]').click();
     assert.equal(await scene.locator('[data-scene-link]').getAttribute('href'), '/projects/fulfilliq');
-    assert.deepEqual(await scene.locator('[data-scene-stages] li').allTextContents(), ['Orders', 'Order model', 'Reconciliation', 'Metrics']);
+    assert.deepEqual(await scene.locator('[data-stage-name]').allTextContents(), ['Orders', 'Order model', 'Reconciliation', 'Metrics']);
+    await scene.locator('[data-scene-stage="2"]').click();
+    assert.equal(await scene.locator('[data-stage-title]').textContent(), 'Reconciliation');
+    assert.match(await scene.locator('[data-stage-detail]').textContent(), /independent DuckDB reference/);
+    await scene.locator('[data-scene-stage="2"]').press('ArrowRight');
+    assert.equal(await scene.locator('[data-scene-stage="3"]').getAttribute('aria-pressed'), 'true');
+    await scene.locator('[data-scene-run]').click();
+    await page.waitForFunction(() => document.querySelector('[data-hero-scene]')?.dataset.traceState === 'running');
     await scene.locator('[data-scene-pause]').click();
+    assert.equal(await scene.getAttribute('data-motion'), 'paused');
+    await scene.locator('[data-scene-pause]').click();
+    await page.waitForFunction(() => document.querySelector('[data-hero-scene]')?.dataset.traceState === 'complete');
+    assert.equal(await scene.locator('[data-stage-title]').textContent(), 'Metrics');
+    assert.match(await scene.locator('[data-trace-status]').textContent(), /Trace complete/);
+    await scene.locator('[data-scene-run]').click();
+    await scene.locator('[data-scene-mode="0"]').click();
+    assert.equal(await scene.getAttribute('data-trace-state'), 'idle', 'mode changes cancel an active trace');
     assert.equal(await scene.getAttribute('data-motion'), 'playing');
     await page.locator('[data-work-gallery] .project-figure').first().scrollIntoViewIfNeeded();
     await page.waitForFunction(() => document.querySelector('[data-work-gallery]')?.dataset.revealed === 'true');
     const galleryAnimation = await page.locator('[data-work-gallery] .project-figure').first().evaluate(element => element.getAnimations().length);
     assert.ok(galleryAnimation > 0, 'gallery plays its single scroll-entry animation');
+    await page.waitForTimeout(150);
+    const offscreenDraws=await page.evaluate(()=>window.__sceneDraws);
+    await page.waitForTimeout(150);
+    assert.equal(await page.evaluate(()=>window.__sceneDraws),offscreenDraws,'offscreen scene does not keep rendering');
     await page.locator('[data-experience-tab="0"]').focus();
     await page.keyboard.press('ArrowDown');
     await page.locator('[data-experience-panel="1"]').waitFor({state:'visible'});
@@ -47,6 +74,8 @@ export async function checkMotion(browser, baseURL) {
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(() => document.querySelector('[data-hero-scene]')?.dataset.motion === 'paused');
     assert.equal(await scene.getAttribute('data-motion'), 'paused', 'reduced motion immediately stops the animated scene');
+    await scene.locator('[data-scene-run]').click();
+    assert.equal(await scene.getAttribute('data-trace-state'), 'complete', 'reduced-motion trace resolves without choreography');
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.goto(baseURL + '/projects', { waitUntil: 'networkidle' });
     const card = page.locator('[data-project]').first();

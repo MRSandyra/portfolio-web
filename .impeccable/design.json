@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T13:24:23.172Z",
+  "generatedAt": "2026-12-11T14:19:37.016Z",
   "title": "Design System: Rizky Sandyra — Data & AI portfolio",
   "extensions": {
     "colorMeta": {
@@ -397,7 +397,12 @@
       {
         "name": "lineage-flow",
         "value": "30fps maximum",
-        "purpose": "Project-specific curved implementation routes and moving markers; pause, reduced motion, visibility and offscreen suspension."
+        "purpose": "Home-only optional runtime; cached routes and palette, 30fps maximum, 1.5 pixel ratio; node inspection, 2.6s record trace, replay/pause, mode-change cancellation, instant reduced-motion alternative, offscreen/hidden suspension."
+      },
+      {
+        "name": "record-trace",
+        "value": "2600ms",
+        "purpose": "An explicitly requested record trace advances explanations at stage boundaries."
       }
     ],
     "breakpoints": [
@@ -468,7 +473,7 @@
       "name": "Project card",
       "kind": "card",
       "refersTo": "project-card",
-      "description": "One link with persistent evidence context and a recorded design decision.",
+      "description": "A real application image or project-specific static SVG preview, with evidence and the recorded design decision.",
       "html": "<a class=\"ds ds-card\" href=\"/projects/panganwatch\"><div class=\"ds-preview\"><strong>34 of 38</strong><span>provinces covered</span></div><h3>PanganWatch</h3><p>134 dbt tests guarding public food-price data.</p><p class=\"ds-decision\">Design decision<br />Automate the predictable. Review the ambiguous.</p><small>Data engineering</small></a>",
       "css": ".ds-card{display:block;overflow:hidden;border:1px solid var(--line,#2a3745);border-radius:10px;background:var(--surface,#151e28);color:var(--body,#c2cbd4);text-decoration:none;font:450 14px/1.65 var(--font-body,Inter,sans-serif);padding-bottom:24px}.ds-preview{padding:32px;border-bottom:1px solid var(--line,#2a3745);background:var(--bg,#0d141c)}.ds-preview strong{display:block;color:var(--accent,#ffad88);font-size:48px;font-weight:550;letter-spacing:-.04em}.ds-preview span{display:block}.ds-card h3{color:var(--ink,#f4f1ec);font-size:23px;font-weight:600;margin:24px 24px 0;line-height:1.3}.ds-card p{margin:12px 24px 0}.ds-card small{display:block;margin:16px 24px 0;color:var(--accent,#ffad88);font-size:12px}.ds-card:hover{border-color:var(--line-strong,#657486)}.ds:focus-visible{outline:2px solid var(--focus,#ffad88);outline-offset:5px}.ds-decision{border-top:1px solid var(--line,#2a3745);padding-top:14px;color:var(--ink,#f4f1ec);font-size:13px}"
     }
